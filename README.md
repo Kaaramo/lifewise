@@ -96,7 +96,7 @@ Toutes les étapes se parlent par un contrat d'interface JSON commun (`docs/cont
 
 | Sous-équipe | Membres |
 |:---|:---|
-| **1. IoT et matériel** | Adila Yassir (référente), Abrini Mohamed, Mohamed Channa |
+| **1. IoT et matériel** | Adila Yassir (référente), Mohamed Channa |
 | **2. Data** | Michel Sagesse Kolie (référent), Zakaria Tahiri, Amine Sbah |
 | **3. Vision (VLM)** | Bachirou Konate (référent), Yasser Nadi |
 | **4. Décision et backend** | Adnane Qassiri (référent), Aymane Azaagag |

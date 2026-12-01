@@ -1,6 +1,6 @@
 # Sous-équipe 1. IoT et matériel
 
-**Membres.** Adila Yassir (référente), Abrini Mohamed, Mohamed Channa.
+**Membres.** Adila Yassir (référente), Mohamed Channa.
 
 Missions, tâches, attentes et livrables : `docs/equipes/01 IoT et matériel.md`.
 

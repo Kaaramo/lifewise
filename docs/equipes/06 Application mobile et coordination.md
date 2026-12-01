@@ -19,7 +19,7 @@ de bout en bout, et assemble le rapport LaTeX et le guide PowerPoint à partir d
 
 | # | Tâche | Livrable | Échéance |
 |---|---|---|---|
-| 6.1 | Ouvrir le dépôt GitHub, y inviter les treize, publier le guide de création des branches | Dépôt ouvert et guide publié | avant S1 |
+| 6.1 | Ouvrir le dépôt GitHub, y inviter les douze, publier le guide de création des branches | Dépôt ouvert et guide publié | avant S1 |
 | 6.2 | Annoncer les équipes et les missions | Message au groupe avec ce document | avant S1 |
 | 6.3 | Remettre au professeur la première version du guide PPT | Guide v1 | S1 |
 | 6.4 | Écrire l'application mobile : accueil, notifications, historique, réglages, arrêt de la collecte | Application sur téléphone | S2 à S3 |
