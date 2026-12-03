@@ -1,0 +1,45 @@
+{
+  "machine": {
+    "processeur": "Intel64 Family 6 Model 142 Stepping 11, GenuineIntel",
+    "coeurs_physiques": 4,
+    "coeurs_logiques": 8,
+    "ram_totale_go": 25.6,
+    "systeme": "Windows 11",
+    "python": "3.12.6",
+    "ollama": "0.40.19",
+    "ultralytics": "8.4.225",
+    "torch": "2.15.0+cpu"
+  },
+  "modeles": {
+    "Moondream2": {
+      "moteur": "Ollama (llama.cpp)",
+      "identifiant": "moondream:latest",
+      "famille": "phi2",
+      "parametres": "1B",
+      "quantification": "Q4_0",
+      "format": "gguf",
+      "taille_disque_go": 1.74,
+      "licence": "Apache License"
+    },
+    "LLaVA 7B": {
+      "moteur": "Ollama (llama.cpp)",
+      "identifiant": "llava:7b",
+      "famille": "llama",
+      "parametres": "7B",
+      "quantification": "Q4_0",
+      "format": "gguf",
+      "taille_disque_go": 4.73,
+      "licence": "Apache License"
+    },
+    "YOLO-World": {
+      "moteur": "ultralytics 8.4.225",
+      "identifiant": "yolov8s-worldv2.pt",
+      "famille": "YOLOv8 + encodeur de texte CLIP ViT-B/32",
+      "parametres": "12.8M (détecteur, sans CLIP)",
+      "quantification": "aucune (float32)",
+      "format": "PyTorch",
+      "taille_disque_go": 0.026,
+      "licence": "AGPL-3.0 (ultralytics), à vérifier pour un usage commercial"
+    }
+  }
+}
