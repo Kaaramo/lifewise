@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0-prototype",
+  "event_id": "S06",
+  "decision": {
+    "decision": "insufficient_evidence",
+    "item": null,
+    "message": null,
+    "reason_code": "VISION_FAILURE"
+  },
+  "mode": "hybrid",
+  "slm_model": "phi4-mini:3.8b-q4_K_M",
+  "slm_called": false,
+  "slm_accepted": false,
+  "slm_error": null,
+  "slm_wall_ms": null,
+  "notification_simulated": false,
+  "processed_at": "2026-12-03T01:24:27.486813+00:00"
+}

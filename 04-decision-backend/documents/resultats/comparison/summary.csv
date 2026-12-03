@@ -1,0 +1,4 @@
+model,n_runs,decision_accuracy,valid_json_rate,reason_code_accuracy,alert_precision,alert_recall,alert_f1,false_alert_rate,forbidden_claims,strict_violations,median_wall_ms,p95_wall_ms
+phi4-mini:3.8b-q4_K_M,54,0.389,0.944,0.278,0.0,0.0,0,0.0,0,0,924.53,1001.07
+qwen3:4b,54,0.389,1.0,0.444,0.0,0.0,0,0.0,0,0,563.05,583.54
+ministral-3:3b,54,0.222,0.611,0.222,0.0,0.0,0,0.0,0,0,646.79,1103.27
