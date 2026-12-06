@@ -853,9 +853,9 @@ d'écran passe à 28 px et les lignes de liste grandissent en hauteur, jamais tr
 
 ---
 
-## 14. Stack proposée
+## 14. Stack retenue
 
-Proposée par Karamo le 06/12/2026, à confirmer avant le premier commit de code.
+Expo retenu par Karamo le 06/12/2026.
 
 | Technologie | Usage |
 |-------------|-------|

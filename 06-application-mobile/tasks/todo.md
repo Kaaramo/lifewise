@@ -1,0 +1,39 @@
+# Application mobile : suivi du lot
+
+Plan : `docs/superpowers/plans/2026-12-06-application-mobile.md`. Spec : `06-application-mobile/documents/`.
+Chaque tâche est cochée « écrite, non testée » à son commit ; la vérification se fait d'un bloc à la tâche 16.
+
+## Préparation
+
+- [x] Maquettes validées dans Claude Design, treize écrans exportés (06/12)
+- [x] SPEC et user stories (06/12)
+- [x] Framework : Expo, retenu par Karamo (06/12)
+- [x] Plan d'implémentation (06/12)
+
+## Écriture
+
+- [ ] 1. Socle Expo, thème, textes et heures
+- [ ] 2. Contrat et formes de données
+- [ ] 3. Stockage local et aiguillage
+- [ ] 4. Client API, HTTP et démo
+- [ ] 5. Réponses et file hors réseau
+- [ ] 6. Composants de base
+- [ ] 7. Anneau de vérification
+- [ ] 8. Parcours d'entrée
+- [ ] 9. Écoute des alertes et notifications
+- [ ] 10. Onglets et accueil
+- [ ] 11. Alertes et détail
+- [ ] 12. Historique et questions
+- [ ] 13. Réglages et pause
+- [ ] 14. Laboratoire vision
+- [ ] 15. Rôle caméra du boîtier
+
+## Vérification (d'un bloc)
+
+- [ ] 16. Types, linter, tests, rendu comparé aux maquettes, essai sur téléphone, preuves
+
+## À obtenir des autres équipes (SPEC §10.4)
+
+- [ ] Data : `confirm` dans `user.response` ; réception `POST /images`
+- [ ] Backend : `remind_5min` comme dans le contrat ; routes liaison, état, question, correction, effacement
+- [ ] Vision : route `POST /vision/analyser` avec cadres normalisés
