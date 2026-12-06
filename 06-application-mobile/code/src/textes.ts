@@ -313,6 +313,7 @@ export const textes = {
     nonRepere: 'non repéré',
     decrit: 'décrit',
     nonDecrit: 'non décrit',
+    decritesFeminin: 'décrites',
     modeles: {
       'yolo-world': 'YOLO-World',
       moondream2: 'Moondream2',

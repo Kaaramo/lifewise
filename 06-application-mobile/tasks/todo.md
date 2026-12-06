@@ -25,7 +25,7 @@ Chaque tâche est cochée « écrite, non testée » à son commit ; la vérific
 - [x] 11. Alertes et détail (écrite, non testée)
 - [x] 12. Historique et questions (écrite, non testée)
 - [x] 13. Réglages et pause (écrite, non testée)
-- [ ] 14. Laboratoire vision
+- [x] 14. Laboratoire vision (écrite, non testée)
 - [ ] 15. Rôle caméra du boîtier
 
 ## Vérification (d'un bloc)
