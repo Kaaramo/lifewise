@@ -176,6 +176,17 @@ export const alertePasseeSchema = z.object({
   observations: z.array(z.object({ label: labelSchema, etat: etatObjetSchema })).optional(),
   /** Rendez-vous lié à l'alerte, s'il existe : troisième étape de la frise. */
   rendez_vous: rendezVousSchema.nullable().optional(),
+  /** Phrase propre à cette alerte (« La caméra hésitait entre les clés et un badge. »), sinon la phrase d'issue. */
+  detail: z.string().optional(),
+});
+
+/** Ligne « La caméra a repris » de la liste des alertes (SPEC §5.6, événement de collecte). */
+export const evenementCollecteSchema = z.object({
+  type: z.literal('collecte'),
+  id: z.string().min(1),
+  heure: z.iso.datetime(),
+  titre: z.string().min(1),
+  detail: z.string(),
 });
 
 export const historiqueSchema = z.object({
@@ -186,7 +197,8 @@ export const historiqueSchema = z.object({
       etat: etatObjetSchema.nullable(),
     }),
   ),
-  habitude: z.string().nullable(),
+  /** Départ habituel calculé par le serveur ; masqué sous trois départs connus. */
+  habitude: z.object({ heure: heureHHMM, jours: z.array(z.number().int().min(0).max(6)) }).nullable(),
   evenements: z.array(
     z.object({
       id: z.string().min(1),
@@ -226,4 +238,6 @@ export type Frequence = z.infer<typeof frequenceSchema>;
 export type Plage = z.infer<typeof plageSchema>;
 export type Reglages = z.infer<typeof reglagesSchema>;
 export type AlertePassee = z.infer<typeof alertePasseeSchema>;
+export type EvenementCollecte = z.infer<typeof evenementCollecteSchema>;
+export type ElementAlertes = AlertePassee | EvenementCollecte;
 export type Historique = z.infer<typeof historiqueSchema>;
