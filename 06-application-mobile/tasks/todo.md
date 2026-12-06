@@ -17,7 +17,7 @@ Chaque tâche est cochée « écrite, non testée » à son commit ; la vérific
 - [x] 3. Stockage local et aiguillage (écrite, non testée)
 - [x] 4. Client API, HTTP et démo (écrite, non testée)
 - [x] 5. Réponses et file hors réseau (écrite, non testée)
-- [ ] 6. Composants de base
+- [x] 6. Composants de base (écrite, non testée)
 - [ ] 7. Anneau de vérification
 - [ ] 8. Parcours d'entrée
 - [ ] 9. Écoute des alertes et notifications
