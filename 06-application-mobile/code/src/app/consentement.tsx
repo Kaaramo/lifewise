@@ -53,7 +53,7 @@ export default function Consentement() {
   }
 
   return (
-    <Ecran defilant haut={0} pied={<Bouton libelle={t.accepter} onPress={accepter} chargement={envoi} />}>
+    <Ecran defilant pied={<Bouton libelle={t.accepter} onPress={accepter} chargement={envoi} />}>
       <EnTete />
       <View style={styles.piste}>
         <PisteEtapes n={1} total={2} />

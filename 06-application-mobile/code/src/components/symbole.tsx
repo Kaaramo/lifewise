@@ -3,7 +3,7 @@ import Svg, { G, Path } from 'react-native-svg';
 
 import { couleurs } from '@/theme';
 
-/** Le petit symbole (traits plus épais) sert sous 48 px, comme le prévoit la page d'usage du logo. */
+/** Le petit symbole (anneau plus épais, écarts plus larges) sert à 32 px et moins, comme le prévoit le jeu du logo. */
 const GRAND = {
   orange:
     'M37.89 64.91 A110 110 0 0 1 218.11 64.91 L188.62 85.56 A74 74 0 0 0 67.38 85.56 Z M227.69 81.51 A110 110 0 0 1 137.59 237.58 L134.45 201.72 A74 74 0 0 0 195.07 96.73 Z',
@@ -16,7 +16,7 @@ const PETIT = {
 };
 
 export function Symbole({ taille }: { taille: number }) {
-  const traces = taille < 48 ? PETIT : GRAND;
+  const traces = taille <= 32 ? PETIT : GRAND;
   return (
     <Svg width={taille} height={taille} viewBox="0 0 256 256" accessibilityLabel="LIFEWISE" accessibilityRole="image">
       <G>

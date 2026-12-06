@@ -170,7 +170,7 @@ export default function CameraBoitier() {
 
         <View style={[styles.pastilles, { bottom: hauteurApercu - hautPanneau + 16 }]}>
           <PastilleVitree>
-            <PointPulse couleur={couleurs.vu} anime={autorise && premierPlan} />
+            <PointPulse couleur={autorise ? couleurs.vu : couleurs.texteSecondaire} anime={autorise && premierPlan} />
             <Text style={styles.texteVitre}>{t.cameraDuBoitier}</Text>
           </PastilleVitree>
           {envoyee?.porteOuverte ? (

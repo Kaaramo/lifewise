@@ -10,6 +10,9 @@ import { joursEnTexte } from '@/lib/heures';
 
 jest.mock('expo-router', () => jest.requireActual('../outils-test/routeur').moduleRouteur());
 
+/** Données de la maquette vues un lundi : samedi et dimanche sans départ. */
+const LUNDI = new Date('2026-12-07T09:00:00+01:00');
+
 let historique: DonneesHistorique;
 let reglages: Reglages;
 let reponse: ReponseQuestion;
@@ -25,7 +28,7 @@ const apiSimulee = {
 } as unknown as ApiLifewise;
 
 function historiqueAvec(departs: number) {
-  const h = historiqueInitial();
+  const h = historiqueInitial(LUNDI);
   let restants = departs;
   historique = {
     ...h,
@@ -39,7 +42,7 @@ function historiqueAvec(departs: number) {
   };
 }
 function historiquePilote() {
-  historique = historiqueInitial();
+  historique = historiqueInitial(LUNDI);
 }
 function reglagesAvec(c: Partial<Reglages['consentements']>) {
   reglages = { ...reglages, consentements: { ...reglages.consentements, ...c } };
@@ -81,7 +84,7 @@ test('jours en mots', () => {
 
 test('habitude affichée à partir de trois départs', async () => {
   await render(<Historique />);
-  expect(await screen.findByText('Départ habituel : 8 h 30, du lundi au vendredi.')).toBeTruthy();
+  expect(await screen.findByText('Départ habituel : 8 h 30, du lundi au vendredi.')).toBeTruthy();
 });
 
 test('habitude masquée sous trois départs', async () => {

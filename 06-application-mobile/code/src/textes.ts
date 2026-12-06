@@ -71,7 +71,7 @@ export const textes = {
     capteurs: 'Porte et mouvement',
     capteursSous: 'Pour savoir que vous partez.',
     agenda: 'Agenda du téléphone',
-    agendaSous: "Pour rappeler l'objet utile à un rendez-vous.",
+    agendaSous: "Pour rappeler l'objet utile à un rendez‑vous.",
     habitudes: 'Habitudes de la semaine',
     habitudesSous: "Pour les synthèses. Désactivé tant que vous ne l'activez pas.",
     surtitreConservation: 'Conserver les images',

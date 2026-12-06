@@ -58,7 +58,7 @@ export function Bouton({
       hitSlop={compact ? 2 : 0}
       style={({ pressed }) => [
         styles.base,
-        { height: compact ? 40 : 52, backgroundColor: fonds[genre] },
+        { height: compact ? 40 : 52, paddingHorizontal: compact ? 6 : 16, backgroundColor: fonds[genre] },
         genre === 'secondaire' && styles.filet,
         desactive && !chargement && styles.desactive,
         pressed && !inactif && styles.appui,

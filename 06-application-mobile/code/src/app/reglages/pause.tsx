@@ -106,7 +106,7 @@ export default function PauseCollecte() {
   );
 
   return (
-    <Ecran defilant haut={0} pied={pied}>
+    <Ecran defilant pied={pied}>
       <EnTete />
       <View style={styles.anneau}>
         <Anneau

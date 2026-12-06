@@ -15,7 +15,7 @@ import { Surtitre } from '@/components/surtitre';
 import { afficherToast } from '@/components/toast';
 import { TitreEcran } from '@/components/titre-ecran';
 import { useAlertes } from '@/lib/alertes/magasin';
-import { api } from '@/lib/api';
+import { api, extra, modeDemo } from '@/lib/api';
 import { CONSERVATIONS, FREQUENCES } from '@/lib/choix';
 import { labelSchema, type Label, type Plage, type Reglages as DonneesReglages } from '@/lib/contrat/schemas';
 import { joursEnTexte } from '@/lib/heures';
@@ -83,7 +83,7 @@ export default function Reglages() {
   const [effacement, setEffacement] = useState(false);
 
   useEffect(() => {
-    void lireEtatLocal().then((e) => setServeur(e.serveur));
+    void lireEtatLocal().then((e) => setServeur(e.serveur ?? (modeDemo() ? (extra().serveurParDefaut ?? null) : null)));
   }, []);
 
   if (!donnees) {

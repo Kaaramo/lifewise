@@ -13,8 +13,8 @@ test('heure locale : 07:31 UTC s\'affiche 08:31 à UTC+1', () => {
 });
 
 test('heure de synthèse', () => {
-  expect(heureSynthese('08:30')).toBe('8 h 30');
-  expect(heureSynthese('10:05')).toBe('10 h 05');
+  expect(heureSynthese('08:30')).toBe('8 h 30');
+  expect(heureSynthese('10:05')).toBe('10 h 05');
 });
 
 test('heure courte sans zéro initial', () => {

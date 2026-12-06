@@ -1,0 +1,58 @@
+# Application mobile : journal des décisions
+
+Écarts entre la SPEC, le plan et ce que l'implémentation a fait apparaître. Chaque écart a été constaté en machine,
+corrigé à la racine, et s'écrit ici avec son motif.
+
+## 06/12/2026, lot 1 (tâches 1 à 16)
+
+### Socle
+
+| Décision | Motif |
+|---|---|
+| Routes dans `src/app/` et non `app/` ; alias `@/` vers `src/` | Convention du modèle par défaut du SDK 58 |
+| Onglets par `expo-router/js-tabs`, barre propre | L'export `Tabs` d'`expo-router` est déprécié dans le SDK 58 |
+| Icônes d'onglets tracées d'après les maquettes, pleines à l'état actif | Lucide ne sait pas remplir l'horloge sans effacer ses aiguilles |
+| Dépendances ajoutées : `expo-crypto`, `netinfo`, `expo-haptics`, `expo-calendar`, `expo-blur` | Exigées par la SPEC (uuid, file hors réseau, retour haptique, permission d'agenda, pastilles vitrées) |
+| Permission d'agenda par `expo-calendar/legacy` | La nouvelle API du SDK 58 lève une erreur dans Expo Go |
+| Suppression des images par `File(uri).delete()` d'`expo-file-system` | `deleteAsync` lève au runtime dans le SDK 58 |
+| Zod 4 : `z.iso.datetime`, `z.strictObject` ; décision, réponse et image en objets stricts | Un champ inconnu fait ignorer le message, comme le veut le contrat |
+| Petit symbole du logo à 32 px et moins | Règle du jeu du logo (`Marque/Logo/atelier/finaliser.py`) |
+
+### Formes de données proposées aux autres équipes
+
+| Décision | Motif |
+|---|---|
+| Listes renvoyées en tableau JSON, chaque élément validé seul | Une alerte malformée est ignorée sans faire tomber la liste |
+| `GET /alerts?jours=7` mêle alertes passées et événements de collecte (`type: "collecte"`) | La maquette Alertes montre « La caméra a repris » dans la liste |
+| Une alerte passée porte `detail`, `observations` et `rendez_vous` facultatifs | La frise du détail et la phrase de la liste en ont besoin ; rien n'est inventé si une donnée manque |
+| `habitude` structurée `{ heure, jours }` | Le texte reste dans l'application (« 8 h 30, du lundi au vendredi ») |
+| La réponse de `POST /images` peut porter `cadre_personne` normalisé | La maquette 13 place un cadre sur la personne ; un score seul ne permet pas de le placer |
+| 401 → liaison oubliée, retour à la liaison avec le toast du §7 ; 503 → modèle indisponible | SPEC §7 et §5.12 |
+
+### Comportements
+
+| Décision | Motif |
+|---|---|
+| Une réponse donnée hors réseau marque l'alerte répondue sur le téléphone et part en file, même `id` | L'utilisateur a répondu ; le backend n'applique qu'une fois |
+| Le premier passage de l'écoute part tout de suite, puis toutes les 2 s | L'accueil sait sans attendre si le boîtier répond |
+| La décision est marquée notifiée avant l'appel système | Deux passages rapprochés ne doublent jamais la notification |
+| Le corps de la notification lit le rendez-vous sur `/etat` | Les décisions n'en portent pas |
+| Textes accordés à l'objet (« les clés … Elles n'apparaissent pas ») | La SPEC n'écrit que le singulier masculin |
+| « La caméra hésite sur les clés. » quand un objet est à vérifier sans objet absent | Cas que le §5.4 ne couvre pas |
+| Ligne d'une alerte passée : son `detail` s'il existe, sinon la phrase d'issue | La maquette fait foi et n'écrit pas l'issue deux fois |
+| Après une réponse depuis le détail, retour à la liste ; « sans réponse » garde ses boutons | Le §5.7 ne le dit que du rappel |
+| Une seule carte d'alerte en attente (la plus récente) | Un seul bouton orange par écran |
+| Pas de point d'état à droite des événements de l'historique | La maquette n'en montre pas ; le titre dit l'état en mots |
+| Plage surveillée réglée par pas de 15 minutes et sept cases de jours | Aucun sélecteur d'heure natif installé |
+| « 18:00 » choisi après 18 h vise le lendemain ; fin de pause annoncée par une notification silencieuse | §5.11 |
+| Éteindre « Caméra et capteurs » demande la confirmation d'« Arrêter la collecte » | Le §5.10 renvoie au §5.11 |
+| Scores, durées et heures de synthèse avec espaces insécables ; « rendez‑vous » et « Wi‑Fi » à trait d'union insécable | Typographie française ; aucune coupure en fin de ligne |
+| Détection de mouvement (éteinte par défaut) approchée par l'écart de poids de deux vignettes de 32 px | Décoder les pixels demanderait une bibliothèque native |
+| Données de démo ancrées sur les jours de la semaine (jeudi reste jeudi) | Une démo un dimanche décalait les jours et contredisait la synthèse |
+
+### Fuseau horaire
+
+La SPEC et le plan supposent le Maroc à UTC+1. La base tz 2026e de Node 24 (constaté le 06/12/2026) place le Maroc à
+UTC+0 depuis le 20/09/2026. L'application affiche dans le fuseau du téléphone : elle reste juste quoi que décide la
+base du téléphone. Les tests tournent dans un fuseau UTC+1 constant (`Etc/GMT-1`, `jest.fuseau.js`), indépendant des
+changements d'heure légale.

@@ -32,11 +32,11 @@ export function heureCourte(valeur: string | Date): string {
   return `${d.getHours()}:${deuxChiffres(d.getMinutes())}`;
 }
 
-/** « 08:30 » → « 8 h 30 » ; « 10:05 » → « 10 h 05 ». */
+/** « 08:30 » → « 8 h 30 » ; « 10:05 » → « 10 h 05 ». Espaces insécables : l'heure ne se coupe jamais en fin de ligne. */
 export function heureSynthese(hhmm: string): string {
   const m = /^(\d{1,2}):(\d{2})$/.exec(hhmm.trim());
   if (!m) return hhmm;
-  return `${Number(m[1])} h ${m[2]}`;
+  return `${Number(m[1])} h ${m[2]}`;
 }
 
 /** « 8:30 » ou « 08:30 » → minutes depuis minuit. */

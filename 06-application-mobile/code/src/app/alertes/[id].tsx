@@ -171,7 +171,7 @@ export default function DetailAlerte() {
   );
 
   return (
-    <Ecran defilant haut={0} pied={pied}>
+    <Ecran defilant pied={pied}>
       <EnTete droite={<Text style={styles.quand}>{quand}</Text>} />
       <View style={styles.pastille}>
         <PastilleEtat etat={etatAlerte({ ...alerte, observations: objets })} />

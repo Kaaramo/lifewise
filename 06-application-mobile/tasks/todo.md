@@ -30,7 +30,11 @@ Chaque tâche est cochée « écrite, non testée » à son commit ; la vérific
 
 ## Vérification (d'un bloc)
 
-- [ ] 16. Types, linter, tests, rendu comparé aux maquettes, essai sur téléphone, preuves
+- [x] 16.1 Types : `tsc --noEmit`, code 0
+- [x] 16.2 Linter : `expo lint`, 0 erreur, 0 avertissement
+- [x] 16.3 Tests : 18 suites, 144 tests au vert
+- [x] 16.4 Rendu web à 390 px comparé aux maquettes (`documents/preuves/web/`)
+- [ ] 16.5 Essai sur téléphone avec Expo Go (Karamo), noté dans `documents/preuves/journal.md`
 
 ## À obtenir des autres équipes (SPEC §10.4)
 

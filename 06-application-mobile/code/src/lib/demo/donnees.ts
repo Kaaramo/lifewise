@@ -31,6 +31,12 @@ export function dateLocale(decalageJours = 0, maintenant = new Date()): string {
   return `${d.getFullYear()}-${mm}-${jj}`;
 }
 
+/** Jours écoulés depuis le dernier `jourSemaine` (0 = dimanche) strictement avant aujourd'hui : 1 à 7. */
+export function joursDepuis(jourSemaine: number, maintenant = new Date()): number {
+  const ecart = (maintenant.getDay() - jourSemaine + 7) % 7;
+  return ecart === 0 ? 7 : ecart;
+}
+
 export const OBJETS: Label[] = ['phone', 'keys', 'wallet'];
 
 export function decisionDuJour(maintenant = new Date()): Decision {
@@ -85,10 +91,12 @@ function decisionPassee(id: string, label: Label, heure: string, jours: number, 
 
 /** Alertes de la semaine (maquette « Alertes ») : jeudi les clés, mardi le portefeuille, lundi la reprise. */
 export function alertesInitiales(maintenant = new Date()): ElementAlertes[] {
+  const j = joursDepuis(4, maintenant);
+  const m = joursDepuis(2, maintenant);
   const jeudi: AlertePassee = {
-    decision: decisionPassee('msg_jeudi', 'keys', '08:41', 4, maintenant),
+    decision: decisionPassee('msg_jeudi', 'keys', '08:41', j, maintenant),
     reponse: 'ignore',
-    repondue_a: isoLocal('08:42', 4, maintenant),
+    repondue_a: isoLocal('08:42', j, maintenant),
     detail: 'La caméra hésitait entre les clés et un badge.',
     observations: [
       { label: 'phone', etat: 'vu' },
@@ -98,9 +106,9 @@ export function alertesInitiales(maintenant = new Date()): ElementAlertes[] {
     rendez_vous: null,
   };
   const mardi: AlertePassee = {
-    decision: decisionPassee('msg_mardi', 'wallet', '08:27', 6, maintenant),
+    decision: decisionPassee('msg_mardi', 'wallet', '08:27', m, maintenant),
     reponse: 'confirm',
-    repondue_a: isoLocal('08:28', 6, maintenant),
+    repondue_a: isoLocal('08:28', m, maintenant),
     detail: 'Il était dans votre poche.',
     observations: [
       { label: 'phone', etat: 'vu' },
@@ -115,7 +123,7 @@ export function alertesInitiales(maintenant = new Date()): ElementAlertes[] {
     {
       type: 'collecte',
       id: 'evt_reprise',
-      heure: isoLocal('12:10', 7, maintenant),
+      heure: isoLocal('12:10', m + 1, maintenant),
       titre: 'La caméra a repris',
       detail: 'Après une pause commencée à 9:00.',
     },
@@ -135,17 +143,23 @@ export function alerteDuJour(maintenant = new Date()): AlertePassee {
 
 /** Historique de la maquette : sept jours, départ habituel, événements groupés par jour. */
 export function historiqueInitial(maintenant = new Date()): Historique {
-  const serie: [string | null, Historique['jours'][number]['etat']][] = [
-    ['08:29', 'vu'],
-    ['08:33', 'vu'],
-    ['08:41', 'a_verifier'],
-    ['08:30', 'vu'],
-    [null, null],
-    [null, null],
-    ['08:37', 'vu'],
-  ];
+  // Départs par jour de la semaine (maquette) ; aujourd'hui, le départ de 08:37 du scénario pilote.
+  const parJour: Record<number, [string | null, Historique['jours'][number]['etat']]> = {
+    1: ['08:37', 'vu'],
+    2: ['08:29', 'vu'],
+    3: ['08:33', 'vu'],
+    4: ['08:41', 'a_verifier'],
+    5: ['08:30', 'vu'],
+    6: [null, null],
+    0: [null, null],
+  };
   return {
-    jours: serie.map(([depart, etat], i) => ({ date: dateLocale(6 - i, maintenant), depart, etat })),
+    jours: Array.from({ length: 7 }, (_, i) => {
+      const recul = 6 - i;
+      const jour = new Date(maintenant.getFullYear(), maintenant.getMonth(), maintenant.getDate() - recul).getDay();
+      const [depart, etat] = recul === 0 ? (['08:37', 'vu'] as const) : parJour[jour];
+      return { date: dateLocale(recul, maintenant), depart, etat };
+    }),
     habitude: { heure: '08:30', jours: [1, 2, 3, 4, 5] },
     evenements: [
       {
@@ -171,7 +185,7 @@ export function historiqueInitial(maintenant = new Date()): Historique {
       },
       {
         id: 'ev4',
-        heure: isoLocal('08:41', 4, maintenant),
+        heure: isoLocal('08:41', joursDepuis(4, maintenant), maintenant),
         titre: 'Clés à vérifier',
         detail: "Vous avez choisi d'ignorer.",
         etat: 'a_verifier',
@@ -199,7 +213,7 @@ export function reglagesInitiaux(maintenant = new Date()): Reglages {
 }
 
 export const reponseQuestion: ReponseQuestion = {
-  synthese: 'Vous êtes parti cinq fois, vers 8 h 32 en moyenne. Deux départs ont demandé une vérification.',
+  synthese: 'Vous êtes parti cinq fois, vers 8 h 32 en moyenne. Deux départs ont demandé une vérification.',
   detail:
     "Jeudi, la caméra hésitait sur les clés. Lundi, le portefeuille n'était pas dans le champ, et vous l'avez pris à 08:37.",
   certitude: 'moyenne',

@@ -146,7 +146,7 @@ export default function Relier() {
   );
 
   return (
-    <Ecran defilant haut={0} pied={pied}>
+    <Ecran defilant pied={pied}>
       <EnTete />
       <View style={styles.piste}>
         <PisteEtapes n={2} total={2} />
