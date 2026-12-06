@@ -80,3 +80,26 @@ export function finLisible(fin: string | Date, maintenant: Date = new Date()): s
   if (memeJour(d, demain)) return `demain ${heureCourte(d)}`;
   return `${jourLong(d)} ${heureCourte(d)}`;
 }
+
+/** « 2026-12-08 » → date locale de ce jour (sans décalage de fuseau). */
+export function dateDuJour(aaaaMmJj: string): Date {
+  const [a, m, j] = aaaaMmJj.split('-').map(Number);
+  return new Date(a, (m ?? 1) - 1, j ?? 1);
+}
+
+const NOMS_JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'] as const;
+
+/**
+ * Jours de la semaine en mots. `style` « plage » : « en semaine » ; « habitude » : « du lundi au vendredi ».
+ * Hors des cas courants, la liste des jours : « lundi, mercredi et vendredi ».
+ */
+export function joursEnTexte(jours: number[], style: 'plage' | 'habitude'): string {
+  const tries = [...new Set(jours)].sort((a, b) => a - b);
+  const cle = tries.join(',');
+  if (cle === '1,2,3,4,5') return style === 'plage' ? 'en semaine' : 'du lundi au vendredi';
+  if (cle === '0,1,2,3,4,5,6') return 'tous les jours';
+  if (cle === '0,6') return 'le week-end';
+  const noms = [...tries.filter((j) => j !== 0), ...tries.filter((j) => j === 0)].map((j) => NOMS_JOURS[j]);
+  if (noms.length <= 1) return noms[0] ?? '';
+  return `${noms.slice(0, -1).join(', ')} et ${noms[noms.length - 1]}`;
+}
