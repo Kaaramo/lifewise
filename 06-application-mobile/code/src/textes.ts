@@ -122,6 +122,7 @@ export const textes = {
       `${objetAvecArticle.charAt(0).toUpperCase()}${objetAvecArticle.slice(1)} n'apparaît pas dans le champ.`,
     plusieursObjetsAbsents: (n: number) => `${n} objets n'apparaissent pas dans le champ.`,
     tousVus: 'Tous les objets sont vus.',
+    hesite: (objetAvecArticle: string) => `La caméra hésite sur ${objetAvecArticle}.`,
     aucunDepart: "La caméra n'a vu aucun départ depuis ce matin.",
     activerCamera: 'Activez-la dans les réglages pour recevoir les rappels.',
     objetsVus: 'Objets vus',

@@ -70,3 +70,13 @@ export function heurePlusMinutes(iso: string | Date, minutes: number): string {
   const d = enDate(iso);
   return heureLocale(new Date(d.getTime() + minutes * 60_000));
 }
+
+/** Fin d'une pause lisible : « 18:00 » le jour même, « demain 7:30 » le lendemain, sinon « jeudi 3 décembre 7:30 ». */
+export function finLisible(fin: string | Date, maintenant: Date = new Date()): string {
+  const d = enDate(fin);
+  if (Number.isNaN(d.getTime())) return '';
+  if (memeJour(d, maintenant)) return heureCourte(d);
+  const demain = new Date(maintenant.getFullYear(), maintenant.getMonth(), maintenant.getDate() + 1);
+  if (memeJour(d, demain)) return `demain ${heureCourte(d)}`;
+  return `${jourLong(d)} ${heureCourte(d)}`;
+}
