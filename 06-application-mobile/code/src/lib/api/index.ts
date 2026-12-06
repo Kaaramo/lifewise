@@ -5,6 +5,7 @@ import { creerApiDemo } from './demo';
 import { creerApiHttp } from './http';
 import type { ApiLifewise } from './types';
 
+export { surLiaisonPerdue } from './evenements';
 export { ErreurApi, estErreurApi, DELAIS } from './types';
 export type { ApiLifewise, CodeErreurApi, ResultatImage } from './types';
 

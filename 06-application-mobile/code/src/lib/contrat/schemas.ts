@@ -218,6 +218,10 @@ export const reponseLiaisonSchema = z.object({
 
 export const reponseImageSchema = z.object({
   personne: z.number().min(0).max(1).optional(),
+  /** Cadre normalisé de la personne, pour l'afficher sur l'aperçu (maquette 13) ; proposé aux équipes. */
+  cadre_personne: z
+    .object({ x: z.number().min(0).max(1), y: z.number().min(0).max(1), l: z.number().min(0).max(1), h: z.number().min(0).max(1) })
+    .optional(),
   porte_ouverte: z.boolean().optional(),
 });
 

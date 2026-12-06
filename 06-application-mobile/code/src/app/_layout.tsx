@@ -18,9 +18,12 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { Platform } from 'react-native';
 
-import { ToastHote } from '@/components/toast';
+import { afficherToast, ToastHote } from '@/components/toast';
+import { surLiaisonPerdue } from '@/lib/api';
 import { configurerNotifications, retirerNotification, traiterReponseNotification } from '@/lib/notifications';
 import { demarrerRenvoi, surReponse } from '@/lib/reponses';
+import { lireEtatLocal } from '@/lib/stockage';
+import { textes } from '@/textes';
 import { couleurs } from '@/theme';
 
 SplashScreen.preventAutoHideAsync();
@@ -46,6 +49,16 @@ export default function RacineLayout() {
   useEffect(() => {
     if (pret) SplashScreen.hideAsync();
   }, [pret]);
+
+  // Jeton refusé (401) : retour à la liaison, avec le rôle du téléphone (SPEC §7).
+  useEffect(
+    () =>
+      surLiaisonPerdue(() => {
+        afficherToast(textes.commun.jetonRefuse);
+        void lireEtatLocal().then((e) => router.replace(e.role === 'camera' ? '/relier?role=camera' : '/relier'));
+      }),
+    [],
+  );
 
   useEffect(() => {
     const arretRenvoi = demarrerRenvoi();

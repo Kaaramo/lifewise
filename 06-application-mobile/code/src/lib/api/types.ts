@@ -34,6 +34,8 @@ export interface ResultatImage {
   /** Score de la personne détectée sur l'image (0 à 1), si le serveur le renvoie. */
   personne?: number;
   porteOuverte?: boolean;
+  /** Cadre normalisé (0 à 1) de la personne dans l'image envoyée. */
+  cadrePersonne?: { x: number; y: number; l: number; h: number };
 }
 
 export interface ApiLifewise {

@@ -136,7 +136,7 @@ export function creerApiDemo(options: { latence?: number } = {}): ApiLifewise {
 
     async envoyerImage() {
       await attendre(latence * 2);
-      return { personne: 0.97, porteOuverte: true };
+      return { personne: 0.97, porteOuverte: true, cadrePersonne: { x: 0.02, y: 0.16, l: 0.55, h: 0.67 } };
     },
 
     async analyser(_uri, modele) {

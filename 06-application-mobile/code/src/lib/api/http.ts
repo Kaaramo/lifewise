@@ -20,6 +20,7 @@ import {
   type ElementAlertes,
 } from '../contrat/schemas';
 import { lireEtatLocal, oublierLiaison } from '../stockage';
+import { signalerLiaisonPerdue } from './evenements';
 import { DELAIS, ErreurApi, type ApiLifewise } from './types';
 
 const PREFIXE = '/api/v1';
@@ -118,6 +119,7 @@ export function creerApiHttp(): ApiLifewise {
     if (reponse.status === 401) {
       if (o.sur401 === 'code_refuse') throw new ErreurApi('code_refuse');
       await oublierLiaison();
+      signalerLiaisonPerdue();
       throw new ErreurApi('non_autorise');
     }
     if (reponse.status === 503) throw new ErreurApi('indisponible');
@@ -220,7 +222,7 @@ export function creerApiHttp(): ApiLifewise {
       formulaire.append('message', JSON.stringify(m));
       const brut = await requete('/images', { methode: 'POST', formulaire, delai: DELAIS.image });
       const r = valider(reponseImageSchema, brut ?? {}, '/images');
-      return { personne: r.personne, porteOuverte: r.porte_ouverte };
+      return { personne: r.personne, porteOuverte: r.porte_ouverte, cadrePersonne: r.cadre_personne };
     },
 
     async analyser(uri, modele) {
