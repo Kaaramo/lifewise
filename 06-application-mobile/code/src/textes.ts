@@ -274,6 +274,8 @@ export const textes = {
     effacerBouton: 'Effacer',
     efface: 'Historique effacé.',
     valider: 'Valider',
+    moins15: 'moins 15 minutes',
+    plus15: 'plus 15 minutes',
   },
 
   jours: {

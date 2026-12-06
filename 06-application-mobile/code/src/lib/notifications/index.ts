@@ -130,16 +130,36 @@ export async function retirerNotification(decisionId: string): Promise<void> {
   }
 }
 
-/** Notification silencieuse de fin de pause (SPEC §5.11). */
-export async function notifierReprise(): Promise<void> {
+const CLE_REPRISE = 'lifewise.notification_reprise';
+
+/** Notification silencieuse « La caméra a repris. » à la fin de la pause (SPEC §5.11). Remplace la précédente. */
+export async function programmerReprise(fin: Date): Promise<void> {
+  await annulerReprise();
+  if (Platform.OS === 'web' || fin.getTime() <= Date.now()) return;
+  try {
+    const id = await Notifications.scheduleNotificationAsync({
+      content: { title: textes.notification.reprise, sound: false },
+      trigger: {
+        type: Notifications.SchedulableTriggerInputTypes.DATE,
+        date: fin,
+        ...(Platform.OS === 'android' ? { channelId: CANAL } : {}),
+      },
+    });
+    await AsyncStorage.setItem(CLE_REPRISE, id);
+  } catch {
+    // Sans permission, la reprise reste visible sur l'accueil.
+  }
+}
+
+export async function annulerReprise(): Promise<void> {
+  const id = await AsyncStorage.getItem(CLE_REPRISE);
+  if (!id) return;
+  await AsyncStorage.removeItem(CLE_REPRISE);
   if (Platform.OS === 'web') return;
   try {
-    await Notifications.scheduleNotificationAsync({
-      content: { title: textes.notification.reprise, sound: false },
-      trigger: Platform.OS === 'android' ? { channelId: CANAL } : null,
-    });
+    await Notifications.cancelScheduledNotificationAsync(id);
   } catch {
-    // Sans permission, rien à faire.
+    // Déjà partie.
   }
 }
 
