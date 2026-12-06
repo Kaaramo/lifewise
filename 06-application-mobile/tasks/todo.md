@@ -19,7 +19,7 @@ Chaque tâche est cochée « écrite, non testée » à son commit ; la vérific
 - [x] 5. Réponses et file hors réseau (écrite, non testée)
 - [x] 6. Composants de base (écrite, non testée)
 - [x] 7. Anneau de vérification (écrite, non testée)
-- [ ] 8. Parcours d'entrée
+- [x] 8. Parcours d'entrée (écrite, non testée)
 - [ ] 9. Écoute des alertes et notifications
 - [ ] 10. Onglets et accueil
 - [ ] 11. Alertes et détail

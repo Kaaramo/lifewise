@@ -99,6 +99,7 @@ export const textes = {
     saisirAdresse: "Saisir l'adresse à la main",
     champAdresse: 'Adresse du boîtier',
     exempleAdresse: 'http://192.168.1.24:8000',
+    adresseInvalide: 'Adresse invalide. Exemple : http://192.168.1.24:8000',
     chercherAdresse: 'Chercher à cette adresse',
     relier: 'Relier ce boîtier',
     pasDeBoitier: 'Pas de boîtier ? Un autre téléphone peut le remplacer',

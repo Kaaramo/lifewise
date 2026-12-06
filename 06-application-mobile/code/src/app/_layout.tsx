@@ -13,6 +13,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
+import { ToastHote } from '@/components/toast';
 import { couleurs } from '@/theme';
 
 SplashScreen.preventAutoHideAsync();
@@ -38,6 +39,7 @@ export default function RacineLayout() {
     <>
       <StatusBar style="light" />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: couleurs.fond } }} />
+      <ToastHote />
     </>
   );
 }

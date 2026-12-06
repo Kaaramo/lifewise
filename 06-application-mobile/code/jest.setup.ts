@@ -22,3 +22,9 @@ jest.mock('expo-secure-store', () => {
     }),
   };
 });
+
+jest.mock('react-native-safe-area-context', () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const simulation = require('react-native-safe-area-context/jest/mock');
+  return simulation.default ?? simulation;
+});
