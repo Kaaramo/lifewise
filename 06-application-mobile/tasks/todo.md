@@ -12,7 +12,7 @@ Chaque tâche est cochée « écrite, non testée » à son commit ; la vérific
 
 ## Écriture
 
-- [ ] 1. Socle Expo, thème, textes et heures
+- [x] 1. Socle Expo, thème, textes et heures (écrite, non testée)
 - [ ] 2. Contrat et formes de données
 - [ ] 3. Stockage local et aiguillage
 - [ ] 4. Client API, HTTP et démo

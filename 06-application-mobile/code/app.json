@@ -1,0 +1,72 @@
+{
+  "expo": {
+    "name": "LIFEWISE",
+    "slug": "lifewise",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icone.png",
+    "scheme": "lifewise",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0A0A0B",
+    "ios": {
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSLocalNetworkUsageDescription": "Le téléphone parle au boîtier sur le Wi-Fi de la maison."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0A0A0B",
+        "foregroundImage": "./assets/icone-android-avant.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "output": "single",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0A0A0B",
+          "image": "./assets/symbole.png",
+          "imageWidth": 120
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "La caméra sert au laboratoire vision et au rôle caméra du boîtier.",
+          "recordAudioAndroid": false,
+          "barcodeScannerEnabled": false
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#FF7A1A"
+        }
+      ],
+      [
+        "expo-calendar",
+        {
+          "calendarPermission": "L'agenda sert à rappeler l'objet utile à un rendez-vous."
+        }
+      ],
+      "expo-secure-store",
+      "expo-font"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    },
+    "extra": {
+      "serveurParDefaut": "http://192.168.1.10:8000",
+      "detectionMouvement": false,
+      "BLUETOOTH_LIAISON": false,
+      "modeDemo": false
+    }
+  }
+}
