@@ -7,7 +7,6 @@ import { decalerHeure, modifierAvecRetour } from '@/lib/reglages';
 
 jest.mock('@/components/toast', () => ({ afficherToast: jest.fn() }));
 
-process.env.TZ = 'Africa/Casablanca';
 
 const plage = { debut: '07:30', fin: '09:30', jours: [1, 2, 3, 4, 5] };
 const lundi831 = new Date('2026-12-07T08:31:00+01:00');

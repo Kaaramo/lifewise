@@ -14,7 +14,6 @@ jest.mock('expo-router', () => jest.requireActual('../outils-test/routeur').modu
 jest.mock('expo-notifications', () => ({ DEFAULT_ACTION_IDENTIFIER: 'defaut' }));
 jest.mock('expo-crypto', () => ({ randomUUID: () => '00000000-0000-4000-8000-000000000001' }));
 
-process.env.TZ = 'Africa/Casablanca';
 
 const plus31min = new Date(new Date(fixtures.decision.timestamp).getTime() + 31 * 60_000);
 

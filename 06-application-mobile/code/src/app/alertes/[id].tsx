@@ -72,15 +72,24 @@ export default function DetailAlerte() {
   const [envoi, setEnvoi] = useState<Action | null>(null);
   const [correction, setCorrection] = useState(false);
 
-  const charger = useCallback(async () => {
-    if (!id) return;
-    const v = await chargerVue(id);
-    setVue(v);
-    setIntrouvable(!v);
-  }, [id]);
+  const charger = useCallback(
+    (garde: { actif: boolean } = { actif: true }) => {
+      if (!id) return;
+      void chargerVue(id).then((v) => {
+        if (!garde.actif) return;
+        setVue(v);
+        setIntrouvable(!v);
+      });
+    },
+    [id],
+  );
 
   useEffect(() => {
-    void charger();
+    const garde = { actif: true };
+    charger(garde);
+    return () => {
+      garde.actif = false;
+    };
   }, [charger]);
 
   async function repondre(action: Action) {
@@ -89,7 +98,7 @@ export default function DetailAlerte() {
     try {
       await repondreDepuisEcran(vue.alerte.decision, action);
       if (router.canGoBack()) router.back();
-      else void charger();
+      else charger();
     } finally {
       setEnvoi(null);
     }
@@ -172,6 +181,7 @@ export default function DetailAlerte() {
       <Surtitre style={styles.surtitre}>{t.surtitrePourquoi}</Surtitre>
       <Frise etapes={etapes} />
       <FeuilleCorrection
+        key={correction ? 'ouverte' : 'fermee'}
         visible={correction}
         onFermer={() => setCorrection(false)}
         observationId={d.observation_ids[0] ?? d.id}

@@ -80,6 +80,12 @@ export default function CameraBoitier() {
     }
   }
 
+  // La détection appelle toujours la dernière version de « simuler ».
+  const simulerCourant = useRef(simuler);
+  useEffect(() => {
+    simulerCourant.current = simuler;
+  });
+
   // Détection automatique du départ, seulement si `extra.detectionMouvement` est activé.
   useEffect(() => {
     if (!extra().detectionMouvement || !autorise || !pret || !premierPlan) return;
@@ -99,7 +105,7 @@ export default function CameraBoitier() {
         const maintenant = new Date();
         if (mouvementDetecte(poidsPrecedent, poids) && peutEnvoyerAuto(dernierEnvoiAuto.current, maintenant)) {
           dernierEnvoiAuto.current = maintenant;
-          void simuler();
+          void simulerCourant.current();
         }
         poidsPrecedent = poids;
       } catch {
@@ -125,7 +131,7 @@ export default function CameraBoitier() {
   const viseur = { l: width, h: hauteurApercu };
   const cadre = envoyee?.cadrePersonne ? versViseur(envoyee.cadrePersonne, envoyee.image, viseur) : null;
 
-  let surtitre = t.enAttente;
+  let surtitre: string = t.enAttente;
   if (envoyee) surtitre = t.depart(heureLocale(envoyee.heure));
 
   return (

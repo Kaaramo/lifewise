@@ -2,7 +2,17 @@
 import { router } from 'expo-router';
 import { ArrowUp } from 'lucide-react-native';
 import { useEffect, useRef, useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import {
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+  type ScrollViewInstance,
+} from 'react-native';
 import Animated, {
   FadeIn,
   useAnimatedStyle,
@@ -18,7 +28,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Bouton } from '@/components/bouton';
 import { EnTete } from '@/components/en-tete';
 import { GraphiqueDeparts } from '@/components/graphique-departs';
-import { couleurEtat } from '@/components/pastille-etat';
 import { Symbole } from '@/components/symbole';
 import { api, estErreurApi } from '@/lib/api';
 import { questionSchema, type ReponseQuestion } from '@/lib/contrat/schemas';
@@ -80,7 +89,7 @@ export default function Demander() {
   const [question, setQuestion] = useState('');
   const [echanges, setEchanges] = useState<Echange[]>([]);
   const [habitudes, setHabitudes] = useState<boolean | null>(null);
-  const defilement = useRef<ScrollView>(null);
+  const defilement = useRef<ScrollViewInstance>(null);
 
   useEffect(() => {
     api()

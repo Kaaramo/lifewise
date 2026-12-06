@@ -3,7 +3,7 @@
  * champ de saisie invisible porte le clavier numérique ; les six cases affichent ce qu'il contient.
  */
 import { useImperativeHandle, useRef, type Ref } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, Text, TextInput, View, type TextInputInstance } from 'react-native';
 
 import { textes } from '@/textes';
 import { couleurs, polices } from '@/theme';
@@ -28,7 +28,7 @@ export function chiffresSeuls(texte: string): string {
 }
 
 export function ChampCode({ valeur, onChange, erreur, autoFocus, desactive, ref }: Props) {
-  const saisie = useRef<TextInput>(null);
+  const saisie = useRef<TextInputInstance>(null);
   useImperativeHandle(ref, () => ({ focus: () => saisie.current?.focus() }), []);
   const cases = Array.from({ length: LONGUEUR_CODE }, (_, i) => valeur[i] ?? '');
 
@@ -82,5 +82,5 @@ const styles = StyleSheet.create({
   },
   courante: { borderColor: couleurs.filet },
   chiffre: { fontFamily: polices.barlowDemiGras, fontSize: 24, color: couleurs.texte, fontVariant: ['tabular-nums'] },
-  saisie: { ...StyleSheet.absoluteFillObject, opacity: 0.01, color: 'transparent' },
+  saisie: { ...StyleSheet.absoluteFill, opacity: 0.01, color: 'transparent' },
 });

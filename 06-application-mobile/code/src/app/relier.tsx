@@ -41,10 +41,8 @@ export default function Relier() {
   const [verification, setVerification] = useState(false);
   const champ = useRef<ChampCodeRef>(null);
 
-  const chercher = useCallback(() => {
+  const decouvrirBoitier = useCallback(() => {
     let fini = false;
-    setRecherche('en_cours');
-    setErreur(null);
     const minuteur = setTimeout(() => {
       if (!fini) {
         fini = true;
@@ -71,7 +69,13 @@ export default function Relier() {
     };
   }, []);
 
-  useEffect(() => chercher(), [chercher]);
+  useEffect(() => decouvrirBoitier(), [decouvrirBoitier]);
+
+  function chercher() {
+    setRecherche('en_cours');
+    setErreur(null);
+    decouvrirBoitier();
+  }
 
   useEffect(() => {
     void lireNomBoitier().then((n) => n && setNomBoitier(n));

@@ -11,7 +11,7 @@ function aHeure(base: Date, hhmm: string, decalageJours = 0): Date {
   return new Date(base.getFullYear(), base.getMonth(), base.getDate() + decalageJours, h, m, 0, 0);
 }
 
-export function finDePause(choix: ChoixPause, maintenant: Date, plage: Pick<Plage, 'debut'>): Date {
+export function finDePause(choix: ChoixPause, maintenant: Date, plage: Pick<Plage, 'debut'> & Partial<Plage>): Date {
   if (choix === 'heure') return new Date(maintenant.getTime() + 3_600_000);
   if (choix === 'soir') {
     const soir = aHeure(maintenant, HEURE_DU_SOIR);
@@ -26,7 +26,7 @@ export function libelleFin(choix: ChoixPause, fin: Date): string {
 }
 
 /** Retrouve le choix qui a produit une fin de pause, pour l'afficher actif à la réouverture de l'écran. */
-export function choixDepuisFin(fin: Date, maintenant: Date, plage: Pick<Plage, 'debut'>): ChoixPause | null {
+export function choixDepuisFin(fin: Date, maintenant: Date, plage: Pick<Plage, 'debut'> & Partial<Plage>): ChoixPause | null {
   const choix: ChoixPause[] = ['soir', 'demain'];
   return choix.find((c) => finDePause(c, maintenant, plage).getTime() === fin.getTime()) ?? null;
 }

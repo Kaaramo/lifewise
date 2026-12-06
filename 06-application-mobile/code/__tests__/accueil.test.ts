@@ -3,7 +3,6 @@ import type { EtatConnexion } from '@/lib/alertes/magasin';
 import type { EtatServeur } from '@/lib/contrat/schemas';
 import { etatInitial } from '@/lib/demo/donnees';
 
-process.env.TZ = 'Africa/Casablanca';
 
 const lundi = new Date('2026-12-07T09:00:00+01:00');
 const etatPilote: EtatServeur = etatInitial(lundi);

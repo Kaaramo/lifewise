@@ -2,7 +2,7 @@
  * Feuille « Corriger l'observation » (SPEC §5.7) : pour chaque objet suivi, « Il était là » ou « Il n'était pas là »,
  * puis envoi à la route de correction partagée avec l'application web.
  */
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { api, estErreurApi } from '@/lib/api';
@@ -27,12 +27,11 @@ interface Props {
 const t = textes.correction;
 
 export function FeuilleCorrection({ visible, onFermer, observationId, objets }: Props) {
-  const [choix, setChoix] = useState<Record<string, Presence>>({});
+  // La feuille est remontée à chaque ouverture (clé côté parent) : son état part des observations du moment.
+  const [choix, setChoix] = useState<Record<string, Presence>>(() =>
+    Object.fromEntries(objets.map((o) => [o.label, o.etat === 'vu' ? 'present' : 'absent'])),
+  );
   const [envoi, setEnvoi] = useState(false);
-
-  useEffect(() => {
-    if (visible) setChoix(Object.fromEntries(objets.map((o) => [o.label, o.etat === 'vu' ? 'present' : 'absent'])));
-  }, [visible, objets]);
 
   async function envoyer() {
     setEnvoi(true);

@@ -95,10 +95,9 @@ function LigneAlerte({ element, maintenant }: { element: ElementAlertes; mainten
 export default function Alertes() {
   const { enAttente, version } = useAlertes();
   const { donnees, chargement, rafraichir } = useDonnees(() => api().alertes(7));
-  const [maintenant, setMaintenant] = useState(() => new Date());
+  const maintenant = new Date();
 
   useEffect(() => {
-    setMaintenant(new Date());
     if (version > 0) void rafraichir();
   }, [version, rafraichir]);
 

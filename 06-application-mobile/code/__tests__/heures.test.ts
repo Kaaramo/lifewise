@@ -1,18 +1,15 @@
-import { heureCourte, heureLocale, heureSynthese, jourCourt, jourLong } from '@/lib/heures';
+/*
+ * Les tests tournent dans un fuseau UTC+1 constant (jest.fuseau.js). Le contrat est en UTC ; l'application affiche
+ * dans le fuseau du téléphone.
+ */
+import { finLisible, heureCourte, heureLocale, heureSynthese, jourCourt, jourLong } from '@/lib/heures';
 
-const tzInitial = process.env.TZ;
-afterEach(() => {
-  process.env.TZ = tzInitial;
+test('le fuseau d\'essai est bien appliqué', () => {
+  expect(new Date('2026-12-07T07:31:00Z').getTimezoneOffset()).toBe(-60);
 });
 
-test('heure locale au Maroc', () => {
-  process.env.TZ = 'Africa/Casablanca';
+test('heure locale : 07:31 UTC s\'affiche 08:31 à UTC+1', () => {
   expect(heureLocale('2026-12-07T07:31:00Z')).toBe('08:31');
-});
-
-test('heure locale en UTC', () => {
-  process.env.TZ = 'UTC';
-  expect(heureLocale('2026-12-07T07:31:00Z')).toBe('07:31');
 });
 
 test('heure de synthèse', () => {
@@ -21,15 +18,19 @@ test('heure de synthèse', () => {
 });
 
 test('heure courte sans zéro initial', () => {
-  process.env.TZ = 'UTC';
-  expect(heureCourte('2026-12-07T09:31:00Z')).toBe('9:31');
-  expect(heureCourte('2026-12-07T18:00:00Z')).toBe('18:00');
+  expect(heureCourte('2026-12-07T08:31:00Z')).toBe('9:31');
+  expect(heureCourte('2026-12-07T17:00:00Z')).toBe('18:00');
 });
 
 test('jours', () => {
-  process.env.TZ = 'UTC';
   expect(jourCourt('2026-12-08T08:00:00Z')).toBe('MAR');
   expect(jourLong('2026-12-03T08:00:00Z')).toBe('jeudi 3 décembre');
+});
+
+test('fin de pause lisible', () => {
+  const lundi = new Date('2026-12-07T08:31:00+01:00');
+  expect(finLisible('2026-12-07T17:00:00Z', lundi)).toBe('18:00');
+  expect(finLisible('2026-12-08T06:30:00Z', lundi)).toBe('demain 7:30');
 });
 
 test('date invalide', () => {
