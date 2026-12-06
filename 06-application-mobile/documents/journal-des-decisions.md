@@ -56,3 +56,18 @@ La SPEC et le plan supposent le Maroc à UTC+1. La base tz 2026e de Node 24 (con
 UTC+0 depuis le 20/09/2026. L'application affiche dans le fuseau du téléphone : elle reste juste quoi que décide la
 base du téléphone. Les tests tournent dans un fuseau UTC+1 constant (`Etc/GMT-1`, `jest.fuseau.js`), indépendant des
 changements d'heure légale.
+
+## 06/12/2026, retouche après le premier essai sur téléphone
+
+| Décision | Motif |
+|---|---|
+| Entrée animée du logo à chaque lancement de l'application : les trois arcs arrivent en points, se tracent depuis leur milieu, le symbole monte et le mot se dévoile dessous (composition empilée), 2,2 s puis 0,5 s de sortie | Demande de Karamo après l'essai (« un écran blanc », « une animation du logo à chaque fois qu'on vient sur l'app ») ; geste repris de la fin de la vidéo validée le 21/11 |
+| Arcs aux couleurs de la marque du début à la fin, sans le passage vert et rouge de la vidéo | Au lancement, du rouge se lirait comme une alerte ; la couleur reste réservée aux états |
+| Tracés repris des SVG du logo (`symbole`, `empile-couleur-sur-noir`), aucune retouche de géométrie | Un dessin choisi ne se retouche pas |
+| Sortie en deux temps : le logo s'efface sur le noir, puis le noir s'ouvre sur l'écran | Un fondu unique superposait le logo de l'entrée à celui de Bienvenue |
+| Écran natif réduit à un fond `#0A0A0B` sans image, retiré au premier dessin de l'entrée | L'entrée part du noir : aucun saut entre l'écran natif et l'animation |
+| Rejouée à chaque lancement à froid, pas au retour depuis l'arrière-plan | Un retour dans l'application en cours ne la relance pas ; la rejouer à chaque bascule retarderait chaque réponse |
+| Ouverte depuis une notification : l'entrée s'efface tout de suite | La personne est sur le départ ; l'alerte passe avant la marque |
+| Sans mouvement (réglage d'accessibilité) : logo posé d'emblée, simple fondu | Aucun déplacement pour qui l'a demandé |
+| Expo Go affiche d'abord son propre écran (l'icône sur fond blanc) | Limite d'Expo Go depuis le SDK 52 ; l'écran natif noir ne se voit que dans une build de l'application |
+

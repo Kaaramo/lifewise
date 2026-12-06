@@ -36,6 +36,11 @@ Chaque tâche est cochée « écrite, non testée » à son commit ; la vérific
 - [x] 16.4 Rendu web à 390 px comparé aux maquettes (`documents/preuves/web/`)
 - [ ] 16.5 Essai sur téléphone avec Expo Go (Karamo), noté dans `documents/preuves/journal.md`
 
+## Retouche après essai (06/12/2026)
+
+- [x] Entrée animée du logo à chaque lancement, écran natif noir sans image (types, linter, 4 tests, rendu web image par image)
+- [ ] Revoir l'entrée sur le téléphone (Expo Go montre d'abord son propre écran avec l'icône ; l'écran natif noir ne se voit que dans une vraie build)
+
 ## À obtenir des autres équipes (SPEC §10.4)
 
 - [ ] Data : `confirm` dans `user.response` ; réception `POST /images`

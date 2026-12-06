@@ -1,6 +1,6 @@
 /**
- * Pile racine (SPEC §15) : polices de la charte chargées avant de masquer l'écran de démarrage, catégorie de
- * notification, renvoi des réponses en file, réponses données depuis une notification.
+ * Pile racine (SPEC §15) : entrée animée du logo à chaque lancement, polices de la charte chargées sous l'entrée,
+ * catégorie de notification, renvoi des réponses en file, réponses données depuis une notification.
  */
 import { Barlow_500Medium, Barlow_600SemiBold } from '@expo-google-fonts/barlow';
 import { BarlowCondensed_700Bold } from '@expo-google-fonts/barlow-condensed';
@@ -15,9 +15,10 @@ import * as Notifications from 'expo-notifications';
 import { router, Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
-import { Platform } from 'react-native';
+import { useCallback, useEffect, useState } from 'react';
+import { Platform, View } from 'react-native';
 
+import { Intro } from '@/components/intro';
 import { afficherToast, ToastHote } from '@/components/toast';
 import { surLiaisonPerdue } from '@/lib/api';
 import { configurerNotifications, retirerNotification, traiterReponseNotification } from '@/lib/notifications';
@@ -45,10 +46,11 @@ export default function RacineLayout() {
     BarlowCondensed_700Bold,
   });
   const pret = chargees || Boolean(erreur);
-
-  useEffect(() => {
-    if (pret) SplashScreen.hideAsync();
-  }, [pret]);
+  const [intro, setIntro] = useState(true);
+  const [abreger, setAbreger] = useState(false);
+  const finIntro = useCallback(() => setIntro(false), []);
+  // L'écran natif (fond noir sans image) se retire quand l'entrée a posé son premier dessin : aucun éclair.
+  const introAffichee = useCallback(() => void SplashScreen.hideAsync(), []);
 
   // Jeton refusé (401) : retour à la liaison, avec le rôle du téléphone (SPEC §7).
   useEffect(
@@ -85,18 +87,23 @@ export default function RacineLayout() {
     if (!pret || Platform.OS === 'web') return;
     void Notifications.getLastNotificationResponseAsync().then((r) => {
       if (!r) return;
+      // Ouverte depuis une alerte : la personne est sur le départ, l'entrée s'efface tout de suite.
+      setAbreger(true);
       void Notifications.clearLastNotificationResponseAsync();
       setTimeout(() => void traiterReponseNotification(r, ouvrirAlerte), 0);
     });
   }, [pret]);
 
-  if (!pret) return null;
-
   return (
-    <>
+    <View style={{ flex: 1, backgroundColor: couleurs.fond }}>
       <StatusBar style="light" />
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: couleurs.fond } }} />
-      <ToastHote />
-    </>
+      {pret ? (
+        <>
+          <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: couleurs.fond } }} />
+          <ToastHote />
+        </>
+      ) : null}
+      {intro ? <Intro pret={pret} abreger={abreger} onAffichee={introAffichee} onFin={finIntro} /> : null}
+    </View>
   );
 }
