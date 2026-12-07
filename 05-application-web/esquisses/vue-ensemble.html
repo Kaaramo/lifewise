@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Vue d'ensemble · LIFEWISE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@500;600&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="charte.css"><style>
+.ouverture { display: grid; grid-template-columns: 7fr 5fr; gap: 48px; align-items: center; }
+.video { display: flex; flex-direction: column; gap: 12px; }
+.ecran-video { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--filet); aspect-ratio: 16 / 9; }
+.ecran-video img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lecture { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 64px; height: 64px; border-radius: 50%;
+  background: rgba(244, 244, 242, 0.9); display: grid; place-items: center; padding-left: 3px; transition: transform 120ms; }
+.lecture:hover { transform: scale(1.05); }
+.chiffres-cles { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--filet);
+  border-bottom: 1px solid var(--filet); }
+.chiffres-cles > div { padding: 28px 24px; display: flex; flex-direction: column; gap: 6px; }
+.chiffres-cles > div + div { border-left: 1px solid var(--filet); }
+.chiffres-cles > div:first-child { padding-left: 0; }
+.grand { font-size: 64px; line-height: 64px; letter-spacing: -1px; }
+.chaine { margin-top: 40px; display: grid; grid-template-columns: 340px 1fr; gap: 48px; align-items: start; }
+.anneau { position: sticky; top: 64px; width: 320px; height: 320px; margin-top: 12px; }
+.anneau .centre { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.anneau .centre .chiffres { font-size: 72px; line-height: 72px; letter-spacing: -1px; }
+.anneau .centre .secondaire + .secondaire { margin-top: 2px; }
+.maillon { display: grid; grid-template-columns: 36px 1fr auto; gap: 16px; padding: 18px 24px; align-items: start; transition: background 120ms; }
+.maillon:hover { background: rgba(42, 44, 48, 0.4); }
+.maillon .num { color: var(--texte-2); font-size: 14px; line-height: 24px; }
+.maillon .corps { display: flex; flex-direction: column; }
+.maillon .preuve { font-size: 14px; line-height: 20px; margin-top: 6px; color: var(--texte); }
+.maillon .droite { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.maillon:first-child { border-radius: 16px 16px 0 0; } .maillon:last-child { border-radius: 0 0 16px 16px; }
+@media (max-width: 1279px) { .chaine { grid-template-columns: 1fr; } .anneau { position: relative; top: 0; margin: 0 auto; } }
+@media (max-width: 1023px) { .ouverture { grid-template-columns: 1fr; } }
+@media (max-width: 767px) {
+  .chiffres-cles { grid-template-columns: 1fr 1fr; }
+  .chiffres-cles > div { padding: 20px 16px; } .chiffres-cles > div:nth-child(3) { border-left: 0; padding-left: 0; }
+  .chiffres-cles > div:nth-child(n+3) { border-top: 1px solid var(--filet); }
+  .grand { font-size: 48px; line-height: 48px; }
+  .anneau { width: 260px; height: 260px; } .anneau svg { width: 260px; height: 260px; }
+  .anneau .centre .chiffres { font-size: 56px; line-height: 56px; }
+  .maillon { grid-template-columns: 28px 1fr; padding: 16px; } .maillon .droite { grid-column: 2; flex-direction: row; align-items: center; }
+}</style></head>
+<body>
+<aside class="menu"><a class="logo" href="vue-ensemble.html" aria-label="LIFEWISE, vue d'ensemble"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 837 256" role="img" aria-label="LIFEWISE"><g><path fill="#FF7A1A" d="M37.89 64.91 A110 110 0 0 1 218.11 64.91 L188.62 85.56 A74 74 0 0 0 67.38 85.56 Z M227.69 81.51 A110 110 0 0 1 137.59 237.58 L134.45 201.72 A74 74 0 0 0 195.07 96.73 Z"/><path fill="#2A2C30" d="M118.41 237.58 A110 110 0 0 1 28.31 81.51 L60.93 96.73 A74 74 0 0 0 121.55 201.72 Z"/></g><g transform="translate(316.00 161.00)"><path fill="#F4F4F2" d="M7.806884765625001 0.0V-66.0H18.746772635323662V-10.009294084821429H48.64197928292411V0.0Z M72.29831333705357 0.0V-66.0H83.23820120675224V0.0Z M113.406884765625 0.0V-66.0H154.48523228236607V-55.99070591517857H124.34677263532366V-37.50587768554688H150.06325299944197V-27.496583600725447H124.34677263532366V0.0Z M179.78402762276784 0.0V-66.0H220.4569534737723V-55.99070591517857H190.7239154924665V-38.514741734095985H216.97783133370535V-28.70815848214286H190.7239154924665V-10.009294084821429H220.74074863978794V0.0Z"/><path fill="#F4F4F2" d="M262.70452671595984 0.0 242.94694492885043 -66.0H254.04900146484374L268.5992253766741 -16.821385149274555L282.63747855050224 -66.0H293.53682425362723L307.48172973632813 -17.267348981584824L322.1253013392857 -66.0H333.22735787527904L313.20105834960935 0.0H301.6549140276228L288.0871514020647 -48.65438075474331L274.2506710379464 0.0Z M356.3811704799107 0.0V-66.0H367.32105834960936V0.0Z M419.1924096679687 1.1314285714285715Q414.0349741908482 1.1314285714285715 409.73790448869977 -0.08768502371651787Q405.4408347865513 -1.3067986188616072 402.16016784667966 -3.462168666294643Q398.879500906808 -5.617538713727679 396.7642040143694 -8.305150582449777Q394.6489071219308 -10.992762451171876 393.8550172642299 -13.983502546037947L404.5393887765067 -17.287254638671875Q405.81790858677454 -13.74775373186384 409.3970136369977 -11.130369873046876Q412.97611868722095 -8.512986014229911 418.26462995256696 -8.43190168108259Q424.34421700613836 -8.39135951450893 427.95679452078684 -10.947930123465403Q431.56937203543526 -13.504500732421876 431.56937203543526 -17.67572283063616Q431.56937203543526 -21.374578334263393 428.536648210798 -23.80339076450893Q425.5039243861607 -26.232203194754465 420.37851981026785 -27.53712576729911L412.30580043247767 -29.599148123604913Q407.64432024274555 -30.811661028180804 403.9605766950335 -33.196613682338175Q400.27683314732144 -35.58156633649554 398.1558735874721 -39.16536150251116Q396.03491402762273 -42.74915666852679 396.03491402762273 -47.59827026367188Q396.03491402762273 -56.82600690569197 402.03666530064174 -61.97871773856027Q408.0384165736607 -67.13142857142857 419.2461532156808 -67.13142857142857Q425.6302410016741 -67.13142857142857 430.3647977992466 -65.17923836844308Q435.0993545968192 -63.227048165457596 438.21832188197544 -59.893106689453134Q441.3372891671317 -56.559165213448665 442.8477366420201 -52.286153215680805L432.257650844029 -48.90131678989956Q430.87258196149554 -52.66805524553572 427.3811619349889 -55.11807678222657Q423.88974190848216 -57.568098318917414 418.70871773856027 -57.568098318917414Q413.3532615443638 -57.568098318917414 410.2653871372768 -55.02519810267857Q407.17751273018973 -52.48229788643974 407.17751273018973 -48.028218645368305Q407.17751273018973 -44.34256452287947 409.61292585100443 -42.31729771205357Q412.0483389718192 -40.29203090122768 416.13941476004464 -39.255826067243305L424.25267630440845 -37.247547258649554Q433.19286568777903 -35.093115234375006 438.0537736293248 -29.792375139508934Q442.9146815708705 -24.49163504464286 442.9146815708705 -18.118872593470982Q442.9146815708705 -12.473055071149554 440.1865275355748 -8.135443202427457Q437.458373500279 -3.7978313337053575 432.1642340959821 -1.3332013811383931Q426.87009469168527 1.1314285714285715 419.1924096679687 1.1314285714285715Z M469.52402762276785 0.0V-66.0H510.1969534737723V-55.99070591517857H480.4639154924665V-38.514741734095985H506.71783133370536V-28.70815848214286H480.4639154924665V-10.009294084821429H510.4807486397879V0.0Z"/></g></svg>
+</a>
+<p class="surtitre projet">Projet de Computer Vision · BDAI3</p><nav aria-label="Onglets"><a class="entree active" href="vue-ensemble.html"><span class="num">01</span>Vue d'ensemble</a><a class="entree" href="#"><span class="num">02</span>Le projet</a><a class="entree" href="#"><span class="num">03</span>Architecture</a><a class="entree" href="equipes.html"><span class="num">04</span>Équipes</a><a class="entree" href="resultats.html"><span class="num">05</span>Résultats</a><a class="entree" href="application.html"><span class="num">06</span>Application mobile</a><a class="entree" href="#"><span class="num">07</span>Avancement</a><a class="entree" href="#"><span class="num">08</span>Ressources</a></nav>
+<div class="pied">État au 10 décembre 2026<br>Pr. Otman Aghzout · ENSA Tétouan</div></aside>
+<header class="barre"><span class="symbole"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="LIFEWISE"><g><path fill="#FF7A1A" d="M37.89 64.91 A110 110 0 0 1 218.11 64.91 L188.62 85.56 A74 74 0 0 0 67.38 85.56 Z M227.69 81.51 A110 110 0 0 1 137.59 237.58 L134.45 201.72 A74 74 0 0 0 195.07 96.73 Z"/><path fill="#2A2C30" d="M118.41 237.58 A110 110 0 0 1 28.31 81.51 L60.93 96.73 A74 74 0 0 0 121.55 201.72 Z"/></g></svg>
+</span><span class="onglet">Vue d'ensemble</span>
+<button class="bouton-menu" aria-label="Ouvrir le menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F4F4F2" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></header>
+<main class="contenu"><div class="page">
+<section class="ouverture">
+  <div>
+    <p class="surtitre">LIFEWISE · Assistant personnel contextuel</p>
+    <h1 class="titre-page">Au bon moment, sans qu'on le demande.</h1>
+    <p class="intro">Un boîtier voit l'utilisateur partir, un modèle de vision repère ce qu'il emporte, un petit modèle de
+    langage décide, et le téléphone l'invite à vérifier. Douze élèves ingénieurs, six sous‑équipes, un scénario pilote :
+    la sortie du domicile.</p>
+    <div class="actions"><a class="pilule principale" href="#chaine">Voir la chaîne</a>
+    <a class="pilule" href="#">Ouvrir les ressources</a></div>
+  </div>
+  <figure class="video">
+    <div class="ecran-video"><img src="medias/affiche.jpg" alt="">
+      <button class="lecture" aria-label="Lire la vidéo de présentation"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#0A0A0B"/></svg></button>
+    </div>
+    <figcaption class="secondaire">Vidéo de présentation, 1 min 55</figcaption>
+  </figure>
+</section>
+
+<section class="chiffres-cles bloc">
+  <div><span class="grand chiffres">12</span><span class="secondaire">membres, en six sous‑équipes</span></div>
+  <div><span class="grand chiffres">7</span><span class="secondaire">maillons, du capteur à l'historique</span></div>
+  <div><span class="grand chiffres">6</span><span class="secondaire">modèles comparés sur nos images</span></div>
+  <div><span class="grand chiffres">44</span><span class="secondaire">commits sur le dépôt, toutes branches</span></div>
+</section>
+
+<section class="bloc" id="chaine">
+  <p class="surtitre">La chaîne</p>
+  <h2 class="titre-bloc">Sept maillons, une sous‑équipe chacun.</h2>
+  <div class="chaine">
+    <div class="anneau"><svg viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="Avancement des sept maillons"><circle cx="160" cy="160" r="124" fill="none" stroke="#121315" stroke-width="22"/><path d="M167.57 36.23 A124 124 0 0 1 252.05 76.91" fill="none" stroke="#2A2C30" stroke-width="22"/><text x="226.8" y="26.3" text-anchor="middle" font-family="Barlow" font-weight="600" font-size="14" fill="#8B8F96">01</text><path d="M261.49 88.75 A124 124 0 0 1 282.35 180.16" fill="none" stroke="#2BD67B" stroke-width="22"/><text x="310.1" y="130.7" text-anchor="middle" font-family="Barlow" font-weight="600" font-size="14" fill="#8B8F96">02</text><path d="M278.98 194.92 A124 124 0 0 1 220.52 268.23" fill="none" stroke="#FFC233" stroke-width="22"/><text x="280.4" y="261.0" text-anchor="middle" font-family="Barlow" font-weight="600" font-size="14" fill="#8B8F96">03</text><path d="M206.88 274.80 A124 124 0 0 1 113.12 274.80" fill="none" stroke="#2BD67B" stroke-width="22"/><text x="160.0" y="319.0" text-anchor="middle" font-family="Barlow" font-weight="600" font-size="14" fill="#8B8F96">04</text><path d="M99.48 268.23 A124 124 0 0 1 41.02 194.92" fill="none" stroke="#FFC233" stroke-width="22"/><text x="39.6" y="261.0" text-anchor="middle" font-family="Barlow" font-weight="600" font-size="14" fill="#8B8F96">05</text><path d="M37.65 180.16 A124 124 0 0 1 58.51 88.75" fill="none" stroke="#FFC233" stroke-width="22"/><text x="9.9" y="130.7" text-anchor="middle" font-family="Barlow" font-weight="600" font-size="14" fill="#8B8F96">06</text><path d="M67.95 76.91 A124 124 0 0 1 152.43 36.23" fill="none" stroke="#FFC233" stroke-width="22"/><text x="93.2" y="26.3" text-anchor="middle" font-family="Barlow" font-weight="600" font-size="14" fill="#8B8F96">07</text></svg>
+      <div class="centre"><span class="chiffres">2</span><span class="secondaire">maillons faits sur 7</span>
+      <span class="secondaire">4 en cours, 1 à confirmer</span></div></div>
+    <div class="carte lignes"><a class="maillon" href="equipes.html">
+  <span class="num chiffres">01</span>
+  <span class="corps"><span class="titre-ligne">Capteurs</span><span class="equipe">Équipe 1, IoT et matériel</span>
+  <span class="preuve">Montage présenté par l'équipe IoT à la remise.</span></span>
+  <span class="droite"><span class="etat a-confirmer">À confirmer</span><span class="secondaire">0 sur 2 tâches</span></span></a><a class="maillon" href="equipes.html">
+  <span class="num chiffres">02</span>
+  <span class="corps"><span class="titre-ligne">Prétraitement</span><span class="equipe">Équipe 2, Data</span>
+  <span class="preuve">Prétraitement et objet contexte écrits, avec leurs tests.</span></span>
+  <span class="droite"><span class="etat fait">Fait</span><span class="secondaire">2 sur 2 tâches</span></span></a><a class="maillon" href="equipes.html">
+  <span class="num chiffres">03</span>
+  <span class="corps"><span class="titre-ligne">Analyse VLM</span><span class="equipe">Équipe 3, Vision</span>
+  <span class="preuve">Trois modèles évalués sur vingt images annotées ; piste YOLO-World.</span></span>
+  <span class="droite"><span class="etat en-cours">En cours</span><span class="secondaire">1 sur 3 tâches</span></span></a><a class="maillon" href="equipes.html">
+  <span class="num chiffres">04</span>
+  <span class="corps"><span class="titre-ligne">Fusion contextuelle</span><span class="equipe">Équipe 4, Décision et backend</span>
+  <span class="preuve">Règles du scénario pilote écrites, avec 22 tests.</span></span>
+  <span class="droite"><span class="etat fait">Fait</span><span class="secondaire">1 sur 1 tâche</span></span></a><a class="maillon" href="equipes.html">
+  <span class="num chiffres">05</span>
+  <span class="corps"><span class="titre-ligne">Décision SLM</span><span class="equipe">Équipe 4, Décision et backend</span>
+  <span class="preuve">Trois petits modèles comparés ; les règles décident, Phi-4 Mini rédige.</span></span>
+  <span class="droite"><span class="etat en-cours">En cours</span><span class="secondaire">2 sur 3 tâches</span></span></a><a class="maillon" href="equipes.html">
+  <span class="num chiffres">06</span>
+  <span class="corps"><span class="titre-ligne">Notification mobile</span><span class="equipe">Équipe 6, Application mobile</span>
+  <span class="preuve">Application et notifications prêtes ; branchement à l'API à venir.</span></span>
+  <span class="droite"><span class="etat en-cours">En cours</span><span class="secondaire">1 sur 2 tâches</span></span></a><a class="maillon" href="equipes.html">
+  <span class="num chiffres">07</span>
+  <span class="corps"><span class="titre-ligne">Historique local</span><span class="equipe">Équipes 2, 4 et 5</span>
+  <span class="preuve">Schéma SQLite et historique écrits ; branchement à l'API à venir.</span></span>
+  <span class="droite"><span class="etat en-cours">En cours</span><span class="secondaire">1 sur 3 tâches</span></span></a></div>
+  </div>
+</section></div></main>
+</body></html>

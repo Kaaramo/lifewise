@@ -12,7 +12,7 @@ Remise le jeudi 10/12/2026, présentation finale la semaine du 14/12.
 
 ## Lot 1
 
-- [ ] 0. Esquisses HTML (vue d'ensemble, équipes, résultats, application) : validation de Karamo
+- [ ] 0. Esquisses HTML (vue d'ensemble, équipes, résultats, application) : composées et relues le 07/12, en attente de la validation de Karamo
 - [ ] 1. Socle Next.js et jetons de la charte
 - [ ] 2. Contenu typé et validé ; états et contributions confirmés par Karamo
 - [ ] 3. Médias et script de copie ; photos du Drive (accord de Karamo)
