@@ -3,46 +3,59 @@
 <meta name="robots" content="noindex, nofollow"><title>Application mobile · LIFEWISE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@500;600&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="charte.css"><style>
-.telephones { margin-top: 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-.ecran { display: flex; flex-direction: column; gap: 14px; }
-.cadre { display: block; border-radius: 32px; overflow: hidden; border: 1px solid var(--filet); background: var(--surface);
-  transition: border-color 120ms; }
-.cadre:hover { border-color: var(--texte-2); }
+<link rel="stylesheet" href="charte.css"><style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.scene { height: calc(100vh - 160px); min-height: 640px; }
+.plateau { flex-direction: row; gap: 18px; align-items: center; justify-content: center; padding: 24px; }
+.ecran { flex: 1; max-width: 238px; display: flex; flex-direction: column; gap: 12px; animation: monte 700ms var(--sortie) both;
+  animation-delay: calc(var(--i) * 70ms); }
+@keyframes monte { from { transform: translateY(14px); opacity: 0; } }
+.cadre { display: block; border-radius: 28px; overflow: hidden; border: 1px solid var(--filet);
+  transition: transform 320ms var(--sortie), border-color 200ms; }
+.cadre:hover { transform: translateY(-4px); border-color: var(--texte-2); }
 .cadre img { width: 100%; display: block; aspect-ratio: 1170 / 2532; object-fit: cover; }
-.ecran figcaption p { margin-top: 4px; }
-.prouve { display: flex; flex-direction: column; } .prouve p:not(.surtitre) { padding: 14px 0; border-top: 1px solid var(--filet); }
-.prouve .surtitre { margin-bottom: 12px; }
-@media (max-width: 1023px) { .telephones { grid-template-columns: repeat(4, 240px); overflow-x: auto; padding-bottom: 8px; }
-  .volet { max-width: 100%; overflow-x: auto; } .volet button { white-space: nowrap; } }</style></head>
+.ecran figcaption { display: flex; flex-direction: column; gap: 2px; }
+.titre-e { font-weight: 600; font-size: 14px; }
+.prouve ul { list-style: none; margin-top: 8px; }
+.prouve li { display: flex; flex-direction: column; gap: 2px; padding: 14px 0; border-top: 1px solid var(--filet); }
+.prouve li:first-child { border-top: 0; }
+.gros { font-size: 34px; line-height: 36px; }
+@media (max-width: 1023px) {
+  .scene { height: auto; }
+  .plateau { overflow-x: auto; justify-content: flex-start; }
+  .ecran { flex: 0 0 200px; }
+  .tete-ecran .volet { max-width: 100%; overflow-x: auto; } .volet button { white-space: nowrap; }
+}</style></head>
 <body>
 <aside class="menu"><a class="logo" href="vue-ensemble.html" aria-label="LIFEWISE, vue d'ensemble"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 837 256" role="img" aria-label="LIFEWISE"><g><path fill="#FF7A1A" d="M37.89 64.91 A110 110 0 0 1 218.11 64.91 L188.62 85.56 A74 74 0 0 0 67.38 85.56 Z M227.69 81.51 A110 110 0 0 1 137.59 237.58 L134.45 201.72 A74 74 0 0 0 195.07 96.73 Z"/><path fill="#2A2C30" d="M118.41 237.58 A110 110 0 0 1 28.31 81.51 L60.93 96.73 A74 74 0 0 0 121.55 201.72 Z"/></g><g transform="translate(316.00 161.00)"><path fill="#F4F4F2" d="M7.806884765625001 0.0V-66.0H18.746772635323662V-10.009294084821429H48.64197928292411V0.0Z M72.29831333705357 0.0V-66.0H83.23820120675224V0.0Z M113.406884765625 0.0V-66.0H154.48523228236607V-55.99070591517857H124.34677263532366V-37.50587768554688H150.06325299944197V-27.496583600725447H124.34677263532366V0.0Z M179.78402762276784 0.0V-66.0H220.4569534737723V-55.99070591517857H190.7239154924665V-38.514741734095985H216.97783133370535V-28.70815848214286H190.7239154924665V-10.009294084821429H220.74074863978794V0.0Z"/><path fill="#F4F4F2" d="M262.70452671595984 0.0 242.94694492885043 -66.0H254.04900146484374L268.5992253766741 -16.821385149274555L282.63747855050224 -66.0H293.53682425362723L307.48172973632813 -17.267348981584824L322.1253013392857 -66.0H333.22735787527904L313.20105834960935 0.0H301.6549140276228L288.0871514020647 -48.65438075474331L274.2506710379464 0.0Z M356.3811704799107 0.0V-66.0H367.32105834960936V0.0Z M419.1924096679687 1.1314285714285715Q414.0349741908482 1.1314285714285715 409.73790448869977 -0.08768502371651787Q405.4408347865513 -1.3067986188616072 402.16016784667966 -3.462168666294643Q398.879500906808 -5.617538713727679 396.7642040143694 -8.305150582449777Q394.6489071219308 -10.992762451171876 393.8550172642299 -13.983502546037947L404.5393887765067 -17.287254638671875Q405.81790858677454 -13.74775373186384 409.3970136369977 -11.130369873046876Q412.97611868722095 -8.512986014229911 418.26462995256696 -8.43190168108259Q424.34421700613836 -8.39135951450893 427.95679452078684 -10.947930123465403Q431.56937203543526 -13.504500732421876 431.56937203543526 -17.67572283063616Q431.56937203543526 -21.374578334263393 428.536648210798 -23.80339076450893Q425.5039243861607 -26.232203194754465 420.37851981026785 -27.53712576729911L412.30580043247767 -29.599148123604913Q407.64432024274555 -30.811661028180804 403.9605766950335 -33.196613682338175Q400.27683314732144 -35.58156633649554 398.1558735874721 -39.16536150251116Q396.03491402762273 -42.74915666852679 396.03491402762273 -47.59827026367188Q396.03491402762273 -56.82600690569197 402.03666530064174 -61.97871773856027Q408.0384165736607 -67.13142857142857 419.2461532156808 -67.13142857142857Q425.6302410016741 -67.13142857142857 430.3647977992466 -65.17923836844308Q435.0993545968192 -63.227048165457596 438.21832188197544 -59.893106689453134Q441.3372891671317 -56.559165213448665 442.8477366420201 -52.286153215680805L432.257650844029 -48.90131678989956Q430.87258196149554 -52.66805524553572 427.3811619349889 -55.11807678222657Q423.88974190848216 -57.568098318917414 418.70871773856027 -57.568098318917414Q413.3532615443638 -57.568098318917414 410.2653871372768 -55.02519810267857Q407.17751273018973 -52.48229788643974 407.17751273018973 -48.028218645368305Q407.17751273018973 -44.34256452287947 409.61292585100443 -42.31729771205357Q412.0483389718192 -40.29203090122768 416.13941476004464 -39.255826067243305L424.25267630440845 -37.247547258649554Q433.19286568777903 -35.093115234375006 438.0537736293248 -29.792375139508934Q442.9146815708705 -24.49163504464286 442.9146815708705 -18.118872593470982Q442.9146815708705 -12.473055071149554 440.1865275355748 -8.135443202427457Q437.458373500279 -3.7978313337053575 432.1642340959821 -1.3332013811383931Q426.87009469168527 1.1314285714285715 419.1924096679687 1.1314285714285715Z M469.52402762276785 0.0V-66.0H510.1969534737723V-55.99070591517857H480.4639154924665V-38.514741734095985H506.71783133370536V-28.70815848214286H480.4639154924665V-10.009294084821429H510.4807486397879V0.0Z"/></g></svg>
 </a>
-<p class="surtitre projet">Projet de Computer Vision · BDAI3</p><nav aria-label="Onglets"><a class="entree" href="vue-ensemble.html"><span class="num">01</span>Vue d'ensemble</a><a class="entree" href="#"><span class="num">02</span>Le projet</a><a class="entree" href="#"><span class="num">03</span>Architecture</a><a class="entree" href="equipes.html"><span class="num">04</span>Équipes</a><a class="entree" href="resultats.html"><span class="num">05</span>Résultats</a><a class="entree active" href="application.html"><span class="num">06</span>Application mobile</a><a class="entree" href="#"><span class="num">07</span>Avancement</a><a class="entree" href="#"><span class="num">08</span>Ressources</a></nav>
-<div class="pied">État au 10 décembre 2026<br>Pr. Otman Aghzout · ENSA Tétouan</div></aside>
+<nav aria-label="Onglets"><a class="entree" href="vue-ensemble.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Vue d'ensemble</a><a class="entree" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Le projet</a><a class="entree" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M6 9v3a3 3 0 0 0 3 3h6"/></svg>Architecture</a><a class="entree" href="equipes.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Équipes</a><a class="entree" href="resultats.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><circle cx="8" cy="15" r="1.4"/><circle cx="12" cy="10" r="1.4"/><circle cx="17" cy="7" r="1.4"/><circle cx="16" cy="14" r="1.4"/></svg>Résultats</a><a class="entree active" href="application.html" aria-current=page><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>Application mobile</a><a class="entree" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h3M8 17h6"/></svg>Avancement</a><a class="entree" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>Ressources</a></nav>
+<div class="pied"><strong>État au 10 décembre 2026</strong><span class="secondaire">Pr. Otman Aghzout, ENSA Tétouan</span></div></aside>
 <header class="barre"><span class="symbole"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="LIFEWISE"><g><path fill="#FF7A1A" d="M37.89 64.91 A110 110 0 0 1 218.11 64.91 L188.62 85.56 A74 74 0 0 0 67.38 85.56 Z M227.69 81.51 A110 110 0 0 1 137.59 237.58 L134.45 201.72 A74 74 0 0 0 195.07 96.73 Z"/><path fill="#2A2C30" d="M118.41 237.58 A110 110 0 0 1 28.31 81.51 L60.93 96.73 A74 74 0 0 0 121.55 201.72 Z"/></g></svg>
 </span><span class="onglet">Application mobile</span>
-<button class="bouton-menu" aria-label="Ouvrir le menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F4F4F2" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></header>
-<main class="contenu"><div class="page">
-<p class="surtitre">06 · Application mobile</p>
-<h1 class="titre-page">L'alerte, jusque dans la main.</h1>
-<p class="intro">Treize écrans, quatre parcours. L'application reçoit la décision, invite à vérifier, garde l'historique
-et laisse l'utilisateur maîtriser sa collecte.</p>
-<div class="volet" role="tablist" style="margin-top:40px"><button role="tab" aria-selected="false">L'entrée</button>
-<button role="tab" aria-selected="true">Tous les jours</button><button role="tab" aria-selected="false">Comprendre et garder la main</button>
-<button role="tab" aria-selected="false">La démonstration</button></div>
-<div class="telephones"><figure class="ecran"><button class="cadre" aria-label="Agrandir l'écran Accueil">
+<button class="bouton-menu" aria-label="Ouvrir le menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></header>
+<main class="contenu">
+<div class="tete-ecran"><h1 class="annonce">L'alerte, jusque dans la main. <span>Treize écrans, quatre parcours, un mode
+démonstration.</span></h1>
+<div class="cote"><div class="volet" role="tablist"><button role="tab" aria-selected="false">L'entrée</button>
+<button role="tab" aria-selected="true">Tous les jours</button><button role="tab" aria-selected="false">Garder la main</button>
+<button role="tab" aria-selected="false">Démonstration</button></div></div></div>
+<div class="grille scene">
+  <section class="tuile plateau" style="grid-column:1/10"><figure class="ecran" style="--i:0"><button class="cadre" aria-label="Agrandir l'écran Accueil">
   <img src="medias/04-accueil.webp" alt="Écran Accueil"></button>
-  <figcaption><span class="secondaire chiffres">04</span> <span class="titre-ligne">Accueil</span><p class="secondaire">L'anneau dit ce que la caméra voit des trois objets, en direct.</p></figcaption></figure><figure class="ecran"><button class="cadre" aria-label="Agrandir l'écran Notification">
+  <figcaption><span class="titre-e">Accueil</span><span class="secondaire">L'anneau dit ce que la caméra voit des trois objets.</span></figcaption></figure><figure class="ecran" style="--i:1"><button class="cadre" aria-label="Agrandir l'écran Notification">
   <img src="medias/05-notification-ecran-verrouille.webp" alt="Écran Notification"></button>
-  <figcaption><span class="secondaire chiffres">05</span> <span class="titre-ligne">Notification</span><p class="secondaire">« Pensez à vérifier votre portefeuille », avec trois réponses sans ouvrir l'application.</p></figcaption></figure><figure class="ecran"><button class="cadre" aria-label="Agrandir l'écran Alertes">
+  <figcaption><span class="titre-e">Notification</span><span class="secondaire">Trois réponses, sans ouvrir l'application.</span></figcaption></figure><figure class="ecran" style="--i:2"><button class="cadre" aria-label="Agrandir l'écran Alertes">
   <img src="medias/06-alertes.webp" alt="Écran Alertes"></button>
-  <figcaption><span class="secondaire chiffres">06</span> <span class="titre-ligne">Alertes</span><p class="secondaire">Les alertes de la semaine et la réponse donnée à chacune.</p></figcaption></figure><figure class="ecran"><button class="cadre" aria-label="Agrandir l'écran Détail d'une alerte">
+  <figcaption><span class="titre-e">Alertes</span><span class="secondaire">La semaine, et la réponse donnée à chaque alerte.</span></figcaption></figure><figure class="ecran" style="--i:3"><button class="cadre" aria-label="Agrandir l'écran Détail d'une alerte">
   <img src="medias/07-detail-alerte.webp" alt="Écran Détail d'une alerte"></button>
-  <figcaption><span class="secondaire chiffres">07</span> <span class="titre-ligne">Détail d'une alerte</span><p class="secondaire">Ce que la caméra a vu, à quelle heure, et pourquoi l'alerte est partie.</p></figcaption></figure></div>
-<section class="bloc prouve"><p class="surtitre">Ce qui est prouvé</p>
-<p>Construite avec Expo (React Native) : elle s'ouvre sur un téléphone avec Expo Go.</p>
-<p>148 tests automatiques, tous passés ; types et linter sans erreur.</p>
-<p>Mode démonstration : elle joue le scénario pilote sans serveur, en attendant l'API du backend.</p>
-<a class="lien" href="#" style="align-self:flex-start;margin-top:20px">Voir le code</a></section></div></main>
+  <figcaption><span class="titre-e">Détail d'une alerte</span><span class="secondaire">Ce que la caméra a vu, et pourquoi l'alerte est partie.</span></figcaption></figure></section>
+  <section class="tuile prouve" style="grid-column:10/13">
+    <div class="tuile-tete"><span class="nom-tuile">Ce qui est prouvé</span></div>
+    <ul><li><span class="chiffres gros">148</span><span>tests automatiques, tous passés ; types et linter sans erreur.</span></li>
+    <li><span class="chiffres gros">13</span><span>écrans, ouverts sur un téléphone avec Expo Go.</span></li>
+    <li><span class="chiffres gros">3</span><span>réponses à une alerte : rappeler dans 5 min, je l'ai, ignorer.</span></li></ul>
+    <p class="secondaire">Le mode démonstration joue le scénario pilote sans serveur, en attendant l'API du backend.</p>
+    <a class="pilule" href="#" style="margin-top:auto;align-self:flex-start">Voir le code</a>
+  </section>
+</div></main>
 </body></html>

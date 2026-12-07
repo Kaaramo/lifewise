@@ -3,116 +3,100 @@
 <meta name="robots" content="noindex, nofollow"><title>Équipes · LIFEWISE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@500;600&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="charte.css"><style>
-.organigramme { margin-top: 48px; display: flex; gap: 48px; padding-bottom: 20px; }
-.organigramme p { display: flex; gap: 12px; align-items: baseline; font-weight: 600; }
-.equipes { margin-top: 8px; }
-.tete { width: 100%; display: grid; grid-template-columns: 48px 1fr auto 150px 24px; gap: 20px; align-items: center;
-  padding: 20px 24px; text-align: left; transition: background 120ms; }
-.tete:hover { background: rgba(42, 44, 48, 0.4); }
-.ligne-equipe:first-child .tete { border-radius: 16px 16px 0 0; } .ligne-equipe:last-child .tete { border-radius: 0 0 16px 16px; }
-.tete .num { font-size: 28px; line-height: 28px; }
-.tete .nom { display: flex; flex-direction: column; }
-.avatars { display: flex; } .avatars .initiales + .initiales { margin-left: -8px; }
-.progres { display: flex; align-items: center; gap: 12px; }
-.ouverte .chevron svg { transform: rotate(180deg); }
-.details { padding: 0 24px 28px 92px; display: flex; flex-direction: column; gap: 16px; }
-.mission { max-width: 68ch; color: var(--texte-2); }
-.details .surtitre { margin-top: 12px; }
-.details .tableau { border: 0; border-radius: 0; background: none; border-top: 1px solid var(--filet); border-bottom: 1px solid var(--filet); }
-.details .tableau th:first-child, .details .tableau td:first-child { padding-left: 0; }
-.membre { display: grid; grid-template-columns: 48px 1fr auto; gap: 16px; padding: 16px 0; align-items: start; }
-.membres { border-top: 1px solid var(--filet); border-bottom: 1px solid var(--filet); }
-.grand-av { width: 48px; height: 48px; font-size: 15px; border: 0; }
-.role { font-weight: 400; font-size: 13px; color: var(--texte-2); margin-left: 8px; }
-.contribution { margin-top: 4px; max-width: 64ch; font-size: 15px; line-height: 23px; }
-.cote { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
-@media (max-width: 767px) {
-  .organigramme { flex-direction: column; gap: 8px; margin-top: 32px; }
-  .tete { grid-template-columns: 32px 1fr 24px; padding: 16px; gap: 12px; }
-  .tete .avatars { display: none; } .tete .progres { grid-column: 2; grid-row: 2; }
-  .tete .chevron { grid-column: 3; grid-row: 1; }
-  .details { padding: 0 16px 24px; }
-  .membre { grid-template-columns: 40px 1fr; } .grand-av { width: 40px; height: 40px; }
-  .cote { grid-column: 2; flex-direction: row; align-items: center; gap: 16px; }
-  .details .tableau thead { display: none; }
-  .details .tableau table, .details .tableau tbody { display: block; }
-  .details .tableau tr { display: grid; grid-template-columns: 36px 1fr auto; grid-template-areas: 'num tache tache' '. sem etat';
-    gap: 6px 8px; padding: 14px 0; }
-  .details .tableau tr + tr { border-top: 1px solid var(--filet); }
-  .details .tableau td { display: block; padding: 0; border: 0; }
-  .details .tableau td + td { border-left: 0; }
-  .details .tableau td:nth-child(1) { grid-area: num; text-align: left; }
-  .details .tableau td:nth-child(2) { grid-area: tache; font-weight: 400; }
-  .details .tableau td:nth-child(3) { grid-area: sem; color: var(--texte-2); font-size: 13px; align-self: center; }
-  .details .tableau td:nth-child(4) { grid-area: etat; }
+<link rel="stylesheet" href="charte.css"><style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.trame { height: calc(100vh - 160px); min-height: 640px; grid-template-rows: 1fr 1fr; }
+.equipe { text-align: left; gap: 0; }
+.equipe .haut { display: flex; justify-content: space-between; align-items: flex-start; }
+.equipe .numero { font-size: 44px; line-height: 44px; color: var(--texte-2); }
+.equipe .progres { position: relative; width: 64px; height: 64px; display: grid; place-items: center; }
+.equipe .progres svg { position: absolute; inset: 0; }
+.equipe .fraction { font-size: 17px; } .equipe .fraction small { font-size: 12px; color: var(--texte-2); }
+.equipe .titre { font-weight: 300; font-size: 24px; line-height: 28px; letter-spacing: -0.5px; margin-top: 14px; text-wrap: balance; }
+.equipe .membres { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+.equipe .membre { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+.equipe .derniere { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--filet); display: flex; flex-direction: column;
+  gap: 2px; font-size: 14px; }
+.equipe.choisie { border-color: var(--texte-2); }
+.voile { position: fixed; inset: 0; background: rgba(10, 10, 11, 0.6); }
+.panneau { position: fixed; top: 0; right: 0; bottom: 0; width: 520px; background: var(--surface); border-left: 1px solid var(--filet);
+  padding: 28px 28px 32px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px;
+  animation: entre 420ms var(--sortie); }
+@keyframes entre { from { transform: translateX(32px); opacity: 0; } }
+.panneau-tete { display: flex; justify-content: space-between; align-items: flex-start; }
+.numero-p { font-size: 44px; line-height: 44px; color: var(--texte-2); }
+.panneau h2 { font-weight: 300; font-size: 30px; line-height: 34px; letter-spacing: -0.8px; margin-top: 10px; }
+.fermer { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--filet); display: grid; place-items: center; }
+.mission { color: var(--texte-2); }
+.panneau h3 { margin-top: 10px; display: flex; justify-content: space-between; }
+.liste-membres, .liste-taches { list-style: none; }
+.liste-membres li { display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding: 14px 0; border-top: 1px solid var(--filet); }
+.grand-av { width: 44px; height: 44px; font-size: 14px; box-shadow: none; }
+.contribution { margin: 4px 0 6px; }
+.lien { color: var(--texte); border-bottom: 1px solid var(--filet); }
+.liste-taches li { display: grid; grid-template-columns: 30px 1fr 26px auto; gap: 10px; align-items: center; padding: 10px 0;
+  border-top: 1px solid var(--filet); font-size: 14px; line-height: 19px; }
+.liste-taches .num, .liste-taches .sem { color: var(--texte-2); font-size: 13px; }
+@media (max-width: 1023px) {
+  .trame { height: auto; grid-template-rows: none; }
+  .panneau { width: 100%; top: 60px; }
 }</style></head>
 <body>
 <aside class="menu"><a class="logo" href="vue-ensemble.html" aria-label="LIFEWISE, vue d'ensemble"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 837 256" role="img" aria-label="LIFEWISE"><g><path fill="#FF7A1A" d="M37.89 64.91 A110 110 0 0 1 218.11 64.91 L188.62 85.56 A74 74 0 0 0 67.38 85.56 Z M227.69 81.51 A110 110 0 0 1 137.59 237.58 L134.45 201.72 A74 74 0 0 0 195.07 96.73 Z"/><path fill="#2A2C30" d="M118.41 237.58 A110 110 0 0 1 28.31 81.51 L60.93 96.73 A74 74 0 0 0 121.55 201.72 Z"/></g><g transform="translate(316.00 161.00)"><path fill="#F4F4F2" d="M7.806884765625001 0.0V-66.0H18.746772635323662V-10.009294084821429H48.64197928292411V0.0Z M72.29831333705357 0.0V-66.0H83.23820120675224V0.0Z M113.406884765625 0.0V-66.0H154.48523228236607V-55.99070591517857H124.34677263532366V-37.50587768554688H150.06325299944197V-27.496583600725447H124.34677263532366V0.0Z M179.78402762276784 0.0V-66.0H220.4569534737723V-55.99070591517857H190.7239154924665V-38.514741734095985H216.97783133370535V-28.70815848214286H190.7239154924665V-10.009294084821429H220.74074863978794V0.0Z"/><path fill="#F4F4F2" d="M262.70452671595984 0.0 242.94694492885043 -66.0H254.04900146484374L268.5992253766741 -16.821385149274555L282.63747855050224 -66.0H293.53682425362723L307.48172973632813 -17.267348981584824L322.1253013392857 -66.0H333.22735787527904L313.20105834960935 0.0H301.6549140276228L288.0871514020647 -48.65438075474331L274.2506710379464 0.0Z M356.3811704799107 0.0V-66.0H367.32105834960936V0.0Z M419.1924096679687 1.1314285714285715Q414.0349741908482 1.1314285714285715 409.73790448869977 -0.08768502371651787Q405.4408347865513 -1.3067986188616072 402.16016784667966 -3.462168666294643Q398.879500906808 -5.617538713727679 396.7642040143694 -8.305150582449777Q394.6489071219308 -10.992762451171876 393.8550172642299 -13.983502546037947L404.5393887765067 -17.287254638671875Q405.81790858677454 -13.74775373186384 409.3970136369977 -11.130369873046876Q412.97611868722095 -8.512986014229911 418.26462995256696 -8.43190168108259Q424.34421700613836 -8.39135951450893 427.95679452078684 -10.947930123465403Q431.56937203543526 -13.504500732421876 431.56937203543526 -17.67572283063616Q431.56937203543526 -21.374578334263393 428.536648210798 -23.80339076450893Q425.5039243861607 -26.232203194754465 420.37851981026785 -27.53712576729911L412.30580043247767 -29.599148123604913Q407.64432024274555 -30.811661028180804 403.9605766950335 -33.196613682338175Q400.27683314732144 -35.58156633649554 398.1558735874721 -39.16536150251116Q396.03491402762273 -42.74915666852679 396.03491402762273 -47.59827026367188Q396.03491402762273 -56.82600690569197 402.03666530064174 -61.97871773856027Q408.0384165736607 -67.13142857142857 419.2461532156808 -67.13142857142857Q425.6302410016741 -67.13142857142857 430.3647977992466 -65.17923836844308Q435.0993545968192 -63.227048165457596 438.21832188197544 -59.893106689453134Q441.3372891671317 -56.559165213448665 442.8477366420201 -52.286153215680805L432.257650844029 -48.90131678989956Q430.87258196149554 -52.66805524553572 427.3811619349889 -55.11807678222657Q423.88974190848216 -57.568098318917414 418.70871773856027 -57.568098318917414Q413.3532615443638 -57.568098318917414 410.2653871372768 -55.02519810267857Q407.17751273018973 -52.48229788643974 407.17751273018973 -48.028218645368305Q407.17751273018973 -44.34256452287947 409.61292585100443 -42.31729771205357Q412.0483389718192 -40.29203090122768 416.13941476004464 -39.255826067243305L424.25267630440845 -37.247547258649554Q433.19286568777903 -35.093115234375006 438.0537736293248 -29.792375139508934Q442.9146815708705 -24.49163504464286 442.9146815708705 -18.118872593470982Q442.9146815708705 -12.473055071149554 440.1865275355748 -8.135443202427457Q437.458373500279 -3.7978313337053575 432.1642340959821 -1.3332013811383931Q426.87009469168527 1.1314285714285715 419.1924096679687 1.1314285714285715Z M469.52402762276785 0.0V-66.0H510.1969534737723V-55.99070591517857H480.4639154924665V-38.514741734095985H506.71783133370536V-28.70815848214286H480.4639154924665V-10.009294084821429H510.4807486397879V0.0Z"/></g></svg>
 </a>
-<p class="surtitre projet">Projet de Computer Vision · BDAI3</p><nav aria-label="Onglets"><a class="entree" href="vue-ensemble.html"><span class="num">01</span>Vue d'ensemble</a><a class="entree" href="#"><span class="num">02</span>Le projet</a><a class="entree" href="#"><span class="num">03</span>Architecture</a><a class="entree active" href="equipes.html"><span class="num">04</span>Équipes</a><a class="entree" href="resultats.html"><span class="num">05</span>Résultats</a><a class="entree" href="application.html"><span class="num">06</span>Application mobile</a><a class="entree" href="#"><span class="num">07</span>Avancement</a><a class="entree" href="#"><span class="num">08</span>Ressources</a></nav>
-<div class="pied">État au 10 décembre 2026<br>Pr. Otman Aghzout · ENSA Tétouan</div></aside>
+<nav aria-label="Onglets"><a class="entree" href="vue-ensemble.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Vue d'ensemble</a><a class="entree" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Le projet</a><a class="entree" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M6 9v3a3 3 0 0 0 3 3h6"/></svg>Architecture</a><a class="entree active" href="equipes.html" aria-current=page><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Équipes</a><a class="entree" href="resultats.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><circle cx="8" cy="15" r="1.4"/><circle cx="12" cy="10" r="1.4"/><circle cx="17" cy="7" r="1.4"/><circle cx="16" cy="14" r="1.4"/></svg>Résultats</a><a class="entree" href="application.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>Application mobile</a><a class="entree" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h3M8 17h6"/></svg>Avancement</a><a class="entree" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>Ressources</a></nav>
+<div class="pied"><strong>État au 10 décembre 2026</strong><span class="secondaire">Pr. Otman Aghzout, ENSA Tétouan</span></div></aside>
 <header class="barre"><span class="symbole"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="LIFEWISE"><g><path fill="#FF7A1A" d="M37.89 64.91 A110 110 0 0 1 218.11 64.91 L188.62 85.56 A74 74 0 0 0 67.38 85.56 Z M227.69 81.51 A110 110 0 0 1 137.59 237.58 L134.45 201.72 A74 74 0 0 0 195.07 96.73 Z"/><path fill="#2A2C30" d="M118.41 237.58 A110 110 0 0 1 28.31 81.51 L60.93 96.73 A74 74 0 0 0 121.55 201.72 Z"/></g></svg>
 </span><span class="onglet">Équipes</span>
-<button class="bouton-menu" aria-label="Ouvrir le menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F4F4F2" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></header>
-<main class="contenu"><div class="page">
-<p class="surtitre">04 · Équipes</p>
-<h1 class="titre-page">Douze personnes, six sous‑équipes.</h1>
-<p class="intro">Chaque sous‑équipe tient un maillon et rend compte de ce qu'elle a livré. Le détail des tâches vient des
-fiches de mission du 21/11.</p>
-<div class="organigramme"><p><span class="secondaire">Encadrant</span> Pr. Otman Aghzout</p>
-<p><span class="secondaire">Responsables</span> Karamo Sylla et Adila Yassir</p></div>
-<div class="carte lignes equipes"><div class="ligne-equipe" id="equipe-1">
-      <button class="tete" aria-expanded="false">
-        <span class="num chiffres">1</span>
-        <span class="nom"><span class="titre-ligne">IoT et matériel</span><span class="secondaire">Adila Yassir, Mohamed Channa</span></span>
-        <span class="avatars"><span class="initiales">AY</span><span class="initiales">MC</span></span>
-        <span class="progres"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24.0" cy="24.0" r="21.5" fill="none" stroke="#121315" stroke-width="5"/><circle cx="24.0" cy="24.0" r="21.5" fill="none" stroke="#FFC233" stroke-width="5" stroke-dasharray="0.00 135.09" stroke-dashoffset="-0.00" transform="rotate(-90 24.0 24.0)"/><circle cx="24.0" cy="24.0" r="21.5" fill="none" stroke="#2BD67B" stroke-width="5" stroke-dasharray="0.00 135.09" transform="rotate(-90 24.0 24.0)"/></svg><span class="secondaire">8 tâches à confirmer</span></span>
-        <span class="chevron"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8B8F96" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
-      </button></div><div class="ligne-equipe" id="equipe-2">
-      <button class="tete" aria-expanded="false">
-        <span class="num chiffres">2</span>
-        <span class="nom"><span class="titre-ligne">Data</span><span class="secondaire">Michel Sagesse Kolie, Zakaria Tahiri, Amine Sbah</span></span>
-        <span class="avatars"><span class="initiales">MK</span><span class="initiales">ZT</span><span class="initiales">AS</span></span>
-        <span class="progres"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24.0" cy="24.0" r="21.5" fill="none" stroke="#121315" stroke-width="5"/><circle cx="24.0" cy="24.0" r="21.5" fill="none" stroke="#FFC233" stroke-width="5" stroke-dasharray="33.77 135.09" stroke-dashoffset="-67.54" transform="rotate(-90 24.0 24.0)"/><circle cx="24.0" cy="24.0" r="21.5" fill="none" stroke="#2BD67B" stroke-width="5" stroke-dasharray="67.54 135.09" transform="rotate(-90 24.0 24.0)"/></svg><span class="secondaire">4 sur 8 tâches</span></span>
-        <span class="chevron"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8B8F96" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
-      </button></div><div class="ligne-equipe" id="equipe-3">
-      <button class="tete" aria-expanded="false">
-        <span class="num chiffres">3</span>
-        <span class="nom"><span class="titre-ligne">Vision (VLM)</span><span class="secondaire">Bachirou Konate, Yasser Nadi</span></span>
-        <span class="avatars"><span class="initiales">BK</span><span class="initiales">YN</span></span>
-        <span class="progres"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24.0" cy="24.0" r="21.5" fill="none" stroke="#121315" stroke-width="5"/><circle cx="24.0" cy="24.0" r="21.5" fill="none" stroke="#FFC233" stroke-width="5" stroke-dasharray="19.30 135.09" stroke-dashoffset="-57.90" transform="rotate(-90 24.0 24.0)"/><circle cx="24.0" cy="24.0" r="21.5" fill="none" stroke="#2BD67B" stroke-width="5" stroke-dasharray="57.90 135.09" transform="rotate(-90 24.0 24.0)"/></svg><span class="secondaire">3 sur 7 tâches</span></span>
-        <span class="chevron"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8B8F96" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
-      </button></div><div class="ligne-equipe ouverte" id="equipe-4">
-      <button class="tete" aria-expanded="true">
-        <span class="num chiffres">4</span>
-        <span class="nom"><span class="titre-ligne">Décision et backend</span><span class="secondaire">Adnane Qassiri, Aymane Azaagag</span></span>
-        <span class="avatars"><span class="initiales">AQ</span><span class="initiales">AA</span></span>
-        <span class="progres"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24.0" cy="24.0" r="21.5" fill="none" stroke="#121315" stroke-width="5"/><circle cx="24.0" cy="24.0" r="21.5" fill="none" stroke="#FFC233" stroke-width="5" stroke-dasharray="16.89 135.09" stroke-dashoffset="-50.66" transform="rotate(-90 24.0 24.0)"/><circle cx="24.0" cy="24.0" r="21.5" fill="none" stroke="#2BD67B" stroke-width="5" stroke-dasharray="50.66 135.09" transform="rotate(-90 24.0 24.0)"/></svg><span class="secondaire">3 sur 8 tâches</span></span>
-        <span class="chevron"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8B8F96" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
-      </button><div class="details">
-        <p class="mission">Transformer ce qui est vu et ce qui est connu en une décision justifiée, puis la rendre
-        accessible aux deux applications.</p>
-        <p class="surtitre">Membres</p><div class="membres lignes"><div class="membre"><span class="initiales grand-av">AQ</span>
-          <div><p class="titre-ligne">Adnane Qassiri <span class="role">Référent</span></p><p class="contribution">Comparé Phi-4 Mini, Qwen3 4B et Ministral 3B, écrit le pipeline hybride règles et modèle, le bilan S2 et une proposition d'API.</p></div>
-          <div class="cote"><span class="secondaire">1 commit</span><a class="lien" href="#">Voir sa branche</a></div></div><div class="membre"><span class="initiales grand-av">AA</span>
-          <div><p class="titre-ligne">Aymane Azaagag <span class="role">Membre</span></p><p class="contribution">Écrit le moteur de règles du scénario pilote et ses 22 tests.</p></div>
-          <div class="cote"><span class="secondaire">1 commit</span><a class="lien" href="#">Voir sa branche</a></div></div></div>
-        <p class="surtitre">Tâches</p>
-        <div class="tableau"><table><thead><tr><th class="nombre">#</th><th>Tâche</th><th>Échéance</th><th>État</th></tr></thead>
-        <tbody><tr><td class="nombre">4.1</td><td>Écrire les règles de validation du scénario pilote</td><td>S1</td><td><span class="etat fait">Fait</span></td></tr><tr><td class="nombre">4.2</td><td>Comparer des petits modèles de langage (Phi, Qwen, Mistral) sur les scénarios</td><td>S2</td><td><span class="etat fait">Fait</span></td></tr><tr><td class="nombre">4.3</td><td>Produire la décision et sa justification concise au format du contrat</td><td>S2</td><td><span class="etat fait">Fait</span></td></tr><tr><td class="nombre">4.4</td><td>Écrire le service qui enchaîne les modules, de l'image à la décision</td><td>S2</td><td><span class="etat en-cours">En cours</span></td></tr><tr><td class="nombre">4.5</td><td>Publier l'API commune : notifications, réponses, historique, réglages</td><td>S3</td><td><span class="etat a-faire">À faire</span></td></tr><tr><td class="nombre">4.6</td><td>Choisir avec le mobile le mode d'envoi de la notification, puis le mettre en place</td><td>S3</td><td><span class="etat a-faire">À faire</span></td></tr><tr><td class="nombre">4.7</td><td>Inscrire chaque événement et la réponse de l'utilisateur dans SQLite</td><td>S3</td><td><span class="etat a-faire">À faire</span></td></tr><tr><td class="nombre">4.8</td><td>Mesurer décisions correctes, fausses alertes et latence de bout en bout</td><td>S4</td><td><span class="etat a-faire">À faire</span></td></tr></tbody></table></div></div></div><div class="ligne-equipe" id="equipe-5">
-      <button class="tete" aria-expanded="false">
-        <span class="num chiffres">5</span>
-        <span class="nom"><span class="titre-ligne">Application web</span><span class="secondaire">Saïd Jadli, Aymane Hayoun</span></span>
-        <span class="avatars"><span class="initiales">SJ</span><span class="initiales">AH</span></span>
-        <span class="progres"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24.0" cy="24.0" r="21.5" fill="none" stroke="#121315" stroke-width="5"/><circle cx="24.0" cy="24.0" r="21.5" fill="none" stroke="#FFC233" stroke-width="5" stroke-dasharray="22.51 135.09" stroke-dashoffset="-0.00" transform="rotate(-90 24.0 24.0)"/><circle cx="24.0" cy="24.0" r="21.5" fill="none" stroke="#2BD67B" stroke-width="5" stroke-dasharray="0.00 135.09" transform="rotate(-90 24.0 24.0)"/></svg><span class="secondaire">0 sur 6 tâches</span></span>
-        <span class="chevron"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8B8F96" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
-      </button></div><div class="ligne-equipe" id="equipe-6">
-      <button class="tete" aria-expanded="false">
-        <span class="num chiffres">6</span>
-        <span class="nom"><span class="titre-ligne">Application mobile et coordination</span><span class="secondaire">Karamo Sylla</span></span>
-        <span class="avatars"><span class="initiales">KS</span></span>
-        <span class="progres"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24.0" cy="24.0" r="21.5" fill="none" stroke="#121315" stroke-width="5"/><circle cx="24.0" cy="24.0" r="21.5" fill="none" stroke="#FFC233" stroke-width="5" stroke-dasharray="50.66 135.09" stroke-dashoffset="-67.54" transform="rotate(-90 24.0 24.0)"/><circle cx="24.0" cy="24.0" r="21.5" fill="none" stroke="#2BD67B" stroke-width="5" stroke-dasharray="67.54 135.09" transform="rotate(-90 24.0 24.0)"/></svg><span class="secondaire">4 sur 8 tâches</span></span>
-        <span class="chevron"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8B8F96" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
-      </button></div></div></div></main>
+<button class="bouton-menu" aria-label="Ouvrir le menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></header>
+<main class="contenu">
+<div class="tete-ecran"><h1 class="annonce">Douze personnes, six sous‑équipes. <span>Chacune tient un maillon et rend
+compte de ce qu'elle a livré.</span></h1>
+<div class="cote"><span class="secondaire">Encadrant</span><strong>Pr. Otman Aghzout</strong></div></div>
+<div class="grille trame"><button class="tuile cliquable equipe" style="grid-column:span 4" aria-expanded="false">
+  <div class="haut"><span class="chiffres numero">1</span><span class="progres"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32.0" cy="32.0" r="29.0" fill="none" stroke="#121315" stroke-width="6"/><circle cx="32.0" cy="32.0" r="29.0" fill="none" stroke="#FFC233" stroke-width="6" stroke-dasharray="0.00 182.21" stroke-dashoffset="-0.00" transform="rotate(-90 32.0 32.0)"/><circle cx="32.0" cy="32.0" r="29.0" fill="none" stroke="#2BD67B" stroke-width="6" stroke-dasharray="0.00 182.21" transform="rotate(-90 32.0 32.0)"/></svg>
+    <span class="chiffres fraction"></span></span></div>
+  <span class="titre">IoT et matériel</span>
+  <span class="membres"><span class="membre"><span class="initiales">AY</span>Adila Yassir</span><span class="membre"><span class="initiales">MC</span>Mohamed Channa</span></span>
+  <span class="derniere"><span class="secondaire">8 tâches à confirmer</span><span>Montage présenté à la remise.</span></span>
+</button><button class="tuile cliquable equipe" style="grid-column:span 4" aria-expanded="false">
+  <div class="haut"><span class="chiffres numero">2</span><span class="progres"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32.0" cy="32.0" r="29.0" fill="none" stroke="#121315" stroke-width="6"/><circle cx="32.0" cy="32.0" r="29.0" fill="none" stroke="#FFC233" stroke-width="6" stroke-dasharray="45.55 182.21" stroke-dashoffset="-91.11" transform="rotate(-90 32.0 32.0)"/><circle cx="32.0" cy="32.0" r="29.0" fill="none" stroke="#2BD67B" stroke-width="6" stroke-dasharray="91.11 182.21" transform="rotate(-90 32.0 32.0)"/></svg>
+    <span class="chiffres fraction">4<small>/8</small></span></span></div>
+  <span class="titre">Data</span>
+  <span class="membres"><span class="membre"><span class="initiales">MK</span>Michel Sagesse Kolie</span><span class="membre"><span class="initiales">ZT</span>Zakaria Tahiri</span><span class="membre"><span class="initiales">AS</span>Amine Sbah</span></span>
+  <span class="derniere"><span class="secondaire">Dernière livraison</span><span>Contexte et historique SQLite, 2 déc.</span></span>
+</button><button class="tuile cliquable equipe" style="grid-column:span 4" aria-expanded="false">
+  <div class="haut"><span class="chiffres numero">3</span><span class="progres"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32.0" cy="32.0" r="29.0" fill="none" stroke="#121315" stroke-width="6"/><circle cx="32.0" cy="32.0" r="29.0" fill="none" stroke="#FFC233" stroke-width="6" stroke-dasharray="26.03 182.21" stroke-dashoffset="-78.09" transform="rotate(-90 32.0 32.0)"/><circle cx="32.0" cy="32.0" r="29.0" fill="none" stroke="#2BD67B" stroke-width="6" stroke-dasharray="78.09 182.21" transform="rotate(-90 32.0 32.0)"/></svg>
+    <span class="chiffres fraction">3<small>/7</small></span></span></div>
+  <span class="titre">Vision (VLM)</span>
+  <span class="membres"><span class="membre"><span class="initiales">BK</span>Bachirou Konate</span><span class="membre"><span class="initiales">YN</span>Yasser Nadi</span></span>
+  <span class="derniere"><span class="secondaire">Dernière livraison</span><span>Évaluation de trois modèles, 3 déc.</span></span>
+</button><button class="tuile cliquable equipe choisie" style="grid-column:span 4" aria-expanded="true">
+  <div class="haut"><span class="chiffres numero">4</span><span class="progres"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32.0" cy="32.0" r="29.0" fill="none" stroke="#121315" stroke-width="6"/><circle cx="32.0" cy="32.0" r="29.0" fill="none" stroke="#FFC233" stroke-width="6" stroke-dasharray="22.78 182.21" stroke-dashoffset="-68.33" transform="rotate(-90 32.0 32.0)"/><circle cx="32.0" cy="32.0" r="29.0" fill="none" stroke="#2BD67B" stroke-width="6" stroke-dasharray="68.33 182.21" transform="rotate(-90 32.0 32.0)"/></svg>
+    <span class="chiffres fraction">3<small>/8</small></span></span></div>
+  <span class="titre">Décision et backend</span>
+  <span class="membres"><span class="membre"><span class="initiales">AQ</span>Adnane Qassiri</span><span class="membre"><span class="initiales">AA</span>Aymane Azaagag</span></span>
+  <span class="derniere"><span class="secondaire">Dernière livraison</span><span>Comparatif de trois petits modèles, 3 déc.</span></span>
+</button><button class="tuile cliquable equipe" style="grid-column:span 4" aria-expanded="false">
+  <div class="haut"><span class="chiffres numero">5</span><span class="progres"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32.0" cy="32.0" r="29.0" fill="none" stroke="#121315" stroke-width="6"/><circle cx="32.0" cy="32.0" r="29.0" fill="none" stroke="#FFC233" stroke-width="6" stroke-dasharray="30.37 182.21" stroke-dashoffset="-0.00" transform="rotate(-90 32.0 32.0)"/><circle cx="32.0" cy="32.0" r="29.0" fill="none" stroke="#2BD67B" stroke-width="6" stroke-dasharray="0.00 182.21" transform="rotate(-90 32.0 32.0)"/></svg>
+    <span class="chiffres fraction">0<small>/6</small></span></span></div>
+  <span class="titre">Application web</span>
+  <span class="membres"><span class="membre"><span class="initiales">SJ</span>Saïd Jadli</span><span class="membre"><span class="initiales">AH</span>Aymane Hayoun</span></span>
+  <span class="derniere"><span class="secondaire">Dernière livraison</span><span>Contribution présentée en séance.</span></span>
+</button><button class="tuile cliquable equipe" style="grid-column:span 4" aria-expanded="false">
+  <div class="haut"><span class="chiffres numero">6</span><span class="progres"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32.0" cy="32.0" r="29.0" fill="none" stroke="#121315" stroke-width="6"/><circle cx="32.0" cy="32.0" r="29.0" fill="none" stroke="#FFC233" stroke-width="6" stroke-dasharray="68.33 182.21" stroke-dashoffset="-91.11" transform="rotate(-90 32.0 32.0)"/><circle cx="32.0" cy="32.0" r="29.0" fill="none" stroke="#2BD67B" stroke-width="6" stroke-dasharray="91.11 182.21" transform="rotate(-90 32.0 32.0)"/></svg>
+    <span class="chiffres fraction">4<small>/8</small></span></span></div>
+  <span class="titre">Application mobile</span>
+  <span class="membres"><span class="membre"><span class="initiales">KS</span>Karamo Sylla</span></span>
+  <span class="derniere"><span class="secondaire">Dernière livraison</span><span>Application et coordination, 6 déc.</span></span>
+</button></div></main><div class="voile" aria-hidden="true"></div>
+<aside class="panneau" role="dialog" aria-modal="true" aria-label="Décision et backend">
+  <div class="panneau-tete"><div><span class="chiffres numero-p">4</span><h2>Décision et backend</h2></div>
+  <button class="fermer" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <p class="mission">Transformer ce qui est vu et ce qui est connu en une décision justifiée, puis la rendre accessible aux
+  deux applications.</p>
+  <h3 class="nom-tuile">Membres</h3>
+  <ul class="liste-membres"><li><span class="initiales grand-av">AQ</span><div><p><strong>Adnane Qassiri</strong> <span class="secondaire">Référent</span></p><p class="contribution">Comparé Phi-4 Mini, Qwen3 4B et Ministral 3B, écrit le pipeline hybride règles et modèle, le bilan S2 et une proposition d'API.</p><p class="secondaire">1 commit, <a class="lien" href="#">voir sa branche</a></p></div></li><li><span class="initiales grand-av">AA</span><div><p><strong>Aymane Azaagag</strong> <span class="secondaire">Membre</span></p><p class="contribution">Écrit le moteur de règles du scénario pilote et ses 22 tests.</p><p class="secondaire">1 commit, <a class="lien" href="#">voir sa branche</a></p></div></li></ul>
+  <h3 class="nom-tuile">Tâches <span class="chiffres">3 sur 8</span></h3>
+  <ul class="liste-taches"><li><span class="chiffres num">4.1</span><span class="lib">Écrire les règles de validation du scénario pilote</span><span class="sem chiffres">S1</span><span class="etat fait">Fait</span></li><li><span class="chiffres num">4.2</span><span class="lib">Comparer des petits modèles de langage sur les scénarios</span><span class="sem chiffres">S2</span><span class="etat fait">Fait</span></li><li><span class="chiffres num">4.3</span><span class="lib">Produire la décision et sa justification au format du contrat</span><span class="sem chiffres">S2</span><span class="etat fait">Fait</span></li><li><span class="chiffres num">4.4</span><span class="lib">Écrire le service qui enchaîne les modules, de l'image à la décision</span><span class="sem chiffres">S2</span><span class="etat en-cours">En cours</span></li><li><span class="chiffres num">4.5</span><span class="lib">Publier l'API commune aux deux applications</span><span class="sem chiffres">S3</span><span class="etat a-faire">À faire</span></li><li><span class="chiffres num">4.6</span><span class="lib">Mettre en place l'envoi de la notification avec le mobile</span><span class="sem chiffres">S3</span><span class="etat a-faire">À faire</span></li><li><span class="chiffres num">4.7</span><span class="lib">Inscrire chaque événement et la réponse dans SQLite</span><span class="sem chiffres">S3</span><span class="etat a-faire">À faire</span></li><li><span class="chiffres num">4.8</span><span class="lib">Mesurer décisions correctes, fausses alertes et latence</span><span class="sem chiffres">S4</span><span class="etat a-faire">À faire</span></li></ul>
+</aside>
 </body></html>

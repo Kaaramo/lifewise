@@ -1,34 +1,48 @@
-"""Compose les quatre esquisses HTML du tableau de bord (tâche 0 du plan). Lancer : python construire.py"""
+"""Compose les quatre esquisses du tableau de bord, direction « salle de contrôle ». Lancer : python construire.py"""
 import math
 import re
 from pathlib import Path
 
 ICI = Path(__file__).parent
 LOGO_SVG = Path(r'C:/Users/ksthe/Documents/Courses/BDAI3/Computer Vision/Marque/Logo/SVG')
+NBH = '\u2011'  # trait d'union insécable
 
 
 def svg_logo(nom: str) -> str:
-    s = (LOGO_SVG / nom).read_text(encoding='utf8')
-    return re.sub(r'<title>.*?</title>', '', s)
+    return re.sub(r'<title>.*?</title>', '', (LOGO_SVG / nom).read_text(encoding='utf8'))
 
 
 LOGO = svg_logo('horizontal-couleur-sur-noir.svg')
 SYMBOLE = svg_logo('symbole-couleur-sur-noir.svg')
 
-ONGLETS = [('01', "Vue d'ensemble", 'vue-ensemble.html'), ('02', 'Le projet', '#'), ('03', 'Architecture', '#'),
-           ('04', 'Équipes', 'equipes.html'), ('05', 'Résultats', 'resultats.html'),
-           ('06', 'Application mobile', 'application.html'), ('07', 'Avancement', '#'), ('08', 'Ressources', '#')]
 
-ICONE_MENU = ('<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F4F4F2" stroke-width="1.8" '
-              'stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>')
-CHEVRON = ('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8B8F96" stroke-width="1.8" '
-           'stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>')
-FLECHE = ('<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
-          'stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>')
+def icone(chemins: str, taille: int = 18) -> str:
+    return (f'<svg width="{taille}" height="{taille}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
+            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{chemins}</svg>')
+
+
+I = {
+    'ensemble': '<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
+    'projet': '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+    'architecture': '<rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M6 9v3a3 3 0 0 0 3 3h6"/>',
+    'equipes': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+    'resultats': '<path d="M3 3v18h18"/><circle cx="8" cy="15" r="1.4"/><circle cx="12" cy="10" r="1.4"/><circle cx="17" cy="7" r="1.4"/><circle cx="16" cy="14" r="1.4"/>',
+    'application': '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>',
+    'avancement': '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h3M8 17h6"/>',
+    'ressources': '<path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
+    'fleche': '<path d="M7 17 17 7M7 7h10v10"/>',
+    'menu': '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    'croix': '<path d="M18 6 6 18M6 6l12 12"/>',
+}
+
+ONGLETS = [('ensemble', "Vue d'ensemble", 'vue-ensemble.html'), ('projet', 'Le projet', '#'),
+           ('architecture', 'Architecture', '#'), ('equipes', 'Équipes', 'equipes.html'),
+           ('resultats', 'Résultats', 'resultats.html'), ('application', 'Application mobile', 'application.html'),
+           ('avancement', 'Avancement', '#'), ('ressources', 'Ressources', '#')]
 
 ETATS = {'fait': ('fait', 'Fait'), 'en_cours': ('en-cours', 'En cours'), 'a_faire': ('a-faire', 'À faire'),
          'a_confirmer': ('a-confirmer', 'À confirmer')}
-COULEUR_ARC = {'fait': '#2BD67B', 'en_cours': '#FFC233', 'a_faire': '#2A2C30', 'a_confirmer': '#2A2C30'}
+TEINTE = {'fait': '#2BD67B', 'en_cours': '#FFC233', 'a_faire': '#2A2C30', 'a_confirmer': '#2A2C30'}
 
 
 def etat(e: str) -> str:
@@ -36,184 +50,55 @@ def etat(e: str) -> str:
     return f'<span class="etat {c}">{l}</span>'
 
 
-def page(fichier: str, actif: str, corps: str, styles: str = '') -> None:
-    nav = ''.join(
-        f'<a class="entree{" active" if l == actif else ""}" href="{h}"><span class="num">{n}</span>{l}</a>'
-        for n, l, h in ONGLETS)
+def ouvrir(onglet: str) -> str:
+    return f'<span class="ouvrir" aria-hidden="true">{icone(I["fleche"], 14)}</span><span class="sr">Ouvrir l\'onglet {onglet}</span>'
+
+
+def page(fichier: str, actif: str, corps: str, styles: str = '', apres: str = '') -> None:
+    nav = ''.join(f'<a class="entree{" active" if l == actif else ""}" href="{h}"'
+                  f'{" aria-current=page" if l == actif else ""}>{icone(I[k])}{l}</a>' for k, l, h in ONGLETS)
     html = f'''<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><title>{actif} · LIFEWISE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@500;600&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="charte.css"><style>{styles}</style></head>
+<link rel="stylesheet" href="charte.css"><style>.sr{{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}{styles}</style></head>
 <body>
 <aside class="menu"><a class="logo" href="vue-ensemble.html" aria-label="LIFEWISE, vue d'ensemble">{LOGO}</a>
-<p class="surtitre projet">Projet de Computer Vision · BDAI3</p><nav aria-label="Onglets">{nav}</nav>
-<div class="pied">État au 10 décembre 2026<br>Pr. Otman Aghzout · ENSA Tétouan</div></aside>
+<nav aria-label="Onglets">{nav}</nav>
+<div class="pied"><strong>État au 10 décembre 2026</strong><span class="secondaire">Pr. Otman Aghzout, ENSA Tétouan</span></div></aside>
 <header class="barre"><span class="symbole">{SYMBOLE}</span><span class="onglet">{actif}</span>
-<button class="bouton-menu" aria-label="Ouvrir le menu">{ICONE_MENU}</button></header>
-<main class="contenu"><div class="page">{corps}</div></main>
+<button class="bouton-menu" aria-label="Ouvrir le menu">{icone(I["menu"], 22)}</button></header>
+<main class="contenu">{corps}</main>{apres}
 </body></html>'''
     (ICI / fichier).write_text(html, encoding='utf8')
 
 
-def anneau_chaine(etats: list[str], taille: int = 320) -> str:
-    """Sept arcs à coupes droites, comme l'anneau du logo, un par maillon, colorés par leur état."""
-    c, r, ep, ecart = 160, 124, 22, 7
+def anneau_chaine(etats, taille=260):
+    c, r, ep, ecart = 160, 128, 26, 6
     portee = (360 - 7 * ecart) / 7
-    morceaux = [f'<circle cx="{c}" cy="{c}" r="{r}" fill="none" stroke="#121315" stroke-width="{ep}"/>']
+    m = [f'<circle cx="{c}" cy="{c}" r="{r}" fill="none" stroke="#121315" stroke-width="{ep}"/>']
     for i, e in enumerate(etats):
         a0 = -90 + ecart / 2 + i * (portee + ecart)
         a1 = a0 + portee
-        p = lambda a, rr=r: (c + rr * math.cos(math.radians(a)), c + rr * math.sin(math.radians(a)))
+        p = lambda a: (c + r * math.cos(math.radians(a)), c + r * math.sin(math.radians(a)))
         (x0, y0), (x1, y1) = p(a0), p(a1)
-        morceaux.append(f'<path d="M{x0:.2f} {y0:.2f} A{r} {r} 0 0 1 {x1:.2f} {y1:.2f}" fill="none" '
-                        f'stroke="{COULEUR_ARC[e]}" stroke-width="{ep}"/>')
-        xm, ym = p((a0 + a1) / 2, r + 30)
-        morceaux.append(f'<text x="{xm:.1f}" y="{ym + 5:.1f}" text-anchor="middle" font-family="Barlow" font-weight="600" '
-                        f'font-size="14" fill="#8B8F96">0{i + 1}</text>')
-    return (f'<svg viewBox="0 0 320 320" width="{taille}" height="{taille}" role="img" '
-            f'aria-label="Avancement des sept maillons">{"".join(morceaux)}</svg>')
+        longueur = math.radians(portee) * r
+        m.append(f'<path class="arc" style="--l:{longueur:.1f};--d:{i * 90}ms" d="M{x0:.2f} {y0:.2f} A{r} {r} 0 0 1 '
+                 f'{x1:.2f} {y1:.2f}" fill="none" stroke="{TEINTE[e]}" stroke-width="{ep}"/>')
+    return f'<svg viewBox="0 0 320 320" width="{taille}" height="{taille}" aria-hidden="true">{"".join(m)}</svg>'
 
 
-def anneau_taches(faites: int, en_cours: int, total: int, taille: int = 48) -> str:
-    ep = 5
-    r = (taille - ep) / 2
-    c = taille / 2
+def anneau_taches(f, e, t, taille=40, ep=4):
+    r, c = (taille - ep) / 2, taille / 2
     tour = 2 * math.pi * r
-    f, e = tour * faites / total, tour * en_cours / total
+    lf, le = tour * f / t, tour * e / t
     return (f'<svg width="{taille}" height="{taille}" viewBox="0 0 {taille} {taille}" aria-hidden="true">'
             f'<circle cx="{c}" cy="{c}" r="{r}" fill="none" stroke="#121315" stroke-width="{ep}"/>'
-            f'<circle cx="{c}" cy="{c}" r="{r}" fill="none" stroke="#FFC233" stroke-width="{ep}" '
-            f'stroke-dasharray="{e:.2f} {tour:.2f}" stroke-dashoffset="{-f:.2f}" transform="rotate(-90 {c} {c})"/>'
-            f'<circle cx="{c}" cy="{c}" r="{r}" fill="none" stroke="#2BD67B" stroke-width="{ep}" '
-            f'stroke-dasharray="{f:.2f} {tour:.2f}" transform="rotate(-90 {c} {c})"/></svg>')
-
-
-# ---------------------------------------------------------------- 01 Vue d'ensemble
-MAILLONS = [
-    ('Capteurs', 'Mesures et images horodatées', 'Équipe 1, IoT et matériel', 'a_confirmer',
-     "Montage présenté par l'équipe IoT à la remise.", '0 sur 2 tâches'),
-    ('Prétraitement', 'Images utiles, objet contexte', 'Équipe 2, Data', 'fait',
-     'Prétraitement et objet contexte écrits, avec leurs tests.', '2 sur 2 tâches'),
-    ('Analyse VLM', 'Objets vus et confiance', 'Équipe 3, Vision', 'en_cours',
-     'Trois modèles évalués sur vingt images annotées ; piste YOLO-World.', '1 sur 3 tâches'),
-    ('Fusion contextuelle', 'Règles : départ, objets, agenda', 'Équipe 4, Décision et backend', 'fait',
-     'Règles du scénario pilote écrites, avec 22 tests.', '1 sur 1 tâche'),
-    ('Décision SLM', 'Décision et justification', 'Équipe 4, Décision et backend', 'en_cours',
-     'Trois petits modèles comparés ; les règles décident, Phi-4 Mini rédige.', '2 sur 3 tâches'),
-    ('Notification mobile', 'Alerte et trois actions', 'Équipe 6, Application mobile', 'en_cours',
-     "Application et notifications prêtes ; branchement à l'API à venir.", '1 sur 2 tâches'),
-    ('Historique local', 'Événements dans SQLite', 'Équipes 2, 4 et 5', 'en_cours',
-     "Schéma SQLite et historique écrits ; branchement à l'API à venir.", '1 sur 3 tâches'),
-]
-
-lignes_chaine = ''.join(f'''<a class="maillon" href="equipes.html">
-  <span class="num chiffres">0{i + 1}</span>
-  <span class="corps"><span class="titre-ligne">{nom}</span><span class="equipe">{eq}</span>
-  <span class="preuve">{preuve}</span></span>
-  <span class="droite">{etat(e)}<span class="secondaire">{taches}</span></span></a>''' for i, (nom, prod, eq, e, preuve, taches) in enumerate(MAILLONS))
-
-corps_vue = f'''
-<section class="ouverture">
-  <div>
-    <p class="surtitre">LIFEWISE · Assistant personnel contextuel</p>
-    <h1 class="titre-page">Au bon moment, sans qu'on le demande.</h1>
-    <p class="intro">Un boîtier voit l'utilisateur partir, un modèle de vision repère ce qu'il emporte, un petit modèle de
-    langage décide, et le téléphone l'invite à vérifier. Douze élèves ingénieurs, six sous‑équipes, un scénario pilote :
-    la sortie du domicile.</p>
-    <div class="actions"><a class="pilule principale" href="#chaine">Voir la chaîne</a>
-    <a class="pilule" href="#">Ouvrir les ressources</a></div>
-  </div>
-  <figure class="video">
-    <div class="ecran-video"><img src="medias/affiche.jpg" alt="">
-      <button class="lecture" aria-label="Lire la vidéo de présentation"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#0A0A0B"/></svg></button>
-    </div>
-    <figcaption class="secondaire">Vidéo de présentation, 1 min 55</figcaption>
-  </figure>
-</section>
-
-<section class="chiffres-cles bloc">
-  <div><span class="grand chiffres">12</span><span class="secondaire">membres, en six sous‑équipes</span></div>
-  <div><span class="grand chiffres">7</span><span class="secondaire">maillons, du capteur à l'historique</span></div>
-  <div><span class="grand chiffres">6</span><span class="secondaire">modèles comparés sur nos images</span></div>
-  <div><span class="grand chiffres">44</span><span class="secondaire">commits sur le dépôt, toutes branches</span></div>
-</section>
-
-<section class="bloc" id="chaine">
-  <p class="surtitre">La chaîne</p>
-  <h2 class="titre-bloc">Sept maillons, une sous‑équipe chacun.</h2>
-  <div class="chaine">
-    <div class="anneau">{anneau_chaine([m[3] for m in MAILLONS])}
-      <div class="centre"><span class="chiffres">2</span><span class="secondaire">maillons faits sur 7</span>
-      <span class="secondaire">4 en cours, 1 à confirmer</span></div></div>
-    <div class="carte lignes">{lignes_chaine}</div>
-  </div>
-</section>'''
-
-styles_vue = '''
-.ouverture { display: grid; grid-template-columns: 7fr 5fr; gap: 48px; align-items: center; }
-.video { display: flex; flex-direction: column; gap: 12px; }
-.ecran-video { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--filet); aspect-ratio: 16 / 9; }
-.ecran-video img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.lecture { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 64px; height: 64px; border-radius: 50%;
-  background: rgba(244, 244, 242, 0.9); display: grid; place-items: center; padding-left: 3px; transition: transform 120ms; }
-.lecture:hover { transform: scale(1.05); }
-.chiffres-cles { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--filet);
-  border-bottom: 1px solid var(--filet); }
-.chiffres-cles > div { padding: 28px 24px; display: flex; flex-direction: column; gap: 6px; }
-.chiffres-cles > div + div { border-left: 1px solid var(--filet); }
-.chiffres-cles > div:first-child { padding-left: 0; }
-.grand { font-size: 64px; line-height: 64px; letter-spacing: -1px; }
-.chaine { margin-top: 40px; display: grid; grid-template-columns: 340px 1fr; gap: 48px; align-items: start; }
-.anneau { position: sticky; top: 64px; width: 320px; height: 320px; margin-top: 12px; }
-.anneau .centre { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-.anneau .centre .chiffres { font-size: 72px; line-height: 72px; letter-spacing: -1px; }
-.anneau .centre .secondaire + .secondaire { margin-top: 2px; }
-.maillon { display: grid; grid-template-columns: 36px 1fr auto; gap: 16px; padding: 18px 24px; align-items: start; transition: background 120ms; }
-.maillon:hover { background: rgba(42, 44, 48, 0.4); }
-.maillon .num { color: var(--texte-2); font-size: 14px; line-height: 24px; }
-.maillon .corps { display: flex; flex-direction: column; }
-.maillon .preuve { font-size: 14px; line-height: 20px; margin-top: 6px; color: var(--texte); }
-.maillon .droite { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
-.maillon:first-child { border-radius: 16px 16px 0 0; } .maillon:last-child { border-radius: 0 0 16px 16px; }
-@media (max-width: 1279px) { .chaine { grid-template-columns: 1fr; } .anneau { position: relative; top: 0; margin: 0 auto; } }
-@media (max-width: 1023px) { .ouverture { grid-template-columns: 1fr; } }
-@media (max-width: 767px) {
-  .chiffres-cles { grid-template-columns: 1fr 1fr; }
-  .chiffres-cles > div { padding: 20px 16px; } .chiffres-cles > div:nth-child(3) { border-left: 0; padding-left: 0; }
-  .chiffres-cles > div:nth-child(n+3) { border-top: 1px solid var(--filet); }
-  .grand { font-size: 48px; line-height: 48px; }
-  .anneau { width: 260px; height: 260px; } .anneau svg { width: 260px; height: 260px; }
-  .anneau .centre .chiffres { font-size: 56px; line-height: 56px; }
-  .maillon { grid-template-columns: 28px 1fr; padding: 16px; } .maillon .droite { grid-column: 2; flex-direction: row; align-items: center; }
-}'''
-page('vue-ensemble.html', "Vue d'ensemble", corps_vue, styles_vue)
-
-# ---------------------------------------------------------------- 04 Équipes
-EQUIPES = [
-    (1, 'IoT et matériel', ['Adila Yassir', 'Mohamed Channa'], (0, 0, 8)),
-    (2, 'Data', ['Michel Sagesse Kolie', 'Zakaria Tahiri', 'Amine Sbah'], (4, 2, 8)),
-    (3, 'Vision (VLM)', ['Bachirou Konate', 'Yasser Nadi'], (3, 1, 7)),
-    (4, 'Décision et backend', ['Adnane Qassiri', 'Aymane Azaagag'], (3, 1, 8)),
-    (5, 'Application web', ['Saïd Jadli', 'Aymane Hayoun'], (0, 1, 6)),
-    (6, 'Application mobile et coordination', ['Karamo Sylla'], (4, 3, 8)),
-]
-TACHES_4 = [
-    ('4.1', 'Écrire les règles de validation du scénario pilote', 'S1', 'fait'),
-    ('4.2', 'Comparer des petits modèles de langage (Phi, Qwen, Mistral) sur les scénarios', 'S2', 'fait'),
-    ('4.3', 'Produire la décision et sa justification concise au format du contrat', 'S2', 'fait'),
-    ('4.4', "Écrire le service qui enchaîne les modules, de l'image à la décision", 'S2', 'en_cours'),
-    ('4.5', 'Publier l\'API commune : notifications, réponses, historique, réglages', 'S3', 'a_faire'),
-    ('4.6', 'Choisir avec le mobile le mode d\'envoi de la notification, puis le mettre en place', 'S3', 'a_faire'),
-    ('4.7', "Inscrire chaque événement et la réponse de l'utilisateur dans SQLite", 'S3', 'a_faire'),
-    ('4.8', 'Mesurer décisions correctes, fausses alertes et latence de bout en bout', 'S4', 'a_faire'),
-]
-MEMBRES_4 = [
-    ('Adnane Qassiri', 'Référent', "Comparé Phi-4 Mini, Qwen3 4B et Ministral 3B, écrit le pipeline hybride règles et "
-     "modèle, le bilan S2 et une proposition d'API.", '1 commit'),
-    ('Aymane Azaagag', 'Membre', 'Écrit le moteur de règles du scénario pilote et ses 22 tests.', '1 commit'),
-]
+            f'<circle cx="{c}" cy="{c}" r="{r}" fill="none" stroke="#FFC233" stroke-width="{ep}" stroke-dasharray="{le:.2f} {tour:.2f}" '
+            f'stroke-dashoffset="{-lf:.2f}" transform="rotate(-90 {c} {c})"/>'
+            f'<circle cx="{c}" cy="{c}" r="{r}" fill="none" stroke="#2BD67B" stroke-width="{ep}" stroke-dasharray="{lf:.2f} {tour:.2f}" '
+            f'transform="rotate(-90 {c} {c})"/></svg>')
 
 
 def initiales(nom: str) -> str:
@@ -221,189 +106,341 @@ def initiales(nom: str) -> str:
     return (p[0][0] + p[-1][0]).upper()
 
 
-def ligne_equipe(n, nom, membres, compte, ouverte=False):
-    f, e, t = compte
-    libelle = f'{t} tâches à confirmer' if n == 1 else f'{f} sur {t} tâches'
-    avatars = ''.join(f'<span class="initiales">{initiales(m)}</span>' for m in membres)
-    details = ''
-    if ouverte:
-        lignes_m = ''.join(f'''<div class="membre"><span class="initiales grand-av">{initiales(m)}</span>
-          <div><p class="titre-ligne">{m} <span class="role">{r}</span></p><p class="contribution">{c}</p></div>
-          <div class="cote"><span class="secondaire">{k}</span><a class="lien" href="#">Voir sa branche</a></div></div>'''
-                           for m, r, c, k in MEMBRES_4)
-        lignes_t = ''.join(f'<tr><td class="nombre">{num}</td><td>{lib}</td><td>{sem}</td><td>{etat(et)}</td></tr>'
-                           for num, lib, sem, et in TACHES_4)
-        details = f'''<div class="details">
-        <p class="mission">Transformer ce qui est vu et ce qui est connu en une décision justifiée, puis la rendre
-        accessible aux deux applications.</p>
-        <p class="surtitre">Membres</p><div class="membres lignes">{lignes_m}</div>
-        <p class="surtitre">Tâches</p>
-        <div class="tableau"><table><thead><tr><th class="nombre">#</th><th>Tâche</th><th>Échéance</th><th>État</th></tr></thead>
-        <tbody>{lignes_t}</tbody></table></div></div>'''
-    return f'''<div class="ligne-equipe{" ouverte" if ouverte else ""}" id="equipe-{n}">
-      <button class="tete" aria-expanded="{"true" if ouverte else "false"}">
-        <span class="num chiffres">{n}</span>
-        <span class="nom"><span class="titre-ligne">{nom}</span><span class="secondaire">{", ".join(membres)}</span></span>
-        <span class="avatars">{avatars}</span>
-        <span class="progres">{anneau_taches(f, e, t)}<span class="secondaire">{libelle}</span></span>
-        <span class="chevron">{CHEVRON}</span>
-      </button>{details}</div>'''
+# ---------------------------------------------------------------- données relevées le 07/12 (SPEC §7)
+MAILLONS = [('Capteurs', 'a_confirmer'), ('Prétraitement', 'fait'), ('Analyse VLM', 'en_cours'),
+            ('Fusion contextuelle', 'fait'), ('Décision SLM', 'en_cours'), ('Notification mobile', 'en_cours'),
+            ('Historique local', 'en_cours')]
+EQUIPES = [
+    (1, 'IoT et matériel', ['Adila Yassir', 'Mohamed Channa'], (0, 0, 8), 'Montage présenté à la remise.'),
+    (2, 'Data', ['Michel Sagesse Kolie', 'Zakaria Tahiri', 'Amine Sbah'], (4, 2, 8), 'Contexte et historique SQLite, 2 déc.'),
+    (3, 'Vision (VLM)', ['Bachirou Konate', 'Yasser Nadi'], (3, 1, 7), 'Évaluation de trois modèles, 3 déc.'),
+    (4, 'Décision et backend', ['Adnane Qassiri', 'Aymane Azaagag'], (3, 1, 8), 'Comparatif de trois petits modèles, 3 déc.'),
+    (5, 'Application web', ['Saïd Jadli', 'Aymane Hayoun'], (0, 1, 6), 'Contribution présentée en séance.'),
+    (6, 'Application mobile', ['Karamo Sylla'], (4, 3, 8), 'Application et coordination, 6 déc.'),
+]
+VISION = [('LLaVA 7B', 0.53, 0.65, 0.59, '44 %', 81.4), ('Moondream2', 0.52, 0.42, 0.47, '29 %', 7.7),
+          ('YOLO-World', 0.40, 0.08, 0.13, '9 %', 0.48)]
 
+
+def virgule(x, n=2):
+    return f'{x:.{n}f}'.replace('.', ',')
+
+
+def libelle_taches(n, f, t):
+    return 'À confirmer' if n == 1 else f'{f} sur {t}'
+
+
+def nuage_vision(l=520, h=220, compact=True):
+    g, d, haut, b = 34, l - 12, 14, h - 30
+    lx = lambda s: g + (math.log10(s) + 1) / (math.log10(500) + 1) * (d - g)
+    ly = lambda f: b - f * (b - haut)
+    m = [f'<rect x="{g}" y="{ly(1):.1f}" width="{lx(5) - g:.1f}" height="{ly(0.7) - ly(1):.1f}" rx="6" fill="#2BD67B" fill-opacity="0.10"/>',
+         f'<text x="{g + 10}" y="{ly(1) + 19:.1f}" font-family="Figtree" font-size="12.5" fill="#2BD67B">Zone visée</text>']
+    for f in [0, 0.5, 1]:
+        m.append(f'<line x1="{g}" x2="{d}" y1="{ly(f):.1f}" y2="{ly(f):.1f}" stroke="#2A2C30"/>')
+        m.append(f'<text x="{g - 8}" y="{ly(f) + 4:.1f}" text-anchor="end" font-family="Barlow" font-size="12" fill="#8B8F96">{virgule(f, 1) if f not in (0, 1) else int(f)}</text>')
+    for s, lab in [(0.1, '0,1 s'), (1, '1 s'), (10, '10 s'), (100, '100 s')]:
+        m.append(f'<text x="{lx(s):.1f}" y="{b + 20}" text-anchor="middle" font-family="Barlow" font-size="12" fill="#8B8F96">{lab}</text>')
+    m.append(f'<line x1="{lx(5):.1f}" x2="{lx(5):.1f}" y1="{haut}" y2="{b}" stroke="#8B8F96" stroke-dasharray="4 4"/>')
+    m.append(f'<text x="{lx(5) + 6:.1f}" y="{b - 8}" font-family="Figtree" font-size="12" fill="#8B8F96">5 s</text>')
+    for nom, _, _, f1, _, t in VISION:
+        x, y = lx(t), ly(f1)
+        m.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="6" fill="#F4F4F2"/>')
+        m.append(f'<text x="{x + 11:.1f}" y="{y - 10:.1f}" font-family="Figtree" font-weight="600" font-size="13" fill="#F4F4F2">{nom}</text>')
+        m.append(f'<text x="{x + 11:.1f}" y="{y + 5:.1f}" font-family="Barlow" font-size="12" fill="#8B8F96">F1 {virgule(f1)}, {virgule(t, 1)} s</text>')
+    return f'<svg viewBox="0 0 {l} {h}" width="100%" role="img" aria-label="F1 contre temps par image, trois modèles">{"".join(m)}</svg>'
+
+
+# ---------------------------------------------------------------- 01 Vue d'ensemble
+legende = ''.join(f'<li><span class="point" style="background:{TEINTE[e] if e in ("fait", "en_cours") else "transparent"};'
+                  f'{"box-shadow:inset 0 0 0 1.5px #5E6269" if e not in ("fait", "en_cours") else ""}"></span>'
+                  f'<span class="chiffres">0{i + 1}</span> {n}</li>' for i, (n, e) in enumerate(MAILLONS))
+lignes_equipes = ''.join(f'''<li><span class="mini">{anneau_taches(f, e, t, 34, 3.5)}</span>
+  <span class="corps"><span class="nom">{nom}</span><span class="secondaire">{", ".join(m.split()[0] for m in mb)}</span></span>
+  <span class="compte chiffres">{libelle_taches(n, f, t)}</span></li>''' for n, nom, mb, (f, e, t), _ in EQUIPES)
+avancees = [('6 déc.', 'Karamo', 'Application mobile : treize écrans et un mode démonstration.'),
+            ('3 déc.', 'Bachirou', 'Évaluation chiffrée de trois modèles de vision.'),
+            ('3 déc.', 'Adnane', 'Comparatif de trois petits modèles de langage.')]
+lignes_avancees = ''.join(f'<li><span class="date chiffres">{d}</span><span><strong>{p}</strong> {q}</span></li>'
+                          for d, p, q in avancees)
+barres = ''.join(f'''<li><span class="modele">{n}</span><span class="piste"><span class="rempli" style="width:{v}%"></span></span>
+  <span class="chiffres valeur">{v} %</span><span class="secondaire note">{note}</span></li>'''
+                 for n, v, note in [('Phi-4 Mini', 100, 'retenu, 665 ms'), ('Qwen3 4B', 100, '798 ms'),
+                                    ('Ministral 3B', 50, '« N\'oubliez pas… »')])
+
+corps_vue = f'''
+<div class="tete-ecran"><h1 class="annonce">Au bon moment, sans qu'on le demande. <span>LIFEWISE voit partir, repère ce
+qu'on emporte et invite à vérifier.</span></h1>
+<div class="cote"><strong>Remise du jeudi 10 décembre</strong><span class="secondaire">Présentation finale, semaine du 14</span></div></div>
+<div class="grille salle">
+  <section class="tuile video" style="grid-column:1/6">
+    <div class="ecran-video"><img src="medias/affiche.jpg" alt="">
+      <button class="lecture" aria-label="Lire la vidéo de présentation">{icone('<path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/>', 20)}</button>
+      <span class="duree chiffres">1:55</span></div>
+    <dl class="chiffres-cles">
+      <div><dt class="chiffres">12</dt><dd>membres</dd></div>
+      <div><dt class="chiffres">6</dt><dd>sous{NBH}équipes</dd></div>
+      <div><dt class="chiffres">6</dt><dd>modèles comparés</dd></div>
+      <div><dt class="chiffres">44</dt><dd>commits</dd></div>
+    </dl>
+  </section>
+  <a class="tuile chaine" href="#" style="grid-column:6/10">
+    <div class="tuile-tete"><span class="nom-tuile">La chaîne</span>{ouvrir("Architecture")}</div>
+    <div class="anneau">{anneau_chaine([e for _, e in MAILLONS])}
+      <div class="centre"><span class="chiffres grand">2</span><span class="secondaire">maillons faits sur 7</span></div></div>
+    <ul class="legende">{legende}</ul>
+  </a>
+  <a class="tuile equipes" href="equipes.html" style="grid-column:10/13">
+    <div class="tuile-tete"><span class="nom-tuile">Les équipes</span>{ouvrir("Équipes")}</div>
+    <ul>{lignes_equipes}</ul>
+  </a>
+  <a class="tuile vision" href="resultats.html" style="grid-column:1/6">
+    <div class="tuile-tete"><span class="nom-tuile">Vision · vingt images annotées</span>{ouvrir("Résultats")}</div>
+    <p class="constat">Aucun modèle n'est encore à la fois rapide et juste.</p>
+    {nuage_vision(520, 176)}
+  </a>
+  <a class="tuile decision" href="resultats.html" style="grid-column:6/10">
+    <div class="tuile-tete"><span class="nom-tuile">Décision · messages conformes</span>{ouvrir("Résultats")}</div>
+    <p class="constat">Les règles décident, le modèle écrit.</p>
+    <ul class="barres">{barres}</ul>
+  </a>
+  <a class="tuile avancees" href="#" style="grid-column:10/13">
+    <div class="tuile-tete"><span class="nom-tuile">Dernières avancées</span>{ouvrir("Avancement")}</div>
+    <ul>{lignes_avancees}</ul>
+  </a>
+</div>'''
+
+styles_vue = '''
+.salle { height: calc(100vh - 160px); min-height: 680px; grid-template-rows: 1.42fr 1fr; }
+.video { padding: 8px; }
+.ecran-video { position: relative; border-radius: 14px; overflow: hidden; flex: 1; min-height: 0; }
+.ecran-video img { width: 100%; height: 100%; object-fit: cover; display: block; object-position: 12% center; transition: transform 900ms var(--sortie); }
+.video:hover .ecran-video img { transform: scale(1.03); }
+.lecture { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 60px; height: 60px; border-radius: 50%;
+  background: var(--texte); color: var(--fond); display: grid; place-items: center; padding-left: 3px;
+  transition: transform 240ms var(--sortie); }
+.lecture:hover { transform: scale(1.08); }
+.duree { position: absolute; left: 12px; bottom: 12px; font-size: 12px; padding: 3px 8px; border-radius: 999px;
+  background: rgba(10, 10, 11, 0.72); }
+.chiffres-cles { display: grid; grid-template-columns: repeat(4, 1fr); padding: 16px 12px 8px; }
+.chiffres-cles div + div { border-left: 1px solid var(--filet); padding-left: 14px; }
+.chiffres-cles dt { font-size: 36px; line-height: 38px; letter-spacing: -0.5px; }
+.chiffres-cles dd { color: var(--texte-2); font-size: 13px; margin-top: 2px; }
+.chaine { align-items: center; }
+.chaine .tuile-tete { align-self: stretch; }
+.anneau { position: relative; width: 236px; height: 236px; margin: 6px 0 10px; }
+.anneau svg { width: 236px; height: 236px; }
+.anneau .arc { stroke-dasharray: var(--l) 999; stroke-dashoffset: var(--l); animation: trace 900ms var(--sortie) var(--d) forwards; }
+@keyframes trace { to { stroke-dashoffset: 0; } }
+.anneau .centre { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.grand { font-size: 68px; line-height: 66px; letter-spacing: -1px; }
+.legende { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; align-self: stretch; font-size: 13.5px; }
+.legende li { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.legende .chiffres { color: var(--texte-2); font-size: 12.5px; }
+.point { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.equipes ul { list-style: none; display: flex; flex-direction: column; margin-top: 8px; flex: 1; justify-content: space-between; }
+.equipes li { display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; align-items: center; padding: 6px 0; }
+.equipes li + li { border-top: 1px solid var(--filet); }
+.equipes .corps { display: flex; flex-direction: column; min-width: 0; }
+.equipes .nom { font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.equipes .compte { font-size: 13px; color: var(--texte-2); }
+.constat { font-size: 17px; line-height: 23px; font-weight: 500; margin: 10px 0 6px; }
+.vision svg { margin-top: auto; }
+.barres { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: auto; }
+.barres li { display: grid; grid-template-columns: 92px 1fr 44px; grid-template-rows: auto auto; column-gap: 12px; align-items: center; }
+.barres .modele { font-weight: 600; font-size: 14px; }
+.barres .piste { height: 8px; border-radius: 999px; background: var(--piste); overflow: hidden; }
+.barres .rempli { display: block; height: 100%; border-radius: 999px; background: var(--texte); }
+.barres .valeur { text-align: right; font-size: 14px; }
+.barres .note { grid-column: 2 / 4; margin-top: 1px; }
+.avancees ul { list-style: none; display: flex; flex-direction: column; margin-top: 8px; }
+.avancees li { display: grid; grid-template-columns: 46px 1fr; gap: 10px; padding: 9px 0; font-size: 13.5px; line-height: 19px; }
+.avancees li + li { border-top: 1px solid var(--filet); }
+.avancees .date { color: var(--texte-2); font-size: 12.5px; }
+@media (max-width: 1023px) {
+  .salle { height: auto; min-height: 0; grid-template-rows: none; }
+  .ecran-video { aspect-ratio: 16 / 9; flex: none; }
+  .chiffres-cles { grid-template-columns: 1fr 1fr; row-gap: 14px; }
+  .chiffres-cles div:nth-child(3) { border-left: 0; padding-left: 0; }
+  .anneau, .anneau svg { width: 220px; height: 220px; }
+}'''
+page('vue-ensemble.html', "Vue d'ensemble", corps_vue, styles_vue)
+
+# ---------------------------------------------------------------- 04 Équipes, avec le volet de la Décision ouvert
+TACHES_4 = [('4.1', 'Écrire les règles de validation du scénario pilote', 'S1', 'fait'),
+            ('4.2', 'Comparer des petits modèles de langage sur les scénarios', 'S2', 'fait'),
+            ('4.3', 'Produire la décision et sa justification au format du contrat', 'S2', 'fait'),
+            ('4.4', "Écrire le service qui enchaîne les modules, de l'image à la décision", 'S2', 'en_cours'),
+            ('4.5', "Publier l'API commune aux deux applications", 'S3', 'a_faire'),
+            ('4.6', "Mettre en place l'envoi de la notification avec le mobile", 'S3', 'a_faire'),
+            ('4.7', "Inscrire chaque événement et la réponse dans SQLite", 'S3', 'a_faire'),
+            ('4.8', 'Mesurer décisions correctes, fausses alertes et latence', 'S4', 'a_faire')]
+MEMBRES_4 = [('Adnane Qassiri', 'Référent', "Comparé Phi-4 Mini, Qwen3 4B et Ministral 3B, écrit le pipeline hybride règles et "
+              "modèle, le bilan S2 et une proposition d'API.", '1 commit'),
+             ('Aymane Azaagag', 'Membre', 'Écrit le moteur de règles du scénario pilote et ses 22 tests.', '1 commit')]
+
+tuiles_equipes = ''.join(f'''<button class="tuile cliquable equipe{" choisie" if n == 4 else ""}" style="grid-column:span 4" aria-expanded="{"true" if n == 4 else "false"}">
+  <div class="haut"><span class="chiffres numero">{n}</span><span class="progres">{anneau_taches(f, e, t, 64, 6)}
+    <span class="chiffres fraction">{"" if n == 1 else f"{f}<small>/{t}</small>"}</span></span></div>
+  <span class="titre">{nom}</span>
+  <span class="membres">{"".join(f'<span class="membre"><span class="initiales">{initiales(m)}</span>{m}</span>' for m in mb)}</span>
+  <span class="derniere"><span class="secondaire">{"8 tâches à confirmer" if n == 1 else "Dernière livraison"}</span><span>{d}</span></span>
+</button>''' for n, nom, mb, (f, e, t), d in EQUIPES)
+
+volet_lateral = f'''<div class="voile" aria-hidden="true"></div>
+<aside class="panneau" role="dialog" aria-modal="true" aria-label="Décision et backend">
+  <div class="panneau-tete"><div><span class="chiffres numero-p">4</span><h2>Décision et backend</h2></div>
+  <button class="fermer" aria-label="Fermer">{icone(I["croix"], 18)}</button></div>
+  <p class="mission">Transformer ce qui est vu et ce qui est connu en une décision justifiée, puis la rendre accessible aux
+  deux applications.</p>
+  <h3 class="nom-tuile">Membres</h3>
+  <ul class="liste-membres">{"".join(f'<li><span class="initiales grand-av">{initiales(m)}</span><div><p><strong>{m}</strong> <span class="secondaire">{r}</span></p><p class="contribution">{c}</p><p class="secondaire">{k}, <a class="lien" href="#">voir sa branche</a></p></div></li>' for m, r, c, k in MEMBRES_4)}</ul>
+  <h3 class="nom-tuile">Tâches <span class="chiffres">3 sur 8</span></h3>
+  <ul class="liste-taches">{"".join(f'<li><span class="chiffres num">{num}</span><span class="lib">{lib}</span><span class="sem chiffres">{s}</span>{etat(et)}</li>' for num, lib, s, et in TACHES_4)}</ul>
+</aside>'''
 
 corps_equipes = f'''
-<p class="surtitre">04 · Équipes</p>
-<h1 class="titre-page">Douze personnes, six sous‑équipes.</h1>
-<p class="intro">Chaque sous‑équipe tient un maillon et rend compte de ce qu'elle a livré. Le détail des tâches vient des
-fiches de mission du 21/11.</p>
-<div class="organigramme"><p><span class="secondaire">Encadrant</span> Pr. Otman Aghzout</p>
-<p><span class="secondaire">Responsables</span> Karamo Sylla et Adila Yassir</p></div>
-<div class="carte lignes equipes">{"".join(ligne_equipe(*e, ouverte=(e[0] == 4)) for e in EQUIPES)}</div>'''
+<div class="tete-ecran"><h1 class="annonce">Douze personnes, six sous{NBH}équipes. <span>Chacune tient un maillon et rend
+compte de ce qu'elle a livré.</span></h1>
+<div class="cote"><span class="secondaire">Encadrant</span><strong>Pr. Otman Aghzout</strong></div></div>
+<div class="grille trame">{tuiles_equipes}</div>'''
 
 styles_equipes = '''
-.organigramme { margin-top: 48px; display: flex; gap: 48px; padding-bottom: 20px; }
-.organigramme p { display: flex; gap: 12px; align-items: baseline; font-weight: 600; }
-.equipes { margin-top: 8px; }
-.tete { width: 100%; display: grid; grid-template-columns: 48px 1fr auto 150px 24px; gap: 20px; align-items: center;
-  padding: 20px 24px; text-align: left; transition: background 120ms; }
-.tete:hover { background: rgba(42, 44, 48, 0.4); }
-.ligne-equipe:first-child .tete { border-radius: 16px 16px 0 0; } .ligne-equipe:last-child .tete { border-radius: 0 0 16px 16px; }
-.tete .num { font-size: 28px; line-height: 28px; }
-.tete .nom { display: flex; flex-direction: column; }
-.avatars { display: flex; } .avatars .initiales + .initiales { margin-left: -8px; }
-.progres { display: flex; align-items: center; gap: 12px; }
-.ouverte .chevron svg { transform: rotate(180deg); }
-.details { padding: 0 24px 28px 92px; display: flex; flex-direction: column; gap: 16px; }
-.mission { max-width: 68ch; color: var(--texte-2); }
-.details .surtitre { margin-top: 12px; }
-.details .tableau { border: 0; border-radius: 0; background: none; border-top: 1px solid var(--filet); border-bottom: 1px solid var(--filet); }
-.details .tableau th:first-child, .details .tableau td:first-child { padding-left: 0; }
-.membre { display: grid; grid-template-columns: 48px 1fr auto; gap: 16px; padding: 16px 0; align-items: start; }
-.membres { border-top: 1px solid var(--filet); border-bottom: 1px solid var(--filet); }
-.grand-av { width: 48px; height: 48px; font-size: 15px; border: 0; }
-.role { font-weight: 400; font-size: 13px; color: var(--texte-2); margin-left: 8px; }
-.contribution { margin-top: 4px; max-width: 64ch; font-size: 15px; line-height: 23px; }
-.cote { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
-@media (max-width: 767px) {
-  .organigramme { flex-direction: column; gap: 8px; margin-top: 32px; }
-  .tete { grid-template-columns: 32px 1fr 24px; padding: 16px; gap: 12px; }
-  .tete .avatars { display: none; } .tete .progres { grid-column: 2; grid-row: 2; }
-  .tete .chevron { grid-column: 3; grid-row: 1; }
-  .details { padding: 0 16px 24px; }
-  .membre { grid-template-columns: 40px 1fr; } .grand-av { width: 40px; height: 40px; }
-  .cote { grid-column: 2; flex-direction: row; align-items: center; gap: 16px; }
-  .details .tableau thead { display: none; }
-  .details .tableau table, .details .tableau tbody { display: block; }
-  .details .tableau tr { display: grid; grid-template-columns: 36px 1fr auto; grid-template-areas: 'num tache tache' '. sem etat';
-    gap: 6px 8px; padding: 14px 0; }
-  .details .tableau tr + tr { border-top: 1px solid var(--filet); }
-  .details .tableau td { display: block; padding: 0; border: 0; }
-  .details .tableau td + td { border-left: 0; }
-  .details .tableau td:nth-child(1) { grid-area: num; text-align: left; }
-  .details .tableau td:nth-child(2) { grid-area: tache; font-weight: 400; }
-  .details .tableau td:nth-child(3) { grid-area: sem; color: var(--texte-2); font-size: 13px; align-self: center; }
-  .details .tableau td:nth-child(4) { grid-area: etat; }
+.trame { height: calc(100vh - 160px); min-height: 640px; grid-template-rows: 1fr 1fr; }
+.equipe { text-align: left; gap: 0; }
+.equipe .haut { display: flex; justify-content: space-between; align-items: flex-start; }
+.equipe .numero { font-size: 44px; line-height: 44px; color: var(--texte-2); }
+.equipe .progres { position: relative; width: 64px; height: 64px; display: grid; place-items: center; }
+.equipe .progres svg { position: absolute; inset: 0; }
+.equipe .fraction { font-size: 17px; } .equipe .fraction small { font-size: 12px; color: var(--texte-2); }
+.equipe .titre { font-weight: 300; font-size: 24px; line-height: 28px; letter-spacing: -0.5px; margin-top: 14px; text-wrap: balance; }
+.equipe .membres { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+.equipe .membre { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+.equipe .derniere { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--filet); display: flex; flex-direction: column;
+  gap: 2px; font-size: 14px; }
+.equipe.choisie { border-color: var(--texte-2); }
+.voile { position: fixed; inset: 0; background: rgba(10, 10, 11, 0.6); }
+.panneau { position: fixed; top: 0; right: 0; bottom: 0; width: 520px; background: var(--surface); border-left: 1px solid var(--filet);
+  padding: 28px 28px 32px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px;
+  animation: entre 420ms var(--sortie); }
+@keyframes entre { from { transform: translateX(32px); opacity: 0; } }
+.panneau-tete { display: flex; justify-content: space-between; align-items: flex-start; }
+.numero-p { font-size: 44px; line-height: 44px; color: var(--texte-2); }
+.panneau h2 { font-weight: 300; font-size: 30px; line-height: 34px; letter-spacing: -0.8px; margin-top: 10px; }
+.fermer { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--filet); display: grid; place-items: center; }
+.mission { color: var(--texte-2); }
+.panneau h3 { margin-top: 10px; display: flex; justify-content: space-between; }
+.liste-membres, .liste-taches { list-style: none; }
+.liste-membres li { display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding: 14px 0; border-top: 1px solid var(--filet); }
+.grand-av { width: 44px; height: 44px; font-size: 14px; box-shadow: none; }
+.contribution { margin: 4px 0 6px; }
+.lien { color: var(--texte); border-bottom: 1px solid var(--filet); }
+.liste-taches li { display: grid; grid-template-columns: 30px 1fr 26px auto; gap: 10px; align-items: center; padding: 10px 0;
+  border-top: 1px solid var(--filet); font-size: 14px; line-height: 19px; }
+.liste-taches .num, .liste-taches .sem { color: var(--texte-2); font-size: 13px; }
+@media (max-width: 1023px) {
+  .trame { height: auto; grid-template-rows: none; }
+  .panneau { width: 100%; top: 60px; }
 }'''
-page('equipes.html', 'Équipes', corps_equipes, styles_equipes)
+page('equipes.html', 'Équipes', corps_equipes, styles_equipes, volet_lateral)
 
-# ---------------------------------------------------------------- 05 Résultats (volet Vision)
-VISION = [('LLaVA 7B', '0,53', '0,65', '0,59', '44 %', '81,4 s', 81.4, 0.59),
-          ('Moondream2', '0,52', '0,42', '0,47', '29 %', '7,7 s', 7.7, 0.47),
-          ('YOLO-World', '0,40', '0,08', '0,13', '9 %', '0,5 s', 0.48, 0.13)]
-
-
-def graphique_vision() -> str:
-    g, d, h, b = 70, 970, 24, 330
-    lx = lambda s: g + (math.log10(s) + 1) / (math.log10(500) + 1) * (d - g)
-    ly = lambda f: b - f * (b - h)
-    m = [f'<rect x="{g}" y="{ly(1):.1f}" width="{lx(5) - g:.1f}" height="{ly(0.7) - ly(1):.1f}" fill="#2BD67B" fill-opacity="0.12"/>',
-         f'<text x="{g + 12}" y="{ly(1) + 22:.1f}" font-family="Figtree" font-size="13" fill="#2BD67B">Zone visée : F1 0,7 ou plus, sous 5 s</text>']
-    for f in [0, 0.2, 0.4, 0.6, 0.8, 1]:
-        m.append(f'<line x1="{g}" x2="{d}" y1="{ly(f):.1f}" y2="{ly(f):.1f}" stroke="#2A2C30"/>')
-        m.append(f'<text x="{g - 12}" y="{ly(f) + 4:.1f}" text-anchor="end" font-family="Barlow" font-size="13" fill="#8B8F96">{str(f).replace(".", ",")}</text>')
-    for s, lab in [(0.1, '0,1 s'), (1, '1 s'), (10, '10 s'), (100, '100 s')]:
-        m.append(f'<text x="{lx(s):.1f}" y="{b + 26}" text-anchor="middle" font-family="Barlow" font-size="13" fill="#8B8F96">{lab}</text>')
-    m.append(f'<line x1="{lx(5):.1f}" x2="{lx(5):.1f}" y1="{h}" y2="{b}" stroke="#8B8F96" stroke-dasharray="5 5"/>')
-    m.append(f'<text x="{lx(5) + 8:.1f}" y="{b - 10}" font-family="Figtree" font-size="13" fill="#8B8F96">limite de 5 s</text>')
-    m.append(f'<line x1="{g}" x2="{d}" y1="{ly(0.43):.1f}" y2="{ly(0.43):.1f}" stroke="#5E6269" stroke-dasharray="2 4"/>')
-    m.append(f'<text x="{d}" y="{ly(0.43) - 8:.1f}" text-anchor="end" font-family="Figtree" font-size="13" fill="#8B8F96">répondre toujours « clés » : F1 0,43</text>')
-    for nom, _, _, f1, _, t, s, f in VISION:
-        x, y = lx(s), ly(f)
-        m.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="7" fill="#F4F4F2"/>')
-        m.append(f'<text x="{x + 14:.1f}" y="{y - 26:.1f}" font-family="Figtree" font-weight="600" font-size="14" fill="#F4F4F2">{nom}</text>')
-        m.append(f'<text x="{x + 14:.1f}" y="{y - 9:.1f}" font-family="Barlow" font-size="13" fill="#8B8F96">{t}, F1 {f1}</text>')
-    m.append(f'<text x="{(g + d) / 2}" y="{b + 52}" text-anchor="middle" font-family="Figtree" font-size="13" fill="#8B8F96">Temps médian par image, échelle logarithmique</text>')
-    return f'<svg viewBox="0 0 1000 390" width="100%" role="img" aria-label="F1 en fonction du temps par image pour les trois modèles">{"".join(m)}</svg>'
-
-
-lignes_v = ''.join(f'<tr><td>{n}</td><td class="nombre">{p}</td><td class="nombre">{r}</td><td class="nombre">{f}</td>'
-                   f'<td class="nombre">{i}</td><td class="nombre">{t}</td></tr>' for n, p, r, f, i, t, _, _ in VISION)
+# ---------------------------------------------------------------- 05 Résultats, volet Vision
+lignes_tableau = ''.join(f'<tr><td>{n}</td><td>{virgule(p)}</td><td>{virgule(r)}</td><td>{virgule(f)}</td><td>{inv}</td>'
+                         f'<td>{virgule(t, 1)}</td></tr>' for n, p, r, f, inv, t in VISION)
 corps_resultats = f'''
-<p class="surtitre">05 · Résultats</p>
-<h1 class="titre-page">Ce que nos mesures disent.</h1>
-<p class="intro">Chaque sous‑équipe a éprouvé son maillon sur des images et des scénarios. Les chiffres ci-dessous viennent
-de leurs notebooks et de leurs bilans, tels quels.</p>
-<div class="volet" role="tablist" style="margin-top:40px"><button role="tab" aria-selected="true">Vision</button>
-<button role="tab" aria-selected="false">Décision</button><button role="tab" aria-selected="false">Data</button></div>
-<section style="margin-top:48px">
-  <h2 class="titre-bloc" style="margin-top:0">Trois modèles, vingt images annotées.</h2>
-  <p class="phrase">Chaque modèle reçoit la même image et le même format de réponse. Les vingt images sont annotées à la
-  main ; on compte les objets bien vus, manqués et inventés.</p>
-  <div class="tableau" style="margin-top:28px"><table><thead><tr><th>Modèle</th><th class="nombre">Précision</th>
-  <th class="nombre">Rappel</th><th class="nombre">F1</th><th class="nombre">Objets inventés</th>
-  <th class="nombre">Temps médian par image</th></tr></thead><tbody>{lignes_v}</tbody></table></div>
-  <figure class="carte graphique">{graphique_vision()}</figure>
-  <div class="retenir"><p class="surtitre">Ce qu'on en retient</p>
-  <p>LLaVA voit le mieux, mais met plus d'une minute par image.</p>
-  <p>YOLO-World tient la limite de 5 s, mais rate presque toujours les clés et le portefeuille.</p>
-  <p>Piste retenue : un détecteur de type YOLO-World, à améliorer sur ces deux objets, puis à mesurer sur le Raspberry Pi.</p></div>
-  <p class="secondaire" style="margin-top:20px">Mesures sur un processeur i5 de 8e génération, sans carte graphique.</p>
-  <div class="actions" style="margin-top:20px"><a class="lien" href="#">Ouvrir le notebook d'évaluation</a>
-  <a class="lien" href="#">Voir les figures</a></div>
-</section>'''
+<div class="tete-ecran"><h1 class="annonce">Ce que nos mesures disent. <span>Les chiffres viennent des notebooks et des
+bilans des équipes, tels quels.</span></h1>
+<div class="cote"><div class="volet" role="tablist"><button role="tab" aria-selected="true">Vision</button>
+<button role="tab" aria-selected="false">Décision</button><button role="tab" aria-selected="false">Data</button></div></div></div>
+<div class="grille mesures">
+  <section class="tuile graphe" style="grid-column:1/9;grid-row:1/3">
+    <div class="tuile-tete"><span class="nom-tuile">Justesse contre temps</span>
+    <a class="lien-discret secondaire" href="#">Notebook d'évaluation</a></div>
+    <p class="grand-constat">Aucun modèle n'est encore à la fois rapide et juste.</p>
+    {nuage_vision(760, 520, False)}
+    <p class="secondaire pied-graphe">F1 en ordonnée, temps médian par image en abscisse (échelle logarithmique). Mesures sur
+    un processeur i5 de 8e génération, sans carte graphique.</p>
+  </section>
+  <section class="tuile tableau-v" style="grid-column:9/13">
+    <div class="tuile-tete"><span class="nom-tuile">Les trois modèles</span></div>
+    <table><thead><tr><th>Modèle</th><th>Préc.</th><th>Rappel</th><th>F1</th><th>Inventés</th><th>Temps (s)</th></tr></thead>
+    <tbody>{lignes_tableau}</tbody></table>
+  </section>
+  <section class="tuile retenir" style="grid-column:9/13">
+    <div class="tuile-tete"><span class="nom-tuile">Ce qu'on en retient</span></div>
+    <ol><li>LLaVA voit le mieux, mais met plus d'une minute par image.</li>
+    <li>YOLO{NBH}World tient la limite de 5 s, mais rate presque toujours les clés et le portefeuille.</li>
+    <li>Piste retenue : YOLO{NBH}World, à améliorer sur ces deux objets, puis à mesurer sur le Raspberry Pi.</li></ol>
+    <a class="pilule" href="#" style="margin-top:auto;align-self:flex-start">Voir les cinq figures</a>
+  </section>
+</div>'''
 styles_resultats = '''
-.graphique { margin-top: 24px; padding: 28px 24px 12px; }
-.retenir { margin-top: 32px; display: flex; flex-direction: column; } .retenir p:not(.surtitre) { padding: 14px 0; border-top: 1px solid var(--filet); }
-.retenir .surtitre { margin-bottom: 12px; }
-.actions .lien { margin-right: 20px; }
-@media (max-width: 767px) { .graphique { padding: 16px 8px 4px; } }'''
+.mesures { height: calc(100vh - 160px); min-height: 640px; grid-template-rows: auto 1fr; }
+.graphe svg { margin-top: auto; margin-bottom: 4px; }
+.grand-constat { font-weight: 300; font-size: 26px; line-height: 32px; letter-spacing: -0.6px; margin: 14px 0 0; max-width: 24ch; }
+.pied-graphe { margin-top: 10px; max-width: 80ch; }
+.lien-discret { border-bottom: 1px solid var(--filet); }
+.lien-discret:hover { color: var(--texte); }
+.tableau-v table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13.5px; }
+.tableau-v th { font-family: var(--condense); font-weight: 700; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase;
+  color: var(--texte-2); text-align: right; padding: 8px 6px; }
+.tableau-v td { text-align: right; padding: 11px 6px; border-top: 1px solid var(--filet); font-family: var(--barlow); font-weight: 500;
+  font-variant-numeric: tabular-nums; }
+.tableau-v th + th, .tableau-v td + td { border-left: 1px solid var(--filet); }
+.tableau-v th:first-child, .tableau-v td:first-child { text-align: left; padding-left: 0; font-family: var(--figtree); font-weight: 600; }
+.retenir ol { list-style: none; margin-top: 4px; }
+.retenir li { padding: 12px 0; border-top: 1px solid var(--filet); font-size: 14.5px; line-height: 21px; }
+.retenir li:first-child { border-top: 0; }
+@media (max-width: 1023px) { .mesures { height: auto; grid-template-rows: none; } .tableau-v { overflow-x: auto; } }'''
 page('resultats.html', 'Résultats', corps_resultats, styles_resultats)
 
-# ---------------------------------------------------------------- 06 Application mobile (parcours « Tous les jours »)
-ECRANS = [('04', 'Accueil', '04-accueil', "L'anneau dit ce que la caméra voit des trois objets, en direct."),
-          ('05', 'Notification', '05-notification-ecran-verrouille',
-           '« Pensez à vérifier votre portefeuille », avec trois réponses sans ouvrir l\'application.'),
-          ('06', 'Alertes', '06-alertes', 'Les alertes de la semaine et la réponse donnée à chacune.'),
-          ('07', "Détail d'une alerte", '07-detail-alerte',
-           "Ce que la caméra a vu, à quelle heure, et pourquoi l'alerte est partie.")]
-telephones = ''.join(f'''<figure class="ecran"><button class="cadre" aria-label="Agrandir l'écran {nom}">
+# ---------------------------------------------------------------- 06 Application mobile, parcours « Tous les jours »
+ECRANS = [('Accueil', '04-accueil', "L'anneau dit ce que la caméra voit des trois objets."),
+          ('Notification', '05-notification-ecran-verrouille', "Trois réponses, sans ouvrir l'application."),
+          ('Alertes', '06-alertes', 'La semaine, et la réponse donnée à chaque alerte.'),
+          ("Détail d'une alerte", '07-detail-alerte', "Ce que la caméra a vu, et pourquoi l'alerte est partie.")]
+telephones = ''.join(f'''<figure class="ecran" style="--i:{k}"><button class="cadre" aria-label="Agrandir l'écran {nom}">
   <img src="medias/{img}.webp" alt="Écran {nom}"></button>
-  <figcaption><span class="secondaire chiffres">{num}</span> <span class="titre-ligne">{nom}</span><p class="secondaire">{phrase}</p></figcaption></figure>'''
-                     for num, nom, img, phrase in ECRANS)
+  <figcaption><span class="titre-e">{nom}</span><span class="secondaire">{ph}</span></figcaption></figure>'''
+                     for k, (nom, img, ph) in enumerate(ECRANS))
 corps_application = f'''
-<p class="surtitre">06 · Application mobile</p>
-<h1 class="titre-page">L'alerte, jusque dans la main.</h1>
-<p class="intro">Treize écrans, quatre parcours. L'application reçoit la décision, invite à vérifier, garde l'historique
-et laisse l'utilisateur maîtriser sa collecte.</p>
-<div class="volet" role="tablist" style="margin-top:40px"><button role="tab" aria-selected="false">L'entrée</button>
-<button role="tab" aria-selected="true">Tous les jours</button><button role="tab" aria-selected="false">Comprendre et garder la main</button>
-<button role="tab" aria-selected="false">La démonstration</button></div>
-<div class="telephones">{telephones}</div>
-<section class="bloc prouve"><p class="surtitre">Ce qui est prouvé</p>
-<p>Construite avec Expo (React Native) : elle s'ouvre sur un téléphone avec Expo Go.</p>
-<p>148 tests automatiques, tous passés ; types et linter sans erreur.</p>
-<p>Mode démonstration : elle joue le scénario pilote sans serveur, en attendant l'API du backend.</p>
-<a class="lien" href="#" style="align-self:flex-start;margin-top:20px">Voir le code</a></section>'''
+<div class="tete-ecran"><h1 class="annonce">L'alerte, jusque dans la main. <span>Treize écrans, quatre parcours, un mode
+démonstration.</span></h1>
+<div class="cote"><div class="volet" role="tablist"><button role="tab" aria-selected="false">L'entrée</button>
+<button role="tab" aria-selected="true">Tous les jours</button><button role="tab" aria-selected="false">Garder la main</button>
+<button role="tab" aria-selected="false">Démonstration</button></div></div></div>
+<div class="grille scene">
+  <section class="tuile plateau" style="grid-column:1/10">{telephones}</section>
+  <section class="tuile prouve" style="grid-column:10/13">
+    <div class="tuile-tete"><span class="nom-tuile">Ce qui est prouvé</span></div>
+    <ul><li><span class="chiffres gros">148</span><span>tests automatiques, tous passés ; types et linter sans erreur.</span></li>
+    <li><span class="chiffres gros">13</span><span>écrans, ouverts sur un téléphone avec Expo Go.</span></li>
+    <li><span class="chiffres gros">3</span><span>réponses à une alerte : rappeler dans 5 min, je l'ai, ignorer.</span></li></ul>
+    <p class="secondaire">Le mode démonstration joue le scénario pilote sans serveur, en attendant l'API du backend.</p>
+    <a class="pilule" href="#" style="margin-top:auto;align-self:flex-start">Voir le code</a>
+  </section>
+</div>'''
 styles_application = '''
-.telephones { margin-top: 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-.ecran { display: flex; flex-direction: column; gap: 14px; }
-.cadre { display: block; border-radius: 32px; overflow: hidden; border: 1px solid var(--filet); background: var(--surface);
-  transition: border-color 120ms; }
-.cadre:hover { border-color: var(--texte-2); }
+.scene { height: calc(100vh - 160px); min-height: 640px; }
+.plateau { flex-direction: row; gap: 18px; align-items: center; justify-content: center; padding: 24px; }
+.ecran { flex: 1; max-width: 238px; display: flex; flex-direction: column; gap: 12px; animation: monte 700ms var(--sortie) both;
+  animation-delay: calc(var(--i) * 70ms); }
+@keyframes monte { from { transform: translateY(14px); opacity: 0; } }
+.cadre { display: block; border-radius: 28px; overflow: hidden; border: 1px solid var(--filet);
+  transition: transform 320ms var(--sortie), border-color 200ms; }
+.cadre:hover { transform: translateY(-4px); border-color: var(--texte-2); }
 .cadre img { width: 100%; display: block; aspect-ratio: 1170 / 2532; object-fit: cover; }
-.ecran figcaption p { margin-top: 4px; }
-.prouve { display: flex; flex-direction: column; } .prouve p:not(.surtitre) { padding: 14px 0; border-top: 1px solid var(--filet); }
-.prouve .surtitre { margin-bottom: 12px; }
-@media (max-width: 1023px) { .telephones { grid-template-columns: repeat(4, 240px); overflow-x: auto; padding-bottom: 8px; }
-  .volet { max-width: 100%; overflow-x: auto; } .volet button { white-space: nowrap; } }'''
+.ecran figcaption { display: flex; flex-direction: column; gap: 2px; }
+.titre-e { font-weight: 600; font-size: 14px; }
+.prouve ul { list-style: none; margin-top: 8px; }
+.prouve li { display: flex; flex-direction: column; gap: 2px; padding: 14px 0; border-top: 1px solid var(--filet); }
+.prouve li:first-child { border-top: 0; }
+.gros { font-size: 34px; line-height: 36px; }
+@media (max-width: 1023px) {
+  .scene { height: auto; }
+  .plateau { overflow-x: auto; justify-content: flex-start; }
+  .ecran { flex: 0 0 200px; }
+  .tete-ecran .volet { max-width: 100%; overflow-x: auto; } .volet button { white-space: nowrap; }
+}'''
 page('application.html', 'Application mobile', corps_application, styles_application)
 print('quatre esquisses écrites')

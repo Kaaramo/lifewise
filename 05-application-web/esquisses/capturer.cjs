@@ -19,7 +19,7 @@ const pages = ['vue-ensemble', 'equipes', 'resultats', 'application'];
     for (const pg of pages) {
       await p.goto(pathToFileURL(path.join(ICI, pg + '.html')).href);
       await p.waitForLoadState('networkidle');
-      await p.evaluate(() => document.fonts.ready);
+      await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(1600);
       const m = await p.evaluate(() => ({
         haut: document.documentElement.scrollHeight,
         large: document.documentElement.scrollWidth,
@@ -30,7 +30,7 @@ const pages = ['vue-ensemble', 'equipes', 'resultats', 'application'];
           .reduce((a, b) => Math.min(a, b), 99),
       }));
       console.log(nom, pg, 'hauteur', m.haut, 'débord', Math.max(0, m.large - m.vue), 'plus petit texte', m.petit);
-      await p.screenshot({ path: path.join(ICI, 'captures', `${pg}-${nom}.png`), fullPage: true });
+      await p.screenshot({ path: path.join(ICI, 'captures', `${pg}-${nom}.png`), fullPage: nom === 'telephone' });
     }
     if (erreurs.length) console.log(erreurs.join('\n'));
     await ctx.close();
