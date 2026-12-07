@@ -1,14 +1,98 @@
 % Sous-équipe 2 : Data. Section du chapitre 2, appelée par rapport/main chapters.
-% Retirer l'encadré \aRediger une fois la section écrite.
+
 
 \section{Données, annotation et évaluation}
 
-\aRediger{2 (Data)}{Présenter les jeux de données existants, la méthode d'annotation retenue et les métriques qui serviront au chapitre 5.}
+Évaluer un assistant qui agit de lui-même demande des données et une référence. Cette section présente les jeux publics existants et leurs limites pour notre scénario, la manière dont nous avons constitué et annoté notre propre jeu de 157 images, puis les métriques et la mesure de latence qui servent au chapitre~5.
 
 \subsection{Jeux de données de détection d'objets}
 
+Les jeux généralistes sont les premiers candidats. COCO\footnote{\texttt{https://cocodataset.org}} décrit 80 catégories d'objets du quotidien et contient la classe « téléphone portable », mais ni portefeuille ni clés. Open Images\footnote{\texttt{storage.googleapis.com/openimages}} couvre environ 600 catégories avec des boîtes englobantes. Ces jeux sont utiles pour pré-entraîner des détecteurs, mais leurs images montrent rarement la scène qui nous intéresse : un plateau d'entrée au moment du départ.
+
+Roboflow Universe\footnote{\texttt{https://universe.roboflow.com}} héberge des jeux communautaires plus ciblés, avec les classes téléphone, portefeuille et clés. Ces jeux sont pratiques pour des essais rapides, mais ils présentent trois limites. Les images montrent souvent un seul objet sur un fond simple, loin d'une entrée encombrée. La qualité des annotations varie selon les contributeurs. Enfin, les licences diffèrent d'un jeu à l'autre et doivent être vérifiées avant toute utilisation.
+
+Aucun jeu public ne reproduit notre scénario : un départ, plusieurs objets, des objets volontairement absents, plusieurs caméras. Nous avons donc constitué notre propre jeu de scénarios, complété par des images issues de Roboflow Universe.
+
 \subsection{Constitution et annotation d'un jeu de scénarios}
+
+\paragraph{Composition du jeu.}
+Le jeu contient 157 images de deux origines (tableau~\ref{tab:origine-images}). Les images prises par l'équipe reproduisent le scénario pilote : objets posés près de la porte, avec ou sans objet absent, sur plusieurs caméras. Les images de Roboflow Universe complètent le jeu avec des objets isolés ou dans des conditions que nous ne pouvions pas reproduire facilement.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{|l|c|p{7cm}|}
+\hline
+\textbf{Origine} & \textbf{Images} & \textbf{Rôle} \\
+\hline
+Prises par l'équipe & 11 & scénarios de départ, base de l'évaluation principale \\
+\hline
+Roboflow Universe & 146 & complément d'objets isolés, essais de la vision \\
+\hline
+\textbf{Total} & \textbf{157} & \\
+\hline
+\end{tabular}
+\caption{Composition du jeu de scénarios selon l'origine des images}
+\label{tab:origine-images}
+\end{table}
+
+Chaque image porte son origine dans l'annotation (champ \texttt{origine}). Pour les images de Roboflow Universe, nous conservons le nom du jeu source, sa licence et son adresse, afin de respecter les conditions d'utilisation et de pouvoir citer correctement la source. Ces images ne sont pas redistribuées dans le dépôt du projet.
+
+
+\paragraph{Protocole d'annotation.}
+Nous annotons au niveau de l'image, sans boîtes englobantes : la vision doit seulement dire quels objets sont présents, et non où ils se trouvent. Chaque image reçoit une ligne avec son nom de fichier, son origine, la caméra, la lumière, la présence de chacun des trois objets (téléphone, clés, portefeuille), les objets hors champ, l'existence d'un départ et l'agenda associé. Le champ « hors champ » signale un objet que la personne a sur elle sans qu'on le voie : une absence à l'image n'est pas un oubli, et ces cas servent à compter les fausses alertes.
+
+On annote ce qui est visible sur l'image, pas ce que l'on a posé. Un objet est « présent » si un humain l'identifie sans hésiter en regardant l'image seule. Un objet à moitié caché ou flou, dont la présence reste incertaine, est marqué comme ambigu plutôt que supprimé. Les annotations d'origine des jeux de Roboflow Universe (classes et boîtes) ne sont pas reprises telles quelles : les images sont annotées selon le même protocole que les nôtres, pour que la définition de « présent » soit la même partout.
 
 \subsection{Précision, rappel, F1-score et matrice de confusion}
 
+\paragraph{Niveau de l'objet.}
+Pour chaque objet attendu sur une image, la vérité terrain dit s'il est présent. Nous comparons avec ce que la vision a détecté au-dessus du seuil de confiance. Trois cas se présentent :
+\begin{itemize}
+  \item \textbf{bien vu} (vrai positif, VP) : l'objet est présent et détecté ;
+  \item \textbf{manqué} (faux négatif, FN) : l'objet est présent mais non détecté ;
+  \item \textbf{inventé} (faux positif, FP) : l'objet est détecté alors qu'il est absent.
+\end{itemize}
+Le dernier cas, un objet absent et non détecté, est un vrai négatif (VN). Ces quatre valeurs forment la matrice de confusion (tableau~\ref{tab:confusion}), calculée pour chaque objet, chaque caméra et chaque origine d'image.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{|l|c|c|}
+\hline
+ & \textbf{Détecté} & \textbf{Non détecté} \\
+\hline
+\textbf{Présent} & VP (bien vu) & FN (manqué) \\
+\hline
+\textbf{Absent} & FP (inventé) & VN \\
+\hline
+\end{tabular}
+\caption{Matrice de confusion d'un objet}
+\label{tab:confusion}
+\end{table}
+
+À partir de ces valeurs, nous calculons :
+\[
+\mathrm{Pr\acute{e}cision} = \frac{VP}{VP + FP}
+\qquad
+\mathrm{Rappel} = \frac{VP}{VP + FN}
+\]
+\[
+F_1 = \frac{2 \times \mathrm{Pr\acute{e}cision} \times \mathrm{Rappel}}{\mathrm{Pr\acute{e}cision} + \mathrm{Rappel}}
+\]
+La précision mesure la part des objets annoncés qui sont réellement là, le rappel la part des objets présents qui sont retrouvés, et le $F_1$ est leur moyenne harmonique. Nous donnons la précision et le rappel séparément, pas seulement le $F_1$, car les deux erreurs n'ont pas le même coût : un objet manqué déclenche une fausse alerte, un objet inventé masque un oubli réel.
+
+\paragraph{Niveau de la décision.}
+Le même raisonnement s'applique aux alertes. Une \textbf{fausse alerte} est une alerte émise alors que la vérité terrain n'en attendait pas ; une \textbf{alerte manquée} est une alerte attendue mais non émise. Nous rapportons le taux de fausses alertes, car un assistant qui alerte trop souvent est vite désactivé, ainsi que le taux de décisions correctes sur l'ensemble des scénarios. Sans départ détecté, aucune alerte ne doit être émise.
+
+\paragraph{Éviter un résultat trop favorable.}
+Les images de Roboflow Universe, souvent plus simples que nos scènes de départ, peuvent faire paraître les modèles meilleurs qu'ils ne le sont. Nous rapportons donc les métriques séparément pour les images de l'équipe et pour celles de Roboflow Universe, et nous retenons les premières comme résultat principal.
+
 \subsection{Mesure de la latence}
+
+Le système doit alerter pendant que l'utilisateur est encore à la porte. Nous distinguons deux durées, toutes deux inscrites dans les messages du contrat d'interface :
+\begin{itemize}
+  \item le \textbf{temps d'inférence} du modèle de vision, mesuré autour de l'appel au modèle ;
+  \item la \textbf{latence de bout en bout}, entre la capture de l'image et la décision.
+\end{itemize}
+Les durées sont mesurées avec une horloge monotone du langage (\texttt{time.perf\_counter} en Python) et recoupées avec les horodatages UTC des messages.
+
+Une seule mesure ne suffit pas, car la durée varie d'un essai à l'autre. Nous répétons chaque mesure sur un nombre fixe d'images, nous écartons la première exécution, qui inclut le chargement du modèle, puis nous donnons la médiane et le 95\textsuperscript{e} centile plutôt que la moyenne, trop sensible aux valeurs extrêmes. Sur le Raspberry Pi, nous relevons aussi l'usage du processeur et de la mémoire pendant la démonstration. La même mesure est faite sur ordinateur et sur Raspberry Pi, afin de chiffrer ce que coûte le passage à l'Edge AI en latence, en mémoire et en qualité.
