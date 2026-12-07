@@ -404,3 +404,20 @@ code { font-family: var(--barlow); font-weight: 600; font-size: 0.95em; color: v
   .frise table { min-width: 760px; }
   .tableau-v table { min-width: 420px; }
 }
+
+/* Petit ordinateur et vidéoprojecteur (1024 à 1279 px) : la salle de contrôle passe sur deux colonnes. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .grille { height: auto !important; min-height: 0 !important; grid-template-rows: none !important; }
+  .grille > * { grid-column: span 6 !important; grid-row: auto !important; }
+  .grille > .etapes, .grille > .frise, .grille > .scenario, .grille > .graphe, .grille > .plateau,
+  .grille > .contrat, .grille > .livrables, .grille > .tableau-v { grid-column: 1 / -1 !important; }
+  .video .ecran-video { aspect-ratio: 16 / 9; flex: none; }
+  .scenario .visuel { aspect-ratio: 16 / 9; flex: none; }
+  .etapes ol { grid-template-columns: repeat(4, 1fr); row-gap: 18px; }
+  .etapes li:nth-child(5) { border-left: 0; padding-left: 0; }
+  .temps-5 { grid-template-columns: repeat(3, 1fr); }
+  .plateau { overflow-x: auto; justify-content: flex-start; }
+  .ecran { flex: 0 0 200px; }
+  .tete-ecran .cote { max-width: 50%; }
+  .volet { max-width: 100%; overflow-x: auto; } .volet button { white-space: nowrap; flex: none; }
+}
