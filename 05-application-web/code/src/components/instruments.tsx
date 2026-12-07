@@ -119,7 +119,7 @@ export function NuageVision({ modeles, largeur, hauteur, reference }: { modeles:
         <>
           <line x1={g} x2={d} y1={ly(reference)} y2={ly(reference)} stroke="#5E6269" strokeDasharray="2 4" />
           <text x={d} y={ly(reference) - 7} textAnchor="end" fontSize={12} fill="#8B8F96" className="texte-svg">
-            {`répondre toujours « clés » : F1 ${virgule(reference)}`}
+            {`répondre toujours « clés » : F1 ${virgule(reference)}`}
           </text>
         </>
       )}

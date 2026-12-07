@@ -14,7 +14,7 @@ const SCENARIOS = {
       ['Départ détecté', 'La porte s’ouvre, un mouvement est capté.'],
       ['Objets cherchés', 'Téléphone, clés, portefeuille : la caméra regarde ce qui est emporté.'],
       ['Contexte croisé', 'L’agenda indique un rendez-vous à 10 h ; l’historique, les habitudes.'],
-      ['Alerte au téléphone', '« Pensez à vérifier votre portefeuille », avec trois réponses.'],
+      ['Alerte au téléphone', '« Pensez à vérifier votre portefeuille », avec trois réponses.'],
       ['Historique', 'L’événement et la réponse sont enregistrés en local.'],
     ],
   },

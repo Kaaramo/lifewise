@@ -11,7 +11,7 @@ export const vision: ModeleVision[] = [
   { nom: 'YOLO-World', precision: 0.4, rappel: 0.08, f1: 0.13, inventes: 9, tempsMedian: 0.48 },
 ];
 
-/** Référence de l'équipe : répondre toujours « clés » (F1 0,43). */
+/** Référence de l'équipe : répondre toujours « clés » (F1 0,43). */
 export const referenceVision = 0.43;
 
 export const decision: ModeleDecision[] = [

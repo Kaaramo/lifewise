@@ -1,4 +1,4 @@
-/** Dates affichées en français (« 10 décembre 2026 », « 3 déc. »). */
+/** Dates affichées en français (« 10 décembre 2026 », « 3 déc. »). */
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURTS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
 

@@ -102,7 +102,7 @@ export default function VueEnsemble() {
                 <span className="piste"><span className="rempli" style={{ width: `${m.hybrideConformes}%` }} /></span>
                 <span className="chiffres valeur">{m.hybrideConformes} %</span>
                 <span className="secondaire note">
-                  {m.retenu ? `retenu, ${m.hybrideLatence} ms` : m.hybrideInterdites > 0 ? '« N’oubliez pas vos clés », écarté' : `${m.hybrideLatence} ms`}
+                  {m.retenu ? `retenu, ${m.hybrideLatence} ms` : m.hybrideInterdites > 0 ? '« N’oubliez pas vos clés », écarté' : `${m.hybrideLatence} ms`}
                 </span>
               </li>
             ))}

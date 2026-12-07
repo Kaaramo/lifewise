@@ -136,7 +136,7 @@ export const sousEquipes: SousEquipe[] = [
       },
       {
         "numero": "2.5",
-        "libelle": "Construire l'objet « contexte » : mesures récentes, qualité des données, événements connus",
+        "libelle": "Construire l'objet « contexte » : mesures récentes, qualité des données, événements connus",
         "semaine": "S2",
         "etat": "fait"
       },

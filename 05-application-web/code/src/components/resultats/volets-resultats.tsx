@@ -38,7 +38,7 @@ function Vision({ modeles, reference }: { modeles: ModeleVision[]; reference: nu
   const [figure, setFigure] = useState<number | null>(null);
   return (
     <div className="grille mesures">
-      <section className="tuile graphe" style={{ gridColumn: '1 / 9', gridRow: '1 / 3' }}>
+      <section className="tuile graphe" style={{ gridColumn: '1 / 8', gridRow: '1 / 3' }}>
         <TeteTuile nom="Justesse contre temps" droite={<Externe href="https://github.com/Kaaramo/lifewise/tree/bachirou-konate/03-vision/code">Notebook d&apos;évaluation</Externe>} />
         <p className="grand-constat">Aucun modèle n&apos;est encore à la fois rapide et juste.</p>
         <NuageVision modeles={modeles} largeur={760} hauteur={520} reference={reference} />
@@ -47,7 +47,7 @@ function Vision({ modeles, reference }: { modeles: ModeleVision[]; reference: nu
           main. Mesures sur un processeur i5 de 8e génération, sans carte graphique.
         </p>
       </section>
-      <section className="tuile tableau-v" style={{ gridColumn: '9 / 13' }}>
+      <section className="tuile tableau-v" style={{ gridColumn: '8 / 13' }}>
         <TeteTuile nom="Les trois modèles" />
         <div className="defile">
           <table>
@@ -69,7 +69,7 @@ function Vision({ modeles, reference }: { modeles: ModeleVision[]; reference: nu
           </table>
         </div>
       </section>
-      <section className="tuile retenir" style={{ gridColumn: '9 / 13' }}>
+      <section className="tuile retenir" style={{ gridColumn: '8 / 13' }}>
         <TeteTuile nom="Ce qu'on en retient" />
         <ol>
           <li>LLaVA voit le mieux, mais met plus d&apos;une minute par image.</li>
@@ -88,7 +88,7 @@ function Vision({ modeles, reference }: { modeles: ModeleVision[]; reference: nu
 function Decision({ modeles }: { modeles: ModeleDecision[] }) {
   return (
     <div className="grille mesures">
-      <section className="tuile graphe" style={{ gridColumn: '1 / 9', gridRow: '1 / 3' }}>
+      <section className="tuile graphe" style={{ gridColumn: '1 / 8', gridRow: '1 / 3' }}>
         <TeteTuile nom="Deux protocoles, trois petits modèles" droite={<Externe href="https://github.com/Kaaramo/lifewise/blob/adnane-qassiri/04-decision-backend/documents/BILAN_S2.md">Bilan de l&apos;équipe</Externe>} />
         <p className="grand-constat">Les règles décident, le modèle écrit.</p>
         <p className="secondaire" style={{ maxWidth: '62ch', marginTop: 8 }}>
@@ -126,7 +126,7 @@ function Decision({ modeles }: { modeles: ModeleDecision[] }) {
           simulées. Les deux protocoles ne se comparent pas entre eux.
         </p>
       </section>
-      <section className="tuile tableau-v" style={{ gridColumn: '9 / 13' }}>
+      <section className="tuile tableau-v" style={{ gridColumn: '8 / 13' }}>
         <TeteTuile nom="Latence médiane" />
         <div className="defile">
           <table>
@@ -139,10 +139,10 @@ function Decision({ modeles }: { modeles: ModeleDecision[] }) {
           </table>
         </div>
       </section>
-      <section className="tuile retenir" style={{ gridColumn: '9 / 13' }}>
+      <section className="tuile retenir" style={{ gridColumn: '8 / 13' }}>
         <TeteTuile nom="Ce qu'on en retient" />
         <ol>
-          <li>Ministral 3B a écrit « N’oubliez pas vos clés » : l’affirmation d’un oubli que le sujet interdit.</li>
+          <li>Ministral 3B a écrit « N’oubliez pas vos clés » : l’affirmation d’un oubli que le sujet interdit.</li>
           <li>Phi-4 Mini et Qwen3 4B rédigent des messages conformes dans les douze cas.</li>
           <li>Candidat provisoire : Phi-4 Mini, avec un message de repli écrit d’avance.</li>
         </ol>

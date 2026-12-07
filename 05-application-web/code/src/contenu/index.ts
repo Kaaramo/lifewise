@@ -80,7 +80,7 @@ export function etatMaillon(m: Maillon): Etat {
   return 'a_faire';
 }
 
-/** « 3 sur 7 », ou « À confirmer » quand toutes les tâches attendent leur point d'équipe. */
+/** « 3 sur 7 », ou « À confirmer » quand toutes les tâches attendent leur point d'équipe. */
 export function libelleEquipe(e: SousEquipe): string {
   const { faites, total } = compterTaches(e.taches);
   return e.taches.every((t) => t.etat === 'a_confirmer') ? 'À confirmer' : `${faites} sur ${total}`;

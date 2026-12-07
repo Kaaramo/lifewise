@@ -15,7 +15,7 @@ export default function Projet() {
     <>
       <TeteEcran
         titre="Un assistant qui n'attend pas qu'on lui parle."
-        suite="Au moment où l'on en aurait besoin, on n'y pense justement pas : LIFEWISE prend le problème dans l'autre sens."
+        suite="Au moment où l'on en aurait besoin, on n'y pense justement pas."
       />
       <div className="grille projet">
         <Scenarios />
@@ -37,8 +37,8 @@ export default function Projet() {
           <TeteTuile nom="Le principe" />
           <p className="constat">L&apos;alerte invite à vérifier, elle n&apos;affirme jamais un oubli.</p>
           <p className="secondaire">
-            Une caméra prouve seulement qu&apos;un objet n&apos;est pas dans son champ : « Pensez à vérifier votre
-            portefeuille ». Tout reste en local, les images ne quittent pas la maison.
+            Une caméra prouve seulement qu&apos;un objet n&apos;est pas dans son champ : « Pensez à vérifier votre
+            portefeuille ». Tout reste en local, les images ne quittent pas la maison.
           </p>
         </section>
       </div>

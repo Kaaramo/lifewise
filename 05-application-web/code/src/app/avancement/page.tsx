@@ -1,4 +1,5 @@
 /** 07 Avancement : frise S1 à S4 par sous-équipe, livrables, difficultés et suite (SPEC §5.8). */
+import { DifficultesSuite } from '@/components/avancement/difficultes-suite';
 import { PastilleEtat, PointEtat, TeteEcran, TeteTuile } from '@/components/instruments';
 import { difficultes, livrables, prochainesEtapes, sousEquipes } from '@/contenu';
 
@@ -69,7 +70,7 @@ export default function Avancement() {
             </table>
           </div>
         </section>
-        <section className="tuile livrables" style={{ gridColumn: '1 / 7' }}>
+        <section className="tuile livrables" style={{ gridColumn: '1 / 9' }}>
           <TeteTuile nom="Les livrables" />
           <ul>
             {livrables.map((l) => (
@@ -83,14 +84,7 @@ export default function Avancement() {
             ))}
           </ul>
         </section>
-        <section className="tuile liste-sobre" style={{ gridColumn: '7 / 10' }}>
-          <TeteTuile nom="Difficultés" />
-          <ul>{difficultes.map((d) => <li key={d}>{d}</li>)}</ul>
-        </section>
-        <section className="tuile liste-sobre" style={{ gridColumn: '10 / 13' }}>
-          <TeteTuile nom="Prochaines étapes" />
-          <ul>{prochainesEtapes.map((d) => <li key={d}>{d}</li>)}</ul>
-        </section>
+        <DifficultesSuite difficultes={difficultes} etapes={prochainesEtapes} />
       </div>
     </>
   );

@@ -28,9 +28,10 @@ Remise le jeudi 10/12/2026, présentation finale la semaine du 14/12.
 
 ## Vérification (d'un bloc)
 
-- [ ] 11. Rendu des huit onglets à 1440 × 900 et 390 × 844, Review Focus, liens, relecture à taille réelle
+- [x] 11. Rendu des huit onglets à 1440 × 900 et 390 × 844, cas difficiles, liens, relecture (`documents/preuves/journal.md`)
 
 ## À obtenir avant jeudi
 
 - [ ] Point de l'équipe IoT (Adila, Mohamed Channa) : ce qui est monté, photos, contributions
 - [ ] Contributions d'Amine Sbah, Saïd Jadli et Aymane Hayoun
+- [ ] Partager le guide Canva en lecture par lien (le lien du site mène à la connexion)

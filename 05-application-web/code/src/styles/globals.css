@@ -384,3 +384,23 @@ code { font-family: var(--barlow); font-weight: 600; font-size: 0.95em; color: v
   .legende-etats { flex-wrap: wrap; gap: 8px 12px; }
   .frise .tuile-tete { flex-wrap: wrap; }
 }
+
+.livrables ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-content: start; }
+.livrables li:nth-child(2) { border-top: 0; }
+@media (max-width: 1023px) { .livrables ul { grid-template-columns: 1fr; } .livrables li:nth-child(2) { border-top: 1px solid var(--filet); } }
+.livrables strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.livrables .corps { min-width: 0; }
+.liste-sobre .volet button { height: 30px; padding: 0 12px; font-size: 13px; }
+.scenario .visuel img { object-fit: contain; background: var(--fond); }
+.scenario .visuel:hover img { transform: none; }
+@media (max-width: 767px) {
+  .defile th:first-child, .defile td:first-child { position: sticky; left: 0; z-index: 1; background: var(--surface); padding-right: 10px; }
+}
+.livrables ul { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 1023px) {
+  .livrables ul { grid-template-columns: minmax(0, 1fr); }
+  .scenario .tuile-tete { flex-wrap: wrap; row-gap: 10px; }
+  .contrat table { min-width: 640px; }
+  .frise table { min-width: 760px; }
+  .tableau-v table { min-width: 420px; }
+}
