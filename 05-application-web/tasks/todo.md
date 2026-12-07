@@ -12,17 +12,19 @@ Remise le jeudi 10/12/2026, présentation finale la semaine du 14/12.
 
 ## Lot 1
 
-- [ ] 0. Esquisses HTML (vue d'ensemble, équipes, résultats, application) : deuxième itération « salle de contrôle » (choisie par Karamo le 07/12), en attente de sa validation
-- [ ] 1. Socle Next.js et jetons de la charte
-- [ ] 2. Contenu typé et validé ; états et contributions confirmés par Karamo
-- [ ] 3. Médias et script de copie ; photos du Drive (accord de Karamo)
-- [ ] 4. Coque et logo
-- [ ] 5. Composants communs
-- [ ] 6. Vue d'ensemble
-- [ ] 7. Le projet et l'architecture
-- [ ] 8. Équipes
-- [ ] 9. Résultats, application mobile, avancement, ressources
-- [ ] 10. README, journal des décisions, suivi
+- [x] 0. Esquisses HTML : deuxième itération « salle de contrôle », validée par Karamo le 07/12
+- [x] 1. Socle Next.js et jetons de la charte (écrite, non vérifiée)
+- [x] 2. Contenu typé et validé (écrite, non vérifiée)
+- [ ] 2 bis. États des tâches et contributions confirmés par Karamo
+- [x] 3. Médias et script de copie (écrite, non vérifiée)
+- [ ] 3 bis. Photos des membres depuis le Drive (accord de Karamo)
+- [x] 4. Coque et logo (écrite, non vérifiée)
+- [x] 5. Composants communs (écrite, non vérifiée)
+- [x] 6. Vue d'ensemble (écrite, non vérifiée)
+- [x] 7. Le projet et l'architecture (écrite, non vérifiée)
+- [x] 8. Équipes (écrite, non vérifiée)
+- [x] 9. Résultats, application mobile, avancement, ressources (écrite, non vérifiée)
+- [x] 10. README, journal des décisions, suivi (écrite, non vérifiée)
 
 ## Vérification (d'un bloc)
 

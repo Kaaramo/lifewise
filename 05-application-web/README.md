@@ -1,12 +1,12 @@
 # Sous-équipe 5. Application web
 
-**Membres.** Saïd Jadli (référent), Aymane Hayoun.
+**Membres.** Saïd Jadli (référent), Aymane Hayoun. Le tableau de bord du projet est repris par Karamo Sylla (07/12).
 
 Missions, tâches, attentes et livrables : `docs/equipes/05 Application web.md`.
 
 | Dossier | Contenu |
 |---|---|
-| `code/` | Tableau de bord web : historique, indicateurs, réglages |
+| `code/` | Tableau de bord du projet : chaîne, équipes, résultats, application, avancement, ressources |
 | `documents/` | Les documents de la sous-équipe : fiches de choix, tableaux de mesures, notes techniques |
 | `rapport/` | Ses sections du rapport LaTeX, un fichier `.tex` par section |
 | `guide/` | Ses diapositives du guide PowerPoint |

@@ -1,0 +1,21 @@
+# Tableau de bord : journal des décisions
+
+Écarts entre la SPEC, le plan et ce que la construction a fait apparaître, avec leur motif.
+
+## 07/12/2026, esquisses et lot 1
+
+| Décision | Motif |
+|---|---|
+| Direction « salle de contrôle » : chaque onglet tient en un écran de 1440 × 900, en tuiles | Choisie par Karamo le 07/12 parmi trois structures, après une première esquisse jugée trop sage (« un dashboard de zinzin ») |
+| La chaîne affichée en anneau de sept arcs à coupes droites, couleur selon l'état | Le geste du logo (l'anneau incomplet) devenu instrument ; se lit sans légende |
+| Équipes : six tuiles et un panneau latéral au lieu d'un accordéon | La page ne s'allonge plus quand on ouvre une équipe ; l'ancre `#equipe-n` ouvre le panneau |
+| Les dernières avancées restent sur la vue d'ensemble (trois), pas de bloc sur l'avancement | Elles tiennent dans une tuile ; l'avancement garde la frise, les livrables, les difficultés |
+| Plus de surtitre au-dessus des titres ni de numéros dans le menu ; icônes à la place | Règles de finition du skill de design : un surtitre au-dessus d'un titre n'apporte rien |
+| Le gris inactif `#5E6269` ne porte jamais de texte | 3,2:1 sur le fond, 2,9:1 sur la surface : sous le seuil de 4,5:1 |
+| L'état d'un maillon se déduit de ses tâches (le schéma cite les tâches au lieu de porter un état) | Un seul changement dans `equipes.ts` met tout le site à jour (US-T12) |
+| Graphique de la Vision redessiné dans la charte, mêmes chiffres ; figures d'origine dans la visionneuse | La figure matplotlib est sur fond blanc |
+| Ollama nommé dans les technologies | La Vision et la Décision l'emploient pour leurs essais |
+| `cacheComponents` et `partialPrefetching` du modèle Next.js 16.5 retirés | Non pris en charge avec `output: 'export'` (documentation embarquée, guide des exports statiques) |
+| `agentRules: false` et `AGENTS.md` ignoré par Git | Le modèle crée ce fichier à chaque `next dev` ; aucune mention d'assistant dans le dépôt |
+| Icône de branche Git pour les liens GitHub | lucide-react ne fournit plus d'icône de marque GitHub |
+| Volet Data : 7 messages, 10 tables, 69 rendez-vous | Chiffres relevés dans le contrat, le schéma SQLite et l'agenda des branches de la Data |
