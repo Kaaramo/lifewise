@@ -1,14 +1,120 @@
 % Sous-équipe 2 : Data. Section du chapitre 4, appelée par rapport/main chapters.
-% Retirer l'encadré \aRediger une fois la section écrite.
 
 \section{Prétraitement et jeu de scénarios}
 
-\aRediger{2 (Data)}{Présenter le module de prétraitement, le jeu de scénarios constitué et la base SQLite.}
+Cette section présente ce que la sous-équipe Data a réalisé : le module qui prépare les images, la construction de l'objet contexte, le jeu de scénarios annoté et la base SQLite de l'historique. Chaque élément a d'abord été prouvé sur des données simulées, avant d'être branché sur la chaîne réelle.
 
 \subsection{Implémentation du prétraitement}
 
+Le prétraitement est écrit en Python avec OpenCV et NumPy (fichier \texttt{pretraitement.py}). Il reçoit les images brutes d'un départ, écarte celles qui sont inutilisables en indiquant pourquoi, et prépare l'image retenue pour la Vision. Une image floue ou noire produirait des erreurs qui seraient injustement attribuées au modèle : le module protège donc l'évaluation de la Vision.
+
+\paragraph{Les étapes.}
+Le module applique cinq étapes dans l'ordre.
+\begin{enumerate}
+  \item \textbf{Horodatage.} Tous les horodatages sont convertis au format ISO~8601 en UTC. Le module accepte les formats ISO, le format EXIF des photos de téléphone et les dates numériques. Un horodatage sans fuseau est supposé en heure du Maroc (UTC+1).
+  \item \textbf{Fenêtre.} Seules les images prises à moins de 10 secondes de l'ouverture de la porte sont considérées ; les autres sont ignorées.
+  \item \textbf{Normalisation.} L'image est redimensionnée à une largeur fixe de 640 pixels en gardant les proportions. Les scores de qualité sont calculés après ce redimensionnement, ce qui les rend comparables d'une caméra à l'autre.
+  \item \textbf{Filtrage.} Le module écarte les images trop sombres, surexposées, uniformes (vides) ou floues. Un fichier illisible ou corrompu est rejeté comme inexploitable. Chaque rejet porte un motif : le prétraitement dit toujours pourquoi une image est écartée.
+  \item \textbf{Sélection.} Parmi les images valides, la plus nette est retenue ; à netteté égale, la plus proche de l'instant de départ. Elle est enregistrée au format JPEG sous le nom de l'événement.
+\end{enumerate}
+
+\paragraph{Mesures de qualité.}
+Trois scores sont calculés sur l'image en niveaux de gris : la netteté, mesurée par la variance du laplacien (une image nette a beaucoup de contours, donc une variance élevée), la luminosité moyenne et l'écart-type des pixels. L'ordre des tests compte : une image sombre est aussi peu contrastée et peu nette, et l'on veut connaître le vrai motif. Le module teste donc la luminosité d'abord, puis l'uniformité, puis la netteté.
+
+\paragraph{Cas sans image utilisable.}
+Quand aucune image ne passe le filtrage, le module ne transmet aucune image à la Vision. Il signale l'absence d'image exploitable et conserve la liste des images rejetées avec leurs motifs : ces informations alimentent le contexte (section suivante), et le Backend sait alors qu'il ne peut pas conclure sur un objet absent.
+
+\paragraph{Vérification.}
+Le module est vérifié par sept tests automatiques sur des images synthétiques : conversion des horodatages, détection de chaque motif de rejet (image floue, sombre, surexposée, uniforme, fichier corrompu), sélection de la plus nette, taille de sortie, absence d'image utilisable, fenêtre autour du départ et conformité du message produit. Ces tests ne remplacent pas la calibration sur de vraies photos, seule capable de fixer les seuils définitifs.
+
 \subsection{Construction de l'objet contexte}
+
+L'objet contexte est construit par le module \texttt{backend\_context.py}, dont la fonction \texttt{build\_context} reçoit l'identifiant de l'événement, l'instant du contexte, les mesures des capteurs, l'image sélectionnée, les images rejetées et l'agenda. Elle retourne un message validé par le schéma du contrat (voir le chapitre~3 pour les règles).
+
+La fonction a été développée et testée entièrement sur des données simulées, sans attendre le Raspberry Pi. Un fichier d'entrée décrit un événement fictif (porte ouverte, mouvement, 180~lux, image du téléphone, rendez-vous à 08\,h\,45 UTC) et le contexte produit est comparé à un fichier de référence. Le même événement est repris dans la trace complète de la chaîne, qui sert de scénario de bout en bout.
+
+Les tests vérifient le comportement dans les cas limites :
+\begin{itemize}
+  \item quand deux mesures existent pour un même capteur, la plus récente est retenue ;
+  \item une mesure trop ancienne (31 secondes avec un seuil de 30) ou postérieure au contexte est écartée, et le capteur correspondant est déclaré indisponible ;
+  \item une image rejetée par le prétraitement donne un contexte sans image exploitable, avec les motifs de rejet conservés ;
+  \item les rendez-vous hors de la fenêtre d'agenda, ou déjà passés, sont exclus.
+\end{itemize}
+Une commande permet de produire un contexte à partir d'un fichier JSON d'entrée, ce qui permet aux autres équipes de tester leur maillon sans lancer toute la chaîne.
 
 \subsection{Le jeu de scénarios annoté}
 
+Le jeu de scénarios contient 157 images, prises par l'équipe ou issues de Roboflow Universe (tableau~\ref{tab:repartition}). Il sert à prouver chaque maillon avant son branchement sur la chaîne réelle.
+
+\paragraph{Prise de vue.}
+Les scénarios reproduisent la situation du départ : des objets posés près de la porte, avec ou sans objet absent, sur plusieurs caméras. Nous avons fait varier la lumière (jour, soir, pièce sombre) et la disposition des objets (à plat, empilés, à moitié cachés), et nous avons inclus volontairement quelques images floues ou sombres pour calibrer le prétraitement. Les images cadrent les objets et les mains, jamais les visages, et aucune photo où l'on reconnaît une personne n'est déposée dans le dépôt du projet. Les images du jeu restent sur le Drive de l'équipe, à accès restreint.
+
+\paragraph{Annotation.}
+Le fichier \texttt{annotations.csv} contient une ligne par image : nom du fichier, scénario, caméra, lumière, présence de chacun des trois objets (téléphone, clés, portefeuille), objets hors champ, existence d'un départ, agenda associé, indicateur d'ambiguïté et initiales de l'annotateur. On annote ce qui est visible sur l'image, pas ce que l'on a posé. Une règle explicite traite les cas limites : un objet est présent si on l'identifie sans hésiter ; sinon il est marqué ambigu, et non supprimé.
+
+\paragraph{Agenda simulé.}
+Chaque scénario est associé à un agenda de test, au format du contrat. Treize agendas couvrent les cas utiles aux règles du Backend : rendez-vous proche, très proche, absent, lointain, déjà passé, plusieurs rendez-vous, rendez-vous sans lieu, rendez-vous en ligne et cas limites autour du seuil de proximité. Ces agendas sont générés par un script à partir de décalages par rapport à l'heure de départ, de sorte qu'ils restent valables quelle que soit la date de la démonstration.
+
+\paragraph{Vérité terrain.}
+À partir des annotations, la Data fournit pour chaque scénario le résultat attendu : objets présents, départ, rendez-vous proche et alerte attendue. Ce fichier est figé par une étiquette Git avant que les autres équipes mesurent leurs résultats.
+
 \subsection{Création de la base SQLite}
+
+La base est créée par le script \texttt{alert\_history\_schema.sql}. Il est rejouable sans risque (les tables ne sont créées que si elles n'existent pas), s'exécute dans une transaction et active les clés étrangères. Dix tables et une vue permettent de retrouver, pour chaque alerte, ce qui a été vu, décidé et répondu (tableau~\ref{tab:tables}).
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{|l|p{9cm}|}
+\hline
+\textbf{Table} & \textbf{Rôle} \\
+\hline
+\texttt{events} & les événements (un par départ) \\
+\hline
+\texttt{receipts} & un accusé par message importé, avec une empreinte, pour détecter les retransmissions \\
+\hline
+\texttt{selections} & l'image sélectionnée de chaque événement, avec son chemin \\
+\hline
+\texttt{contexts} & les contextes, au format JSON \\
+\hline
+\texttt{vision\_results} & les résultats de la Vision, liés à une image \\
+\hline
+\texttt{observations} & les objets détectés, avec leur confiance et une éventuelle correction \\
+\hline
+\texttt{decisions} & les décisions du Backend, avec leur justification \\
+\hline
+\texttt{decision\_vision} & le lien entre une décision et les résultats de la Vision qui la fondent \\
+\hline
+\texttt{responses} & les réponses de l'utilisateur \\
+\hline
+\texttt{settings} & les réglages \\
+\hline
+\end{tabular}
+\caption{Les tables de la base de l'historique}
+\label{tab:tables}
+\end{table}
+
+\paragraph{Contraintes d'intégrité.}
+Le schéma fait respecter le contrat par la base elle-même : un objet ne peut être que le téléphone, les clés ou le portefeuille, une confiance reste comprise entre 0 et 1, une réponse est soit « rappeler dans 5 minutes » soit « ignorer », et les colonnes JSON doivent contenir du JSON valide. Une alerte n'est possible que si la décision a été évaluée. Des clés étrangères composites garantissent la cohérence entre événements : un contexte ne peut référencer qu'une image sélectionnée du même événement, et une décision qu'un contexte du même événement. Extrait de la table des observations :
+
+\begin{verbatim}
+CREATE TABLE IF NOT EXISTS observations (
+  vision_id TEXT NOT NULL REFERENCES vision_results(id)
+            ON DELETE CASCADE,
+  label TEXT NOT NULL CHECK (label IN ('phone','keys','wallet')),
+  confidence REAL NOT NULL CHECK (confidence BETWEEN 0 AND 1),
+  corrected INTEGER NOT NULL DEFAULT 0 CHECK (corrected IN (0,1)),
+  corrected_label TEXT
+    CHECK (corrected_label IN ('phone','keys','wallet')),
+  CHECK (corrected = 1 OR corrected_label IS NULL),
+  PRIMARY KEY (vision_id, label)
+);
+\end{verbatim}
+
+Les suppressions sont en cascade : supprimer un événement supprime en une opération son contexte, ses détections, ses décisions et ses réponses, ce qui rend la suppression de l'historique demandée par l'utilisateur simple et fiable. La base conserve le chemin de l'image, pas l'image elle-même.
+
+\paragraph{Réglages et vue.}
+La table des réglages est initialisée avec la collecte et le consentement à « faux » : rien ne démarre sans action explicite. Les plages horaires et l'intervalle minimal entre alertes existent mais ne sont pas encore renseignés. La vue \texttt{alert\_history} présente l'historique à plat, pour les seules décisions qui ont déclenché une alerte : une ligne par détection et par réponse, avec une réponse vide tant que l'utilisateur n'a pas répondu. Elle affiche aussi l'objet tel qu'il a été vu et tel qu'il a été corrigé, ce que le tableau de bord web utilise.
+
+\paragraph{Vérification.}
+La création et la relecture sont couvertes par une démonstration qui crée la base, rejoue la trace d'exemple et affiche les alertes, ainsi que par des tests automatiques : import d'une trace dans le désordre, réponse tardive, retransmission, correction conservée après un nouvel import, annulation complète d'un import contenant une référence invalide, refus d'une réponse contradictoire, clés étrangères actives et intégrité de la base.
