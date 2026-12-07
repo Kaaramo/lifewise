@@ -19,3 +19,4 @@
 | `agentRules: false` et `AGENTS.md` ignoré par Git | Le modèle crée ce fichier à chaque `next dev` ; aucune mention d'assistant dans le dépôt |
 | Icône de branche Git pour les liens GitHub | lucide-react ne fournit plus d'icône de marque GitHub |
 | Volet Data : 7 messages, 10 tables, 69 rendez-vous | Chiffres relevés dans le contrat, le schéma SQLite et l'agenda des branches de la Data |
+| Mise en page de 1024 à 1279 px sur deux colonnes | Un vidéoprojecteur de salle est souvent à 1024 × 768 ; à trois colonnes, les noms d’équipes étaient tronqués (constaté dans le navigateur à 1024 × 768) |
