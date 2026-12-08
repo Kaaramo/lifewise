@@ -5,16 +5,18 @@ import type { ReactNode } from 'react';
 
 import { PastilleEtat, PointEtat, TeteEcran } from '@/components/instruments';
 import { VoletLocal } from '@/components/volet';
-import type { Livrable } from '@/contenu/schemas';
+import type { Livrable, SousEquipe } from '@/contenu/schemas';
+
+import { TableauTaches } from './tableau-taches';
 
 const POSITIONS = [
-  { cle: 'gantt', libelle: 'Diagramme de Gantt' },
+  { cle: 'taches', libelle: 'Tâches' },
+  { cle: 'gantt', libelle: 'Calendrier' },
   { cle: 'livrables', libelle: 'Livrables' },
-  { cle: 'difficultes', libelle: 'Difficultés' },
-  { cle: 'suite', libelle: 'Prochaines étapes' },
+  { cle: 'difficultes', libelle: 'Difficultés et suite' },
 ];
 
-export function VoletsAvancement({ gantt, livrables, difficultes, etapes }: { gantt: ReactNode; livrables: Livrable[]; difficultes: string[]; etapes: string[] }) {
+export function VoletsAvancement({ equipes, gantt, livrables, difficultes, etapes }: { equipes: SousEquipe[]; gantt: ReactNode; livrables: Livrable[]; difficultes: string[]; etapes: string[] }) {
   return (
     <VoletLocal
       positions={POSITIONS}
@@ -22,14 +24,15 @@ export function VoletsAvancement({ gantt, livrables, difficultes, etapes }: { ga
         <>
           <TeteEcran
             titre="Avancement"
-            suite="Planning des sous-équipes au 10 décembre 2026 : tâches, livrables, difficultés et prochaines étapes."
+            suite="Planning des sous-équipes au 10 décembre 2026."
             cote={pilules}
           />
           <div className="grille avancement">
+            {cle === 'taches' && <TableauTaches equipes={equipes} />}
             {cle === 'gantt' && (
               <section className="tuile frise" style={{ gridColumn: '1 / 13' }}>
                 <div className="tuile-tete">
-                  <span className="nom-tuile">Tâches par sous-équipe et par semaine</span>
+                  <span className="nom-tuile">Calendrier des tâches par sous-équipe</span>
                   <span className="legende-etats secondaire">
                     <span><PointEtat etat="fait" /> Fait</span>
                     <span><PointEtat etat="en_cours" /> En cours</span>
@@ -56,13 +59,17 @@ export function VoletsAvancement({ gantt, livrables, difficultes, etapes }: { ga
                 </ul>
               </section>
             )}
-            {(cle === 'difficultes' || cle === 'suite') && (
-              <section className="tuile suivi" style={{ gridColumn: '1 / 13' }}>
-                <div className="tuile-tete"><span className="nom-tuile">{cle === 'difficultes' ? 'Difficultés relevées' : 'Prochaines étapes'}</span></div>
-                <ul className="liste-points">
-                  {(cle === 'difficultes' ? difficultes : etapes).map((d) => <li key={d}>{d}</li>)}
-                </ul>
-              </section>
+            {cle === 'difficultes' && (
+              <>
+                <section className="tuile suivi" style={{ gridColumn: '1 / 7' }}>
+                  <div className="tuile-tete"><span className="nom-tuile">Difficultés relevées</span></div>
+                  <ul className="liste-points">{difficultes.map((d) => <li key={d}>{d}</li>)}</ul>
+                </section>
+                <section className="tuile suivi" style={{ gridColumn: '7 / 13' }}>
+                  <div className="tuile-tete"><span className="nom-tuile">Prochaines étapes</span></div>
+                  <ul className="liste-points">{etapes.map((d) => <li key={d}>{d}</li>)}</ul>
+                </section>
+              </>
             )}
           </div>
         </>

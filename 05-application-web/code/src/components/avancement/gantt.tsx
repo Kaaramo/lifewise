@@ -26,6 +26,7 @@ const PHASES = [
 
 const CLASSE: Record<Etat, string> = { fait: 'fait', en_cours: 'en-cours', a_faire: 'a-faire', a_confirmer: 'a-confirmer' };
 const pct = (j: number) => `${(j / JOURS) * 100}%`;
+/** Une barre ne porte que le numéro de sa tâche ; le libellé est dans l'infobulle et dans le tableau des tâches. */
 
 function joursDepuis21Novembre(iso: string): number {
   return Math.round((Date.parse(`${iso}T12:00:00Z`) - Date.parse('2026-11-21T12:00:00Z')) / 86_400_000);
@@ -97,7 +98,7 @@ export function Gantt({ equipes, dateEtat }: { equipes: SousEquipe[]; dateEtat: 
                     className={`jalon ${CLASSE[t.etat]}`}
                     style={{ left: pct(debut), width: pct(fin - debut), top: 3 + voie * 26 }}
                     title={`${t.numero} ${t.libelle}`}>
-                    <span className="chiffres">{t.numero}</span> {t.libelle}
+                    <span className="chiffres">{t.numero}</span>
                   </span>
                 ))}
               </div>

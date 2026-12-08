@@ -32,3 +32,6 @@
 | Page Équipes en organigramme : encadrant, deux responsables, six sous-équipes reliées par des filets | « Mettre les équipes en haut et hiérarchiser » |
 | Avancement : diagramme de Gantt (phases, puis une rangée par sous-équipe, barres par semaine et par état, repère du 10/12) ; livrables, difficultés et suite dans un volet | Demande d'un Gantt ; la page tient en un écran |
 | Les barres du Gantt prennent la classe `jalon` | `barre` était celle de la barre du haut sur téléphone : le conflit masquait le Gantt et déformait l'en-tête mobile |
+| Avancement : tableau des tâches façon Trello en première position (À faire, En cours, Fait, À confirmer), filtre par sous-équipe ; le Gantt devient « Calendrier », barres réduites au numéro | Le Gantt jugé surchargé par Karamo (08/12) ; il proposait des colonnes « comme dans Trello » |
+| Difficultés et prochaines étapes réunies dans une seule position, côte à côte | Quatre positions au lieu de cinq |
+| Photos recadrées à la main sur la tête entière (cadre carré, marge d'une demi-tête) | « Que la tête de tout le monde soit bien cadrée et visible » ; le détecteur de visages d'OpenCV 5 demande un modèle à télécharger |

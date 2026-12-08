@@ -44,3 +44,6 @@ Captures dans `captures/` : huit onglets en deux formats, et les états (`etat-*
 Huit onglets recapturés à 1440 × 900, 1024 × 768 et 390 × 844 : aucun débordement, aucun texte sous 12 px, aucune erreur
 de page ; chaque onglet tient en 900 px sur ordinateur. Page Équipes : douze photos chargées (dix membres, les deux
 responsables). Avancement : 50 barres, aucun chevauchement mesuré, dans les trois formats.
+Avancement (08/12, seconde passe) : tableau des tâches de 45 cartes (15 à faire, 8 en cours, 14 faites, 8 à confirmer),
+filtre Vision à 7 cartes, calendrier à 50 barres ; tient en 900 px sur ordinateur, sans débordement à 1024 et 390 px.
+Équipes : douze photos chargées, recadrées sur la tête entière.

@@ -506,7 +506,7 @@ code { font-family: var(--barlow); font-weight: 600; font-size: 0.95em; color: v
 .liste-points { list-style: none; columns: 2; column-gap: 32px; margin-top: 6px; }
 .liste-points li { break-inside: avoid; padding: 9px 0; border-top: 1px solid var(--filet); font-size: 14px; line-height: 20px; }
 .suivi .volet button { height: 30px; padding: 0 12px; font-size: 13px; }
-.avancement { grid-template-rows: auto auto; height: auto; }
+.avancement { grid-template-rows: none; height: auto; min-height: 0; }
 
 @media (max-width: 1023px) {
   .frise { overflow-x: auto; }
@@ -523,4 +523,33 @@ code { font-family: var(--barlow); font-weight: 600; font-size: 0.95em; color: v
 @media (max-width: 1023px) {
   .gantt-nom { position: sticky; left: 0; z-index: 3; background: var(--surface); }
   .frise .tuile-tete { flex-wrap: wrap; row-gap: 8px; }
+}
+
+/* Tableau des tâches façon Trello (08/12) : colonnes nues, cartes en surface, défilement par colonne. */
+.kanban { height: calc(100vh - 136px); min-height: 560px; }
+.filtres { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+.filtres button { height: 30px; padding: 0 12px; border-radius: 999px; font-size: 13px; color: var(--texte-2); border: 1px solid var(--filet);
+  transition: color 160ms, border-color 160ms; }
+.filtres button:hover { color: var(--texte); }
+.filtres button[aria-pressed='true'] { background: var(--texte); color: var(--fond); border-color: var(--texte); }
+.colonnes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 14px; flex: 1; min-height: 0; }
+.colonne { display: flex; flex-direction: column; min-height: 0; background: var(--fond); border-radius: 14px; padding: 10px; }
+.colonne-tete { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; padding: 2px 4px 10px; }
+.colonne-tete .compte { margin-left: auto; color: var(--texte-2); font-size: 13px; }
+.cartes { list-style: none; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; min-height: 0; padding-right: 2px; }
+.carte-tache { background: var(--surface); border: 1px solid var(--filet); border-radius: 10px; padding: 10px 12px; display: flex;
+  flex-direction: column; gap: 4px; }
+.carte-tache.attente { border-style: dashed; border-color: var(--inactif); }
+.carte-haut { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; }
+.carte-libelle { font-size: 14px; line-height: 19px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.carte-semaine { align-self: flex-start; font-size: 12px; color: var(--texte-2); border: 1px solid var(--filet); border-radius: 999px; padding: 1px 8px; }
+.cartes .vide { padding: 12px 4px; }
+.jalon { text-align: center; padding: 0 4px; }
+@media (min-width: 1024px) and (max-width: 1279px) { .kanban { height: 720px; } }
+@media (max-width: 1023px) {
+  .kanban { height: auto; }
+  .colonnes { grid-template-columns: repeat(4, 260px); overflow-x: auto; padding-bottom: 6px; }
+  .cartes { max-height: 520px; }
+  .filtres { justify-content: flex-start; }
+  .kanban .tuile-tete { flex-wrap: wrap; row-gap: 10px; }
 }

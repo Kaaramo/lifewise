@@ -66,8 +66,19 @@ copier(path.join(COORD, 'Équipes', 'LIFEWISE Missions des sous-équipes.pdf'), 
 copier(path.join(COORD, 'Rapport', 'LIFEWISE Rapport (base de travail).pdf'), path.join(SORTIE, 'lifewise-rapport.pdf'));
 
 // Photos des membres, si elles ont été déposées dans medias-sources/membres (Prenom_Nom.jpg) : 192 × 192, cadrées.
-// Les photos en plan large sont d'abord recadrées sur le visage : [gauche, haut, côté] en pixels de l'original.
-const CADRAGES = { 'aymane-hayoun': [300, 120, 360], 'said-jadli': [170, 230, 260] };
+// Chaque photo est recadrée sur la tête entière, avec une marge : [gauche, haut, côté] en pixels de l'original.
+const CADRAGES = {
+  'adila-yassir': [150, 0, 1500],
+  'adnane-qassiri': [127, 0, 800],
+  'aymane-hayoun': [295, 77, 330],
+  'bachirou-konate': [130, 40, 480],
+  'karamo-sylla': [92, 0, 410],
+  'michel-sagesse-kolie': [0, 0, 1020],
+  'mohamed-channa': [45, 0, 950],
+  'said-jadli': [155, 155, 300],
+  'yasser-nadi': [0, 83, 1193],
+  'zakaria-tahiri': [60, 0, 1080],
+};
 const photos = path.join(ICI, 'medias-sources', 'membres');
 if (existsSync(photos)) {
   for (const f of readdirSync(photos).filter((f) => /\.(jpe?g|png)$/i.test(f))) {
