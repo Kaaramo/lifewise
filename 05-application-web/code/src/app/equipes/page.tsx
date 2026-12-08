@@ -7,14 +7,8 @@ export default function Equipes() {
   return (
     <>
       <TeteEcran
-        titre={'Douze personnes, six sous‑équipes.'}
-        suite="Chacune tient un maillon et rend compte de ce qu'elle a livré."
-        cote={
-          <>
-            <span className="secondaire">Encadrant</span>
-            <strong>Pr. Otman Aghzout</strong>
-          </>
-        }
+        titre="Organisation de l'équipe"
+        suite={'Douze membres répartis en six sous‑équipes, une par maillon de la chaîne.'}
       />
       <TrameEquipes equipes={sousEquipes} />
     </>

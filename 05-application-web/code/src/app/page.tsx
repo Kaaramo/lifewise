@@ -1,7 +1,7 @@
 /** 01 Vue d'ensemble : la salle de contrôle, tout l'état du projet en un écran (esquisse validée le 07/12). */
 import Link from 'next/link';
 
-import { AnneauChaine, AnneauTaches, NuageVision, PointEtat, TeteEcran, TeteTuile } from '@/components/instruments';
+import { AnneauChaine, AnneauTaches, NuageVision, PointEtat, TeteTuile } from '@/components/instruments';
 import { LecteurVideo } from '@/components/lecteur-video';
 import {
   avancees,
@@ -25,16 +25,6 @@ export default function VueEnsemble() {
 
   return (
     <>
-      <TeteEcran
-        titre="Au bon moment, sans qu'on le demande."
-        suite="LIFEWISE voit partir, repère ce qu'on emporte et invite à vérifier."
-        cote={
-          <>
-            <strong>{projet.remise}</strong>
-            <span className="secondaire">{projet.presentationFinale}</span>
-          </>
-        }
-      />
       <div className="grille salle">
         <section className="tuile video" style={{ gridColumn: '1 / 6' }} aria-label="Vidéo de présentation et chiffres clés">
           <LecteurVideo src="/medias/lifewise-presentation-v2.mp4" affiche="/medias/affiche-video.webp" duree="1:55" />
@@ -87,14 +77,14 @@ export default function VueEnsemble() {
         </Link>
 
         <Link className="tuile vision" href="/resultats/?volet=vision" style={{ gridColumn: '1 / 6' }}>
-          <TeteTuile nom="Vision · vingt images annotées" onglet="Résultats" />
-          <p className="constat">Aucun modèle n&apos;est encore à la fois rapide et juste.</p>
+          <TeteTuile nom="Vision" onglet="Résultats" />
+          <p className="constat">F1 et temps médian par image, trois modèles évalués.</p>
           <NuageVision modeles={vision} largeur={520} hauteur={176} />
         </Link>
 
         <Link className="tuile decision" href="/resultats/?volet=decision" style={{ gridColumn: '6 / 10' }}>
-          <TeteTuile nom="Décision · messages conformes" onglet="Résultats" />
-          <p className="constat">Les règles décident, le modèle écrit.</p>
+          <TeteTuile nom="Décision" onglet="Résultats" />
+          <p className="constat">Messages conformes par modèle ; la décision est prise par les règles.</p>
           <ul className="barres">
             {decision.map((m) => (
               <li key={m.nom}>

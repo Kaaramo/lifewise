@@ -20,3 +20,15 @@
 | Icône de branche Git pour les liens GitHub | lucide-react ne fournit plus d'icône de marque GitHub |
 | Volet Data : 7 messages, 10 tables, 69 rendez-vous | Chiffres relevés dans le contrat, le schéma SQLite et l'agenda des branches de la Data |
 | Mise en page de 1024 à 1279 px sur deux colonnes | Un vidéoprojecteur de salle est souvent à 1024 × 768 ; à trois colonnes, les noms d’équipes étaient tronqués (constaté dans le navigateur à 1024 × 768) |
+
+## 08/12/2026, retouches après la première revue de Karamo
+
+| Décision | Motif |
+|---|---|
+| En-tête retiré de la vue d'ensemble ; chaque page s'ouvre sur un titre qui la nomme et une phrase factuelle | « Pas de punchlines partout ; un ton professionnel » : les accroches sonnaient fabriquées et éclataient la lecture |
+| Constats des tuiles réécrits en faits (« Aucun des trois modèles n'atteint la zone visée… ») | Même motif |
+| Photos de dix membres intégrées (Téléchargements), recadrées au visage ; initiales pour Amine Sbah et Aymane Azaagag | Photos fournies par Karamo ; deux manquent |
+| Photos exclues de Git (`public/medias/membres/`) | Le dépôt est public : une photo n'y entre pas sans l'accord de la personne |
+| Page Équipes en organigramme : encadrant, deux responsables, six sous-équipes reliées par des filets | « Mettre les équipes en haut et hiérarchiser » |
+| Avancement : diagramme de Gantt (phases, puis une rangée par sous-équipe, barres par semaine et par état, repère du 10/12) ; livrables, difficultés et suite dans un volet | Demande d'un Gantt ; la page tient en un écran |
+| Les barres du Gantt prennent la classe `jalon` | `barre` était celle de la barre du haut sur téléphone : le conflit masquait le Gantt et déformait l'en-tête mobile |

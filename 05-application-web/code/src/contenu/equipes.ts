@@ -12,7 +12,7 @@ export const sousEquipes: SousEquipe[] = [
       {
         "nom": "Adila Yassir",
         "referent": true,
-        "photo": null,
+        "photo": "/medias/membres/adila-yassir.webp",
         "branche": "adila-yassir",
         "commits": null,
         "contribution": "Contribution présentée en séance."
@@ -20,7 +20,7 @@ export const sousEquipes: SousEquipe[] = [
       {
         "nom": "Mohamed Channa",
         "referent": false,
-        "photo": null,
+        "photo": "/medias/membres/mohamed-channa.webp",
         "branche": "mohamed-channa",
         "commits": null,
         "contribution": "Contribution présentée en séance."
@@ -87,7 +87,7 @@ export const sousEquipes: SousEquipe[] = [
       {
         "nom": "Michel Sagesse Kolie",
         "referent": true,
-        "photo": null,
+        "photo": "/medias/membres/michel-sagesse-kolie.webp",
         "branche": "michel-sagesse-kolie",
         "commits": 2,
         "contribution": "Écrit le prétraitement des images et ses tests ; constitué le jeu de photos de scénarios et l'agenda simulé de 69 rendez-vous."
@@ -95,7 +95,7 @@ export const sousEquipes: SousEquipe[] = [
       {
         "nom": "Zakaria Tahiri",
         "referent": false,
-        "photo": null,
+        "photo": "/medias/membres/zakaria-tahiri.webp",
         "branche": "zakaria-tahiri",
         "commits": 2,
         "contribution": "Écrit le contrat d'interface 0.1.0, son schéma JSON, l'objet contexte et l'historique SQLite, avec leurs tests."
@@ -170,7 +170,7 @@ export const sousEquipes: SousEquipe[] = [
       {
         "nom": "Bachirou Konate",
         "referent": true,
-        "photo": null,
+        "photo": "/medias/membres/bachirou-konate.webp",
         "branche": "bachirou-konate",
         "commits": 2,
         "contribution": "Mené les deux protocoles d'exploration de Moondream2, LLaVA 7B et YOLO-World, annoté les vingt images et écrit l'évaluation chiffrée ; proposé le champ status du contrat."
@@ -178,7 +178,7 @@ export const sousEquipes: SousEquipe[] = [
       {
         "nom": "Yasser Nadi",
         "referent": false,
-        "photo": null,
+        "photo": "/medias/membres/yasser-nadi.webp",
         "branche": "yasser-nadi",
         "commits": 3,
         "contribution": "Fait tourner LLaVA 7B en local avec Ollama et rassemblé les images de test."
@@ -239,7 +239,7 @@ export const sousEquipes: SousEquipe[] = [
       {
         "nom": "Adnane Qassiri",
         "referent": true,
-        "photo": null,
+        "photo": "/medias/membres/adnane-qassiri.webp",
         "branche": "adnane-qassiri",
         "commits": 1,
         "contribution": "Comparé Phi-4 Mini, Qwen3 4B et Ministral 3B, écrit le pipeline hybride règles et modèle, le bilan S2 et une proposition d'API."
@@ -314,7 +314,7 @@ export const sousEquipes: SousEquipe[] = [
       {
         "nom": "Saïd Jadli",
         "referent": true,
-        "photo": null,
+        "photo": "/medias/membres/said-jadli.webp",
         "branche": "said-jadli",
         "commits": null,
         "contribution": "Contribution présentée en séance."
@@ -322,7 +322,7 @@ export const sousEquipes: SousEquipe[] = [
       {
         "nom": "Aymane Hayoun",
         "referent": false,
-        "photo": null,
+        "photo": "/medias/membres/aymane-hayoun.webp",
         "branche": "aymane-hayoun",
         "commits": null,
         "contribution": "Contribution présentée en séance."
@@ -377,7 +377,7 @@ export const sousEquipes: SousEquipe[] = [
       {
         "nom": "Karamo Sylla",
         "referent": true,
-        "photo": null,
+        "photo": "/medias/membres/karamo-sylla.webp",
         "branche": "karamo-sylla",
         "commits": 26,
         "contribution": "Écrit l'application mobile et ce tableau de bord ; coordonné les équipes, monté le dépôt, le guide, le rapport, la charte et la vidéo."

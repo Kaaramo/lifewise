@@ -69,48 +69,73 @@ export function TrameEquipes({ equipes }: { equipes: SousEquipe[] }) {
   }, [ouverte, fermer]);
 
   const choisie = equipes.find((e) => e.numero === ouverte);
+  const membres = equipes.flatMap((e) => e.membres);
+  const responsables = ['Karamo Sylla', 'Adila Yassir'].map((n) => membres.find((m) => m.nom === n)!);
 
   return (
     <>
-      <div className="grille trame">
-        {equipes.map((e) => {
-          const c = compter(e);
-          return (
-            <button
-              key={e.numero}
-              id={`equipe-${e.numero}`}
-              className={`tuile cliquable equipe${e.numero === ouverte ? ' choisie' : ''}`}
-              style={{ gridColumn: 'span 4' }}
-              aria-expanded={e.numero === ouverte}
-              onClick={(ev) => ouvrir(e.numero, ev.currentTarget)}>
-              <span className="haut">
-                <span className="chiffres numero">{e.numero}</span>
-                <span className="progres">
-                  <AnneauTaches faites={c.faites} enCours={c.enCours} total={c.total} taille={64} trait={6} />
-                  {!c.aConfirmer && (
-                    <span className="chiffres fraction">
-                      {c.faites}
-                      <small>/{c.total}</small>
-                    </span>
-                  )}
-                </span>
+      <div className="organigramme">
+        <div className="niveau niveau-encadrant">
+          <div className="noeud">
+            <span className="role">Encadrant</span>
+            <strong>Pr. Otman Aghzout</strong>
+            <span className="secondaire">ENSA Tétouan</span>
+          </div>
+        </div>
+        <div className="niveau niveau-responsables">
+          {responsables.map((m) => (
+            <div className="noeud noeud-personne" key={m.nom}>
+              <Avatar membre={m} grand />
+              <span>
+                <span className="role">Responsable du projet</span>
+                <strong>{m.nom}</strong>
               </span>
-              <span className="titre">{e.nom}</span>
-              <span className="membres">
-                {e.membres.map((m) => (
-                  <span className="membre" key={m.nom}>
-                    <Avatar membre={m} />
-                    {m.nom}
+            </div>
+          ))}
+        </div>
+        <div className="grille trame">
+          {equipes.map((e) => {
+            const c = compter(e);
+            return (
+              <button
+                key={e.numero}
+                id={`equipe-${e.numero}`}
+                className={`tuile cliquable equipe${e.numero === ouverte ? ' choisie' : ''}`}
+                style={{ gridColumn: 'span 2' }}
+                aria-expanded={e.numero === ouverte}
+                onClick={(ev) => ouvrir(e.numero, ev.currentTarget)}>
+                <span className="haut">
+                  <span className="chiffres numero">{e.numero}</span>
+                  <span className="progres">
+                    <AnneauTaches faites={c.faites} enCours={c.enCours} total={c.total} taille={44} trait={4.5} />
+                    {!c.aConfirmer && (
+                      <span className="chiffres fraction">
+                        {c.faites}
+                        <small>/{c.total}</small>
+                      </span>
+                    )}
                   </span>
-                ))}
-              </span>
-              <span className="derniere">
-                <span className="secondaire">{c.aConfirmer ? `${c.total} tâches à confirmer` : 'Dernière livraison'}</span>
-                <span>{e.derniereLivraison}</span>
-              </span>
-            </button>
-          );
-        })}
+                </span>
+                <span className="titre">{e.nom}</span>
+                <span className="membres">
+                  {e.membres.map((m) => (
+                    <span className="membre" key={m.nom}>
+                      <Avatar membre={m} />
+                      <span>
+                        {m.nom}
+                        {m.referent && <span className="referent">Référent</span>}
+                      </span>
+                    </span>
+                  ))}
+                </span>
+                <span className="derniere">
+                  <span className="secondaire">{c.aConfirmer ? `${c.total} tâches à confirmer` : 'Dernière livraison'}</span>
+                  <span>{e.derniereLivraison}</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       <AnimatePresence>

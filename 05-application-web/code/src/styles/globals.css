@@ -157,7 +157,7 @@ video { display: block; width: 100%; height: 100%; object-fit: cover; object-pos
 @media (max-width: 1023px) { .visionneuse { padding: 64px 12px; } .vis-fleche { top: auto; bottom: 16px; translate: none; } }
 
 /* ---- page vue ---- */
-.salle { height: calc(100vh - 160px); min-height: 680px; grid-template-rows: 1.42fr 1fr; }
+.salle { height: calc(100vh - 52px); min-height: 680px; grid-template-rows: 1.42fr 1fr; }
 .video { padding: 8px; }
 .ecran-video { position: relative; border-radius: 14px; overflow: hidden; flex: 1; min-height: 0; }
 .ecran-video img { width: 100%; height: 100%; object-fit: cover; display: block; object-position: 12% center; transition: transform 900ms var(--sortie); }
@@ -212,7 +212,7 @@ video { display: block; width: 100%; height: 100%; object-fit: cover; object-pos
 }
 
 /* ---- page equipes ---- */
-.trame { height: calc(100vh - 160px); min-height: 640px; grid-template-rows: 1fr 1fr; }
+.trame { height: calc(100vh - 136px); min-height: 640px; grid-template-rows: 1fr 1fr; }
 .equipe { text-align: left; gap: 0; }
 .equipe .haut { display: flex; justify-content: space-between; align-items: flex-start; }
 .equipe .numero { font-size: 44px; line-height: 44px; color: var(--texte-2); }
@@ -250,7 +250,7 @@ video { display: block; width: 100%; height: 100%; object-fit: cover; object-pos
 }
 
 /* ---- page resultats ---- */
-.mesures { height: calc(100vh - 160px); min-height: 640px; grid-template-rows: auto 1fr; }
+.mesures { height: calc(100vh - 136px); min-height: 640px; grid-template-rows: auto 1fr; }
 .graphe svg { margin-top: auto; margin-bottom: 4px; }
 .grand-constat { font-weight: 300; font-size: 26px; line-height: 32px; letter-spacing: -0.6px; margin: 14px 0 0; max-width: 24ch; }
 .pied-graphe { margin-top: 10px; max-width: 80ch; }
@@ -269,7 +269,7 @@ video { display: block; width: 100%; height: 100%; object-fit: cover; object-pos
 @media (max-width: 1023px) { .mesures { height: auto; grid-template-rows: none; } .tableau-v { overflow-x: auto; } }
 
 /* ---- page application ---- */
-.scene { height: calc(100vh - 160px); min-height: 640px; }
+.scene { height: calc(100vh - 136px); min-height: 640px; }
 .plateau { flex-direction: row; gap: 18px; align-items: center; justify-content: center; padding: 24px; }
 .ecran { flex: 1; max-width: 238px; display: flex; flex-direction: column; gap: 12px; animation: monte 700ms var(--sortie) both;
   animation-delay: calc(var(--i) * 70ms); }
@@ -308,7 +308,7 @@ code { font-family: var(--barlow); font-weight: 600; font-size: 0.95em; color: v
 .tableau-v .defile td:first-child { font-family: var(--figtree); font-weight: 600; }
 
 /* ---- page projet ---- */
-.projet { height: calc(100vh - 160px); min-height: 640px; grid-template-rows: auto 1fr; }
+.projet { height: calc(100vh - 136px); min-height: 640px; grid-template-rows: auto 1fr; }
 .scenario .visuel { display: block; margin-top: 14px; border-radius: 14px; overflow: hidden; flex: 1; min-height: 0; border: 1px solid var(--filet); }
 .scenario .visuel img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 900ms var(--sortie); }
 .scenario .visuel:hover img { transform: scale(1.02); }
@@ -323,7 +323,7 @@ code { font-family: var(--barlow); font-weight: 600; font-size: 0.95em; color: v
 .principe .secondaire { margin-top: 2px; }
 
 /* ---- page architecture ---- */
-.architecture { height: calc(100vh - 160px); min-height: 640px; grid-template-rows: auto 1fr; }
+.architecture { height: calc(100vh - 136px); min-height: 640px; grid-template-rows: auto 1fr; }
 .etapes ol { list-style: none; display: grid; grid-template-columns: repeat(7, 1fr); gap: 0; margin-top: 14px; }
 .etapes li { display: flex; flex-direction: column; gap: 3px; padding: 0 14px; border-left: 1px solid var(--filet); font-size: 14px; line-height: 19px; }
 .etapes li:first-child { border-left: 0; padding-left: 0; }
@@ -346,7 +346,7 @@ code { font-family: var(--barlow); font-weight: 600; font-size: 0.95em; color: v
 .texte-pilier { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--filet); }
 
 /* ---- page avancement ---- */
-.avancement { height: calc(100vh - 160px); min-height: 680px; grid-template-rows: auto 1fr; }
+.avancement { height: calc(100vh - 136px); min-height: 680px; grid-template-rows: auto 1fr; }
 .legende-etats { display: flex; gap: 14px; margin-left: auto; margin-right: 0; }
 .legende-etats span { display: inline-flex; align-items: center; gap: 6px; }
 .frise .defile { margin-top: 6px; }
@@ -420,4 +420,107 @@ code { font-family: var(--barlow); font-weight: 600; font-size: 0.95em; color: v
   .ecran { flex: 0 0 200px; }
   .tete-ecran .cote { max-width: 50%; }
   .volet { max-width: 100%; overflow-x: auto; } .volet button { white-space: nowrap; flex: none; }
+}
+
+/* Tête de page sobre (08/12) : un titre qui nomme la page, une phrase factuelle. */
+.titre-page { font-weight: 500; font-size: 26px; line-height: 32px; letter-spacing: -0.4px; }
+.sous-titre { color: var(--texte-2); font-size: 15px; line-height: 22px; margin-top: 4px; max-width: 80ch; }
+.tete-ecran { align-items: center; padding: 4px 4px 20px; }
+
+/* Organigramme hiérarchisé (08/12) : encadrant, responsables, six sous-équipes, reliés par des filets. */
+.organigramme { display: flex; flex-direction: column; align-items: center; }
+.niveau { display: flex; justify-content: center; gap: 16px; position: relative; }
+.noeud { background: var(--surface); border: 1px solid var(--filet); border-radius: 14px; padding: 10px 18px; display: flex;
+  flex-direction: column; align-items: center; text-align: center; min-width: 220px; }
+.noeud strong { font-weight: 600; font-size: 15px; }
+.noeud .role { font-family: var(--condense); font-weight: 700; font-size: 12px; letter-spacing: 1.4px; text-transform: uppercase;
+  color: var(--texte-2); }
+.noeud-personne { flex-direction: row; gap: 12px; text-align: left; padding: 10px 18px 10px 10px; }
+.noeud-personne > span { display: flex; flex-direction: column; }
+.niveau-encadrant::after, .niveau-responsables::after { content: ''; position: absolute; left: 50%; bottom: -20px; width: 1px;
+  height: 20px; background: var(--filet); }
+.niveau-responsables { margin-top: 20px; }
+.niveau-responsables::before { content: ''; position: absolute; left: 25%; right: 25%; top: 50%; height: 1px; background: var(--filet); z-index: -1; }
+.organigramme > .trame { margin-top: 20px; width: 100%; position: relative; grid-template-rows: none; height: auto; min-height: 0; }
+.organigramme > .trame::before { content: ''; position: absolute; top: -10px; left: calc(100% / 12); right: calc(100% / 12);
+  height: 1px; background: var(--filet); }
+.organigramme > .trame > .equipe { position: relative; }
+.organigramme > .trame > .equipe::before { content: ''; position: absolute; top: -11px; left: 50%; width: 1px; height: 11px; background: var(--filet); }
+.organigramme .equipe { padding: 14px 14px 16px; }
+.organigramme .equipe .numero { font-size: 26px; line-height: 30px; }
+.organigramme .equipe .progres { width: 44px; height: 44px; }
+.organigramme .equipe .fraction { font-size: 13px; }
+.organigramme .equipe .titre { font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: 0; margin-top: 10px; min-height: 44px; }
+.organigramme .equipe .derniere { margin-top: 18px; }
+.organigramme > .trame { align-items: stretch; }
+.organigramme .equipe .membres { gap: 10px; margin-top: 10px; }
+.organigramme .equipe .membre { align-items: flex-start; font-size: 13.5px; line-height: 18px; }
+.organigramme .equipe .membre > span { display: flex; flex-direction: column; }
+.referent { font-size: 12px; color: var(--texte-2); }
+.organigramme .equipe .derniere { font-size: 13px; line-height: 18px; }
+.organigramme .equipe .initiales { width: 32px; height: 32px; flex: none; }
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .organigramme > .trame > .equipe { grid-column: span 4 !important; }
+  .organigramme > .trame::before, .organigramme > .trame > .equipe::before { display: none; }
+}
+@media (max-width: 1023px) {
+  .niveau-responsables { flex-direction: column; }
+  .niveau-responsables::before, .organigramme > .trame::before, .organigramme > .trame > .equipe::before { display: none; }
+  .organigramme .equipe .titre { min-height: 0; }
+}
+
+/* Diagramme de Gantt (08/12). */
+.frise { overflow: hidden; }
+.gantt { margin-top: 8px; display: flex; flex-direction: column; min-width: 0; }
+.gantt-entete, .gantt-ligne { display: grid; grid-template-columns: 172px 1fr; }
+.gantt-echelle { position: relative; height: 38px; }
+.gantt-echelle span { position: absolute; top: 0; padding: 0 8px; display: flex; flex-direction: column; font-size: 12px; line-height: 16px;
+  color: var(--texte-2); border-left: 1px solid var(--filet); }
+.gantt-echelle strong { font-family: var(--condense); font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--texte); }
+.gantt-corps { position: relative; }
+.gantt-fond { position: absolute; top: 0; bottom: 0; left: 172px; right: 0; pointer-events: none; }
+.gantt-fond > span { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--filet); }
+.gantt-repere { border-left: 1.5px solid var(--texte) !important; z-index: 2; }
+.gantt-repere em { position: absolute; top: -18px; left: 6px; font-style: normal; font-size: 12px; white-space: nowrap; color: var(--texte); }
+.gantt-ligne { border-top: 1px solid var(--filet); padding: 4px 0; }
+.gantt-nom { font-weight: 600; font-size: 14px; line-height: 18px; align-self: center; padding-right: 12px; }
+.gantt-nom .chiffres { color: var(--texte-2); margin-right: 4px; }
+.phases .gantt-nom { color: var(--texte-2); font-weight: 500; }
+.gantt-piste { position: relative; }
+.jalon { position: absolute; height: 22px; border-radius: 6px; padding: 0 8px; font-size: 12.5px; line-height: 20px; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; border: 1px solid; z-index: 1; margin-left: 2px; max-width: calc(100% - 4px); }
+.jalon.phase { background: var(--filet); border-color: var(--filet); color: var(--texte); }
+.jalon.fait { background: rgba(43, 214, 123, 0.16); border-color: rgba(43, 214, 123, 0.45); color: var(--texte); }
+.jalon.en-cours { background: rgba(255, 194, 51, 0.16); border-color: rgba(255, 194, 51, 0.5); color: var(--texte); }
+.jalon.a-faire { background: var(--piste); border-color: var(--filet); color: var(--texte-2); }
+.jalon.a-confirmer { background: transparent; border: 1px dashed var(--inactif); color: var(--texte-2); }
+.jalon .chiffres { font-size: 12px; }
+.tete-ecran .legende-etats { display: flex; gap: 14px; }
+.suivi { min-height: 0; }
+.liste-livrables { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 28px; margin-top: 6px; }
+.liste-livrables li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 0; border-top: 1px solid var(--filet);
+  font-size: 14px; line-height: 18px; }
+.liste-livrables li:nth-child(-n+3) { border-top: 0; }
+.liste-livrables .corps { display: flex; flex-direction: column; min-width: 0; }
+.liste-livrables strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.liste-points { list-style: none; columns: 2; column-gap: 32px; margin-top: 6px; }
+.liste-points li { break-inside: avoid; padding: 9px 0; border-top: 1px solid var(--filet); font-size: 14px; line-height: 20px; }
+.suivi .volet button { height: 30px; padding: 0 12px; font-size: 13px; }
+.avancement { grid-template-rows: auto auto; height: auto; }
+
+@media (max-width: 1023px) {
+  .frise { overflow-x: auto; }
+  .gantt { min-width: 820px; }
+  .liste-livrables { grid-template-columns: minmax(0, 1fr); }
+  .liste-livrables li:nth-child(-n+3) { border-top: 1px solid var(--filet); }
+  .liste-livrables li:first-child { border-top: 0; }
+  .liste-points { columns: 1; }
+  .tete-ecran .legende-etats { flex-wrap: wrap; gap: 8px 12px; }
+}
+.gantt-echelle { height: 46px; }
+.frise .tuile-tete .legende-etats { display: flex; gap: 14px; }
+.liste-livrables li { padding: 12px 0; }
+@media (max-width: 1023px) {
+  .gantt-nom { position: sticky; left: 0; z-index: 3; background: var(--surface); }
+  .frise .tuile-tete { flex-wrap: wrap; row-gap: 8px; }
 }

@@ -14,8 +14,8 @@ export default function Projet() {
   return (
     <>
       <TeteEcran
-        titre="Un assistant qui n'attend pas qu'on lui parle."
-        suite="Au moment où l'on en aurait besoin, on n'y pense justement pas."
+        titre="Présentation du projet"
+        suite="Assistant personnel contextuel associant IoT, vision par ordinateur et Edge AI, centré sur la sortie du domicile."
       />
       <div className="grille projet">
         <Scenarios />
@@ -30,12 +30,12 @@ export default function Projet() {
             ))}
           </ul>
           <p className="semestre">
-            Ce semestre : réussir le scénario pilote de bout en bout, l&apos;assistance à la sortie du domicile.
+            Objectif du semestre : le scénario pilote de bout en bout, l&apos;assistance à la sortie du domicile.
           </p>
         </section>
         <section className="tuile principe" style={{ gridColumn: '9 / 13' }}>
-          <TeteTuile nom="Le principe" />
-          <p className="constat">L&apos;alerte invite à vérifier, elle n&apos;affirme jamais un oubli.</p>
+          <TeteTuile nom="Formulation des alertes" />
+          <p className="constat">Une alerte invite à vérifier un objet ; elle n&apos;affirme pas un oubli.</p>
           <p className="secondaire">
             Une caméra prouve seulement qu&apos;un objet n&apos;est pas dans son champ : « Pensez à vérifier votre
             portefeuille ». Tout reste en local, les images ne quittent pas la maison.

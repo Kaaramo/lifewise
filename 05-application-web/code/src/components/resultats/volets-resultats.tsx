@@ -40,7 +40,7 @@ function Vision({ modeles, reference }: { modeles: ModeleVision[]; reference: nu
     <div className="grille mesures">
       <section className="tuile graphe" style={{ gridColumn: '1 / 8', gridRow: '1 / 3' }}>
         <TeteTuile nom="Justesse contre temps" droite={<Externe href="https://github.com/Kaaramo/lifewise/tree/bachirou-konate/03-vision/code">Notebook d&apos;évaluation</Externe>} />
-        <p className="grand-constat">Aucun modèle n&apos;est encore à la fois rapide et juste.</p>
+        <p className="grand-constat">Aucun des trois modèles n&apos;atteint la zone visée : F1 de 0,7 ou plus en moins de 5 s.</p>
         <NuageVision modeles={modeles} largeur={760} hauteur={520} reference={reference} />
         <p className="secondaire pied-graphe">
           F1 en ordonnée, temps médian par image en abscisse (échelle logarithmique), sur vingt images annotées à la
@@ -70,7 +70,7 @@ function Vision({ modeles, reference }: { modeles: ModeleVision[]; reference: nu
         </div>
       </section>
       <section className="tuile retenir" style={{ gridColumn: '8 / 13' }}>
-        <TeteTuile nom="Ce qu'on en retient" />
+        <TeteTuile nom="Conclusions de l'équipe" />
         <ol>
           <li>LLaVA voit le mieux, mais met plus d&apos;une minute par image.</li>
           <li>{'YOLO‑World tient la limite de 5 s, mais rate presque toujours les clés et le portefeuille.'}</li>
@@ -90,7 +90,7 @@ function Decision({ modeles }: { modeles: ModeleDecision[] }) {
     <div className="grille mesures">
       <section className="tuile graphe" style={{ gridColumn: '1 / 8', gridRow: '1 / 3' }}>
         <TeteTuile nom="Deux protocoles, trois petits modèles" droite={<Externe href="https://github.com/Kaaramo/lifewise/blob/adnane-qassiri/04-decision-backend/documents/BILAN_S2.md">Bilan de l&apos;équipe</Externe>} />
-        <p className="grand-constat">Les règles décident, le modèle écrit.</p>
+        <p className="grand-constat">La décision est prise par des règles ; le modèle de langage rédige le message.</p>
         <p className="secondaire" style={{ maxWidth: '62ch', marginTop: 8 }}>
           Laissé seul, un petit modèle de langage décide mal. L&apos;équipe a séparé les rôles : des règles écrites
           décident s&apos;il faut alerter, le modèle rédige le message.
@@ -140,7 +140,7 @@ function Decision({ modeles }: { modeles: ModeleDecision[] }) {
         </div>
       </section>
       <section className="tuile retenir" style={{ gridColumn: '8 / 13' }}>
-        <TeteTuile nom="Ce qu'on en retient" />
+        <TeteTuile nom="Conclusions de l'équipe" />
         <ol>
           <li>Ministral 3B a écrit « N’oubliez pas vos clés » : l’affirmation d’un oubli que le sujet interdit.</li>
           <li>Phi-4 Mini et Qwen3 4B rédigent des messages conformes dans les douze cas.</li>
@@ -178,7 +178,7 @@ export function VoletsResultats({ vision, reference, decision, data }: { vision:
       parametre="volet"
       rendu={(cle, pilules) => (
         <>
-          <TeteEcran titre="Ce que nos mesures disent." suite="Les chiffres viennent des notebooks et des bilans des équipes, tels quels." cote={pilules} />
+          <TeteEcran titre="Résultats des équipes" suite="Mesures issues des notebooks et des bilans des sous-équipes, reproduites telles quelles." cote={pilules} />
           {cle === 'vision' && <Vision modeles={vision} reference={reference} />}
           {cle === 'decision' && <Decision modeles={decision} />}
           {cle === 'data' && <DataVolet data={data} />}

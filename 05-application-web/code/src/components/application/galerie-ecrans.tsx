@@ -20,7 +20,7 @@ export function GalerieEcrans({ ecrans, parcours }: { ecrans: Ecran[]; parcours:
       initiale="quotidien"
       rendu={(cle, pilules) => (
         <>
-          <TeteEcran titre="L'alerte, jusque dans la main." suite="Treize écrans, quatre parcours, un mode démonstration." cote={pilules} />
+          <TeteEcran titre="Application mobile" suite="Treize écrans répartis en quatre parcours, avec un mode démonstration sans serveur." cote={pilules} />
           <div className="grille scene">
             <section className="tuile plateau" style={{ gridColumn: '1 / 10' }} aria-label="Écrans du parcours">
               {ecrans
@@ -39,7 +39,7 @@ export function GalerieEcrans({ ecrans, parcours }: { ecrans: Ecran[]; parcours:
             </section>
             <section className="tuile prouve" style={{ gridColumn: '10 / 13' }}>
               <div className="tuile-tete">
-                <span className="nom-tuile">Ce qui est prouvé</span>
+                <span className="nom-tuile">État de l&apos;application</span>
               </div>
               <ul>
                 <li><span className="chiffres gros">148</span><span>tests automatiques, tous passés ; types et linter sans erreur.</span></li>

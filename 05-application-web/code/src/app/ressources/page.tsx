@@ -34,15 +34,15 @@ const ICONES: Record<Ressource['icone'], LucideIcon> = {
 };
 
 const GROUPES = [
-  { cle: 'presenter', nom: 'Présenter' },
-  { cle: 'documenter', nom: 'Documenter' },
-  { cle: 'construire', nom: 'Construire' },
+  { cle: 'presenter', nom: 'Présentation' },
+  { cle: 'documenter', nom: 'Documentation' },
+  { cle: 'construire', nom: 'Développement' },
 ] as const;
 
 export default function Ressources() {
   return (
     <>
-      <TeteEcran titre="Tout, en un clic." suite="Chaque livrable du projet, à sa dernière version." />
+      <TeteEcran titre="Ressources" suite="Accès direct aux livrables du projet, dans leur dernière version." />
       <div className="grille ressources">
         {GROUPES.map((g) => (
           <section key={g.cle} className="tuile groupe" style={{ gridColumn: 'span 4' }}>

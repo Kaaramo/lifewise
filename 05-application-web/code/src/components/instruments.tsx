@@ -19,9 +19,10 @@ export function PointEtat({ etat }: { etat: Etat }) {
 export function TeteEcran({ titre, suite, cote }: { titre: string; suite: string; cote?: ReactNode }) {
   return (
     <div className="tete-ecran">
-      <h1 className="annonce">
-        {titre} <span>{suite}</span>
-      </h1>
+      <div>
+        <h1 className="titre-page">{titre}</h1>
+        <p className="sous-titre">{suite}</p>
+      </div>
       {cote && <div className="cote">{cote}</div>}
     </div>
   );

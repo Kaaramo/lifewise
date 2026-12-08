@@ -39,3 +39,7 @@ models/
 *.sqlite
 .DS_Store
 Thumbs.db
+
+# captures montrant les photos des membres : hors du dépôt public
+05-application-web/documents/preuves/captures/04-equipes-*
+05-application-web/documents/preuves/captures/etat-equipe-*

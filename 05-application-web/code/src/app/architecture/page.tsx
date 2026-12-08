@@ -25,12 +25,12 @@ export default function Architecture() {
   return (
     <>
       <TeteEcran
-        titre="Sept étapes, un seul langage."
-        suite={'Chaque étape a sa sous‑équipe ; toutes se parlent par le même contrat JSON.'}
+        titre="Architecture"
+        suite={'Chaîne de traitement en sept étapes ; les sous‑équipes échangent par un contrat d’interface JSON commun.'}
       />
       <div className="grille architecture">
         <section className="tuile etapes" style={{ gridColumn: '1 / 13' }}>
-          <TeteTuile nom="La chaîne, du capteur à l'historique" />
+          <TeteTuile nom="Chaîne de traitement" />
           <ol>
             {maillons.map((m, i) => {
               const e = etatMaillon(m);

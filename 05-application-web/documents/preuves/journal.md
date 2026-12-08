@@ -38,3 +38,9 @@ Captures dans `captures/` : huit onglets en deux formats, et les états (`etat-*
   le dossier vide tant que la branche `karamo-sylla` n'est pas poussée.
 - Les photos des membres ne sont pas encore copiées (accord de Karamo pour les télécharger du Drive).
 - Les états des tâches et les contributions sont ceux relevés le 07/12 ; Karamo les confirme avant la remise.
+
+## 08/12/2026, retouches
+
+Huit onglets recapturés à 1440 × 900, 1024 × 768 et 390 × 844 : aucun débordement, aucun texte sous 12 px, aucune erreur
+de page ; chaque onglet tient en 900 px sur ordinateur. Page Équipes : douze photos chargées (dix membres, les deux
+responsables). Avancement : 50 barres, aucun chevauchement mesuré, dans les trois formats.

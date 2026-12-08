@@ -66,12 +66,17 @@ copier(path.join(COORD, 'Équipes', 'LIFEWISE Missions des sous-équipes.pdf'), 
 copier(path.join(COORD, 'Rapport', 'LIFEWISE Rapport (base de travail).pdf'), path.join(SORTIE, 'lifewise-rapport.pdf'));
 
 // Photos des membres, si elles ont été déposées dans medias-sources/membres (Prenom_Nom.jpg) : 192 × 192, cadrées.
+// Les photos en plan large sont d'abord recadrées sur le visage : [gauche, haut, côté] en pixels de l'original.
+const CADRAGES = { 'aymane-hayoun': [300, 120, 360], 'said-jadli': [170, 230, 260] };
 const photos = path.join(ICI, 'medias-sources', 'membres');
 if (existsSync(photos)) {
   for (const f of readdirSync(photos).filter((f) => /\.(jpe?g|png)$/i.test(f))) {
     const nom = path.parse(f).name.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z]+/g, '-');
     const cible = path.join(dossier('membres'), `${nom}.webp`);
-    await sharp(path.join(photos, f)).resize(192, 192, { fit: 'cover', position: 'attention' }).webp({ quality: 82 }).toFile(cible);
+    let image = sharp(path.join(photos, f));
+    const cadre = CADRAGES[nom];
+    if (cadre) image = image.extract({ left: cadre[0], top: cadre[1], width: cadre[2], height: cadre[2] });
+    await image.resize(192, 192, { fit: 'cover', position: 'attention' }).webp({ quality: 82 }).toFile(cible);
     noter(cible);
   }
 }
