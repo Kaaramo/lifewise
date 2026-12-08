@@ -3,8 +3,32 @@
 
 \section{Conception du tableau de bord web}
 
-\aRediger{5 (Application web)}{Décrire l'architecture du tableau de bord et ses écrans, dans la charte LIFEWISE.}
-
 \subsection{Architecture web}
 
+Le tableau de bord utilise Next.js (App Router), React et TypeScript strict.
+Une interface interne, \texttt{LifewiseApi}, sépare les composants de la source
+des données. Au 8 décembre 2026, seul l'adaptateur de simulation est intégré :
+le contrat partagé et le code de l'API ne sont pas présents dans l'état du dépôt
+inspecté. Aucun accès direct à SQLite ni moteur de décision réel n'est ajouté
+au frontend. L'intégration réelle nécessite le contrat et l'authentification
+du backend.
+
+Les scénarios synthétiques sont conservés dans un espace de stockage navigateur
+versionné. Une correction horodatée reste séparée de l'observation originale.
+L'effacement conserve explicitement un historique vide afin d'éviter une
+réinitialisation automatique au rechargement.
+
 \subsection{Les écrans : historique, indicateurs, réglages}
+
+Quatre routes proposent une vue d'ensemble, un historique détaillé, des
+indicateurs et des réglages. Le fond sombre, les surfaces neutres et l'accent
+orange suivent les orientations LIFEWISE ; la police système est provisoire
+et la validation graphique de coordination reste à obtenir. Le mode de
+simulation est affiché sur chaque écran.
+
+L'historique distingue contexte, observation, incertitude, décision, notification,
+réponse et correction. Un objet non repéré dans le champ n'est jamais présenté
+comme un oubli prouvé. Les indicateurs calculent les alertes distinctes, leurs
+catégories, les heures locales des indices de départ et l'utilité fondée sur
+des évaluations explicites. La couverture indique la part d'alertes évaluées.
+Les graphiques comportent des valeurs textuelles et des états sans données.

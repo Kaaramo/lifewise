@@ -1,0 +1,33 @@
+LIFEWISE — Tableau de bord web — trame de présentation
+Statut : contenu prêt pour mise en diapositives, aucun PPTX final produit.
+Validation de coordination à obtenir ; ne pas présenter une intégration réelle.
+
+1. Mission et périmètre
+Historique explicable, indicateurs calculés, réglages et maîtrise de l’historique.
+Quatre écrans : vue d’ensemble, historique, indicateurs, réglages.
+
+2. Architecture
+Next.js / React / TypeScript → interface LifewiseApi → simulation persistante.
+Adaptateur réel en attente du contrat commun, sans accès direct SQLite.
+Badge simulation sur tous les écrans ; aucune donnée personnelle.
+
+3. Démonstration du pilote
+Ouvrir une recommandation portefeuille dans l’historique.
+Distinguer non repéré dans le champ et oubli non démontré.
+Lire observation originale, contexte, décision, justification et réponse.
+Corriger puis recharger : original et correction restent distincts.
+
+4. Indicateurs
+8 alertes distinctes, 3 utiles / 4 évaluées = 75 % ; couverture 50 %.
+Résultats synthétiques, pas de mesure de précision du modèle.
+Distribution des catégories et heures locales des départs détectés.
+
+5. Réglages et suppression
+Sauvegarder une fréquence et une plage puis recharger.
+Annuler une suppression, puis confirmer ; état vide après reload.
+Rejouer uniquement via la réinitialisation explicite de la démo.
+
+6. Preuves et suites
+Consulter documents/validation-web.md pour les résultats réels des commandes.
+Restent : contrat/backend, validation coordination et accès serveur autorisé.
+Captures à utiliser : fichiers réels uniquement, si présents dans documents/captures/.
