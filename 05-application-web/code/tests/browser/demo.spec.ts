@@ -11,7 +11,9 @@ test("parcours complet : correction, réglages, annulation, suppression et reloa
   await expect(
     page.getByRole("link", { name: "Aller au contenu" }),
   ).toBeFocused();
-  await page.getByRole('heading', { name: 'Vue d’ensemble', exact: true }).click();
+  await page
+    .getByRole("heading", { name: "Vue d’ensemble", exact: true })
+    .click();
   await page.screenshot({
     path: `../documents/captures/01-dashboard-${testInfo.project.name}.png`,
     fullPage: true,

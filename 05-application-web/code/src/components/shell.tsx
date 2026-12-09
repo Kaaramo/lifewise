@@ -1,13 +1,15 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { useStore } from "./provider";
-const links = [
-  ["/", "Vue d’ensemble", "01"],
-  ["/historique", "Historique", "02"],
-  ["/indicateurs", "Indicateurs", "03"],
-  ["/reglages", "Réglages", "04"],
+import { Icon, type IconName } from "./icon";
+const links: [string, string, IconName][] = [
+  ["/", "Vue d’ensemble", "overview"],
+  ["/historique", "Historique", "history"],
+  ["/indicateurs", "Indicateurs", "chart"],
+  ["/reglages", "Réglages", "settings"],
 ];
 export function Shell({ children }: { children: React.ReactNode }) {
   const path = usePathname(),
@@ -21,35 +23,44 @@ export function Shell({ children }: { children: React.ReactNode }) {
         Aller au contenu
       </a>
       <aside>
-        <Link className="brand" href="/">
-          LIFE<span>WISE</span>
+        <Link className="brand" href="/" aria-label="LIFEWISE · Accueil">
+          <Image
+            src="/lifewise-logo.svg"
+            alt="LIFEWISE"
+            width={837}
+            height={256}
+            unoptimized
+          />
           <small>ASSISTANT CONTEXTUEL</small>
         </Link>
         <p className="eyebrow">ESPACE PERSONNEL</p>
         <nav aria-label="Navigation principale">
-          {links.map(([href, label, num]) => (
+          {links.map(([href, label, icon]) => (
             <Link
               href={href}
               key={href}
               aria-current={path === href ? "page" : undefined}
             >
-              <span>{num}</span>
-              {label}
+              <Icon name={icon} />
+              <span>{label}</span>
             </Link>
           ))}
         </nav>
         <div className="aside-note">
-          <span className="dot" />{" "}
-          {mock ? "Environnement de démonstration" : "Connexion non intégrée"}
-          <p>Aucune caméra ni donnée personnelle dans cette démo.</p>
+          <Icon name="shield" />
+          <b>{mock ? "Votre espace de démo" : "Connexion non intégrée"}</b>
+          <p>Aucune caméra ni donnée personnelle. Vous gardez la main.</p>
+          <span className="local-label">Stockage dans ce navigateur</span>
         </div>
       </aside>
       <div className="main-wrap">
         <header>
-          <span>
-            Tableau de bord / {links.find(([href]) => href === path)?.[1]}
+          <span className="breadcrumb">
+            <Icon name="layers" size={16} /> Espace personnel <span>/</span>{" "}
+            <b>{links.find(([href]) => href === path)?.[1]}</b>
           </span>
           <span className="badge">
+            <span className="dot" />
             {mock
               ? "Simulation — données fictives"
               : "API réelle — indisponible"}
@@ -58,20 +69,31 @@ export function Shell({ children }: { children: React.ReactNode }) {
         <main id="main">
           {error && (
             <div className="error" role="alert">
-              {error} <button onClick={reload}>Réessayer</button>
-              {mock && (
-                <ConfirmButton
-                  label="Réinitialiser la démo"
-                  title="Remplacer les données de simulation ?"
-                  description="Les corrections et réglages synthétiques seront remplacés. Aucune donnée réelle n’est concernée."
-                  action={(api) => api.resetDemo()}
-                  success="Démo réinitialisée."
-                />
-              )}
+              <div className="feedback-text">
+                <Icon name="info" />
+                <span>{error}</span>
+              </div>
+              <div className="actions">
+                <button onClick={reload}>Réessayer</button>
+                {mock && (
+                  <ConfirmButton
+                    label="Réinitialiser la démo"
+                    title="Remplacer les données de simulation ?"
+                    description="Les corrections et réglages synthétiques seront remplacés. Aucune donnée réelle n’est concernée."
+                    action={(api) => api.resetDemo()}
+                    success="Démo réinitialisée."
+                  />
+                )}
+              </div>
             </div>
           )}
           <div role="status" aria-live="polite">
-            {notice && <p className="notice">{notice}</p>}
+            {notice && (
+              <p className="notice">
+                <Icon name="check" />
+                <span>{notice}</span>
+              </p>
+            )}
           </div>
           {children}
         </main>
@@ -89,22 +111,26 @@ export function ConfirmButton({
   description,
   action,
   success,
+  destructive = false,
 }: {
   label: string;
   title: string;
   description: string;
   action: Parameters<ReturnType<typeof useStore>["mutate"]>[0];
   success: string;
+  destructive?: boolean;
 }) {
   const ref = useRef<HTMLDialogElement>(null),
     cancel = useRef<HTMLButtonElement>(null),
     { mutate, busy } = useStore();
   const [failure, setFailure] = useState(false);
+  const titleId = useId(),
+    descriptionId = useId();
   return (
     <>
       <button
         type="button"
-        className="secondary"
+        className={destructive ? "danger-outline" : "secondary"}
         disabled={busy}
         onClick={() => {
           setFailure(false);
@@ -112,16 +138,24 @@ export function ConfirmButton({
           cancel.current?.focus();
         }}
       >
+        <Icon name={destructive ? "trash" : "reset"} size={17} />
         {label}
       </button>
       <dialog
         ref={ref}
+        aria-labelledby={titleId}
+        aria-describedby={descriptionId}
         onCancel={(e) => {
           if (busy) e.preventDefault();
         }}
       >
-        <h2>{title}</h2>
-        <p>{description}</p>
+        <span
+          className={`icon-tile dialog-icon ${destructive ? "destructive" : ""}`}
+        >
+          <Icon name={destructive ? "trash" : "reset"} size={24} />
+        </span>
+        <h2 id={titleId}>{title}</h2>
+        <p id={descriptionId}>{description}</p>
         {failure && (
           <p role="alert">
             Action impossible. Fermez ce dialogue pour consulter l’erreur.
@@ -131,6 +165,7 @@ export function ConfirmButton({
           <button
             ref={cancel}
             type="button"
+            className="secondary"
             disabled={busy}
             onClick={() => ref.current?.close()}
           >

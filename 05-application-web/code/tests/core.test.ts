@@ -3,6 +3,13 @@ import assert from "node:assert/strict";
 import { createMockApi, storageKey, validateSettings } from "../src/lib/api.ts";
 import { seed } from "../src/lib/fixtures.ts";
 import { filterEvents, localDate, metrics } from "../src/lib/analytics.ts";
+import {
+  activitySeries,
+  countAxis,
+  departureHours,
+  distribution,
+  percent,
+} from "../src/lib/chart-data.ts";
 function memory() {
   const map = new Map<string, string>();
   return {
@@ -105,4 +112,63 @@ test("JSON corrompu conservé, stockage indisponible et validation heures", asyn
     validateSettings({ ...s, activeStart: "23:00", activeEnd: "06:00" }),
   );
   assert.throws(() => validateSettings({ ...s, activeEnd: s.activeStart }));
+});
+
+test("activité temporelle : jours sans alerte, filtre, doublons et dates invalides", () => {
+  const events = seed().events;
+  const rows = activitySeries([...events, ...events], "all");
+  assert.equal(rows.length, 6);
+  assert.deepEqual(rows[0], { label: "2026-12-03", value: 0 });
+  assert.equal(
+    rows.reduce((sum, r) => sum + r.value, 0),
+    8,
+  );
+  assert.deepEqual(activitySeries(filterEvents(events, "1"), "1"), [
+    { label: "2026-12-08", value: 2 },
+  ]);
+  assert.equal(activitySeries(events, "7")[0].label, "2026-12-02");
+  assert.deepEqual(activitySeries([], "all"), []);
+  assert.deepEqual(
+    activitySeries([{ ...events[0], occurredAt: "invalid" }], "all"),
+    [],
+  );
+});
+test("histogramme : 24 heures, fuseau, déduplication et dates inconnues exclues", () => {
+  const events = seed().events;
+  const hours = departureHours([...events, ...events]);
+  assert.equal(hours.bins.length, 24);
+  assert.equal(
+    hours.bins.reduce((sum, r) => sum + r.value, 0),
+    10,
+  );
+  assert.equal(hours.unknownDates, 0);
+  const invalid = departureHours([{ ...events[0], occurredAt: "invalid" }]);
+  assert.equal(invalid.unknownDates, 1);
+  const midnight = departureHours([
+    { ...events[0], occurredAt: "2026-12-07T23:30:00Z" },
+  ]);
+  assert.equal(midnight.bins[0].value, 1);
+});
+test("parts et échelles : pourcentages sur total, arrondis et axe entier à zéro", () => {
+  const parts = distribution({ A: 3, B: 3, C: 2 });
+  assert.deepEqual(
+    parts.map((p) => p.share),
+    [37.5, 37.5, 25],
+  );
+  assert.deepEqual(
+    parts.map((p) => p.offset),
+    [0, 37.5, 75],
+  );
+  assert.equal(
+    parts.reduce((sum, p) => sum + p.share, 0),
+    100,
+  );
+  assert.deepEqual(distribution({}), []);
+  assert.equal(percent(null), "Non évalué");
+  assert.equal(percent(100 / 3), "33,3 %");
+  assert.equal(percent(75), "75 %");
+  assert.equal(countAxis(3)[0], 0);
+  assert.ok(countAxis(9).every((t) => Number.isInteger(t)));
+  assert.ok(countAxis(9).at(-1)! >= 9);
+  assert.deepEqual(countAxis(0), [0, 1]);
 });

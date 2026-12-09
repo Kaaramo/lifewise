@@ -1,6 +1,8 @@
-"use client";
+﻿"use client";
 import { metrics } from "../lib/analytics";
+import { percent } from "../lib/chart-data";
 import type { EventView } from "../lib/types";
+import { Icon, type IconName } from "./icon";
 export function Period({
   value,
   onChange,
@@ -10,7 +12,8 @@ export function Period({
 }) {
   return (
     <label className="period">
-      Période{" "}
+      <Icon name="clock" size={16} />
+      <span>Période</span>
       <select value={value} onChange={(e) => onChange(e.target.value)}>
         <option value="all">Toute la démo</option>
         <option value="7">7 jours</option>
@@ -21,77 +24,45 @@ export function Period({
 }
 export function Kpis({ events }: { events: EventView[] }) {
   const m = metrics(events);
+  const cards: {
+    title: string;
+    value: string | number;
+    icon: IconName;
+    detail: string;
+  }[] = [
+    {
+      title: "Alertes émises",
+      value: m.alerts,
+      icon: "bell",
+      detail: "Notifications distinctes de la période",
+    },
+    {
+      title: "Départs détectés",
+      value: m.departures,
+      icon: "departure",
+      detail: "Indices simulés · départs non confirmés",
+    },
+    {
+      title: "Alertes jugées utiles",
+      value: m.rate === null ? "Non évalué" : percent(m.rate),
+      icon: "check",
+      detail: `${m.useful} utile(s) / ${m.evaluated} évaluée(s) · Couverture ${m.coverage === null ? "non applicable" : percent(m.coverage)}`,
+    },
+  ];
   return (
     <div className="kpis">
-      <article>
-        <p>Alertes émises</p>
-        <strong>{m.alerts}</strong>
-        <small>Notifications distinctes de la période</small>
-      </article>
-      <article>
-        <p>Départs détectés</p>
-        <strong>{m.departures}</strong>
-        <small>Indices simulés, pas de départs confirmés</small>
-      </article>
-      <article>
-        <p>Alertes jugées utiles</p>
-        <strong>
-          {m.rate === null ? "Non évalué" : `${Math.round(m.rate)} %`}
-        </strong>
-        <small>
-          {m.useful} utile(s) / {m.evaluated} évaluée(s) · Couverture{" "}
-          {m.coverage === null
-            ? "non applicable"
-            : `${Math.round(m.coverage)} %`}
-        </small>
-      </article>
+      {cards.map((c) => (
+        <article key={c.title}>
+          <div className="kpi-top">
+            <p>{c.title}</p>
+            <span className="icon-tile">
+              <Icon name={c.icon} />
+            </span>
+          </div>
+          <strong>{c.value}</strong>
+          <small>{c.detail}</small>
+        </article>
+      ))}
     </div>
-  );
-}
-export function Bars({
-  title,
-  values,
-  unit,
-  description,
-}: {
-  title: string;
-  values: Record<string, number>;
-  unit: string;
-  description: string;
-}) {
-  const total = Object.values(values).reduce((a, b) => a + b, 0),
-    max = Math.max(1, ...Object.values(values));
-  return (
-    <section className="panel">
-      <div className="section-heading">
-        <h2>{title}</h2>
-        <small>
-          {total} {unit}
-        </small>
-      </div>
-      <p className="muted">{description}</p>
-      {!total ? (
-        <p className="empty">Aucune donnée sur cette période.</p>
-      ) : (
-        <ul className="bars">
-          {Object.entries(values)
-            .sort(([a], [b]) => a.localeCompare(b))
-            .map(([label, count]) => (
-              <li key={label}>
-                <div>
-                  <span>{label}</span>
-                  <b>
-                    {count}{" "}
-                    <small>({Math.round((count / total) * 100)} %)</small>
-                  </b>
-                </div>
-                <div className="track" aria-hidden="true">
-                  <div style={{ width: `${(count / max) * 100}%` }} />
-                </div>
-              </li>
-            ))}
-        </ul>
-      )}
-    </section>
   );
 }
