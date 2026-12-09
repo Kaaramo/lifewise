@@ -39,3 +39,7 @@ models/
 *.sqlite
 .DS_Store
 Thumbs.db
+
+
+
+codex-context

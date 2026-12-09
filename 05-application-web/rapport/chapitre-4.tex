@@ -3,10 +3,38 @@
 
 \section{Réalisation du tableau de bord web}
 
-\aRediger{5 (Application web)}{Présenter les écrans réalisés et l'accès en ligne au projet.}
-
 \subsection{Mise en place du projet web}
+
+Le code est placé dans \texttt{05-application-web/code/}, sans dépôt imbriqué.
+La version livrée utilise Next.js 16.5.1 et React 19.3.1, avec un lockfile npm.
+Le développement a été vérifié sous Node.js 24.14.0 et npm 11.9.0. Les styles
+CSS et les composants sont locaux, sans chargement de police distante.
+Les commandes de lancement et de contrôle figurent dans le README du module.
 
 \subsection{Historique, indicateurs et réglages}
 
+Douze événements synthétiques illustrent plusieurs jours, trois catégories
+d'alertes, des événements sans notification et une observation inconnue.
+Les filtres portent sur la période et le type d'alerte ; le détail sélectionné
+est conservé dans l'URL. Les corrections persistent après rechargement sans
+modifier le résultat original simulé.
+
+L'échantillon initial contient huit alertes distinctes, dont trois jugées utiles
+sur quatre évaluées : le taux synthétique est de 75\,\%, avec une couverture
+de 50\,\%. Il ne s'agit pas d'une mesure de précision du modèle. Les réponses
+de report ou d'ignorance ne sont pas transformées en évaluations d'utilité.
+
+La fréquence et les heures de début et de fin sont validées puis enregistrées.
+Les plages traversant minuit sont explicitement refusées dans cette version.
+Ces préférences ne pilotent aucun capteur réel. La suppression confirmée efface
+uniquement les événements et corrections de simulation, en conservant les
+réglages. Une action distincte permet de recommencer la démonstration.
+
 \subsection{Accès en ligne au projet}
+
+Le build de production et le serveur local ont été exécutés avec succès.
+Une procédure d'installation Node.js et de mise en service derrière un proxy
+HTTPS est fournie dans les documents du module. Aucun serveur distant ni
+domaine autorisé n'est disponible dans cette session : aucune adresse publique
+n'est annoncée. L'accès à un historique réel reste conditionné au contrat,
+à l'authentification et aux autorisations du backend.

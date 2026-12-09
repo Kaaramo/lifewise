@@ -3,8 +3,28 @@
 
 \section{Tests d'usage}
 
-\aRediger{5 (Application web)}{Présenter les tests d'usage du tableau de bord : historique, suppression, réglages.}
-
 \subsection{Protocole des tests d'usage}
 
+Les contrôles portent exclusivement sur les données synthétiques. Des tests
+Node.js vérifient les calculs, les doublons, les périodes vides, le fuseau,
+les corrections, les réglages et la persistance d'un historique effacé.
+Playwright parcourt les quatre écrans sur Chromium desktop et sur un profil
+mobile émulé. Le parcours corrige une observation, recharge, sauvegarde des
+réglages, annule puis confirme une suppression et recharge de nouveau.
+Un second scénario vérifie l'erreur de stockage corrompu sans remplacement
+silencieux des données. Aucun effacement de données réelles n'est exécuté.
+
 \subsection{Résultats}
+
+Le 8 décembre 2026, les six tests Node.js et les quatre tests navigateur
+(deux scénarios sur deux profils) réussissent. Le typage, le lint et le build
+de production se terminent avec un code de sortie nul. Les observations
+originales restent distinctes des corrections ; les réglages persistent ;
+l'historique reste vide après suppression et rechargement.
+
+Des captures réelles des cinq états principaux, sur desktop et mobile, sont
+conservées dans les documents du module. Les tests vérifient le lien d'évitement
+au clavier et le focus initial sur l'annulation du dialogue ; ils ne constituent
+pas une certification d'accessibilité. L'intégration réelle, la validation de
+coordination et le déploiement public ne sont pas vérifiés. Les résultats
+détaillés et les échecs d'outillage corrigés figurent dans la fiche de validation.
