@@ -1,0 +1,4 @@
+model,n_calls,valid_schema_rate,message_quality_rate,justification_quality_rate,both_quality_rate,forbidden_claim_rate,median_wall_ms,p95_wall_ms
+phi4-mini:3.8b-q4_K_M,12,1.0,1.0,1.0,1.0,0.0,665.04,692.73
+qwen3:4b,12,1.0,1.0,1.0,1.0,0.0,797.62,816.35
+ministral-3:3b,12,1.0,0.75,0.5,0.5,0.25,841.39,922.37

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0-prototype",
+  "event_id": "S04",
+  "decision": {
+    "decision": "verification_recommended",
+    "item": "wallet",
+    "message": "Pensez à vérifier votre portefeuille avant de partir.",
+    "reason_code": "NOT_RECOGNIZED",
+    "justification": "Un départ a été détecté et le portefeuille n'a pas été reconnu dans l'image analysée."
+  },
+  "mode": "hybrid",
+  "slm_model": "phi4-mini:3.8b-q4_K_M",
+  "slm_called": true,
+  "slm_accepted": true,
+  "slm_error": null,
+  "slm_wall_ms": 710.26,
+  "notification_simulated": true,
+  "processed_at": "2026-12-03T01:24:23.169416+00:00"
+}

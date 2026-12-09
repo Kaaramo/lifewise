@@ -1,0 +1,16 @@
+% EXTRAIT à intégrer dans le modèle officiel LaTeX sans en modifier la mise en page.
+% Remplacer les [A COMPLETER] après les vrais tests.
+\section{Conception du module Décision et Backend}
+Le module reçoit un contexte simulé de l'équipe Data et des observations de l'équipe Vision. Il utilise une politique de règles pour décider s'il convient d'émettre une invitation à vérifier un objet habituel. La non-détection d'un objet ne constitue pas une preuve d'oubli. Un petit modèle de langage peut fournir une justification, mais sa sortie est vérifiée par la politique déterministe.
+
+\subsection{Comparaison expérimentale des petits modèles de langage}
+Nous avons défini un protocole commun pour Phi, Qwen et Ministral, avec des scénarios simulés, une sortie JSON structurée et une mesure de la latence d'inférence. Les métriques retenues sont l'exactitude de la décision, les fausses alertes par rapport aux résultats attendus, le respect du schéma JSON et les violations des règles critiques. Les premiers scénarios sont synthétiques : ils ne remplacent pas les tests indépendants sur les données annotées par l'équipe Data.
+
+% A COMPLETER après benchmark :
+% Modèle retenu : [A COMPLETER]
+% Exactitude décisionnelle : [A COMPLETER]
+% Taux de validité JSON : [A COMPLETER]
+% Latence médiane : [A COMPLETER]
+
+\subsection{Orchestration simulée}
+Le prototype enchaîne les données de contexte, les observations visuelles, les règles, l'appel optionnel au SLM, le contrôle de la décision et la simulation d'une notification. Cette chaîne peut être exécutée depuis le terminal avec une seule commande. L'API définitive, la persistance SQLite et les notifications physiques constituent des étapes d'intégration ultérieures.
