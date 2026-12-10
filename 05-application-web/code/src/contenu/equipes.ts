@@ -247,7 +247,7 @@ export const sousEquipes: SousEquipe[] = [
       {
         "nom": "Aymane Azaagag",
         "referent": false,
-        "photo": null,
+        "photo": "/medias/membres/aymane-azaagag.webp",
         "branche": "aymane-azaagag",
         "commits": 2,
         "contribution": "Écrit le moteur de règles et ses 22 tests, puis l'API commune FastAPI : notifications ntfy sur le téléphone, rappels et historique SQLite."

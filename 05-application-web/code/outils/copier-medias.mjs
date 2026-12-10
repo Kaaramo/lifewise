@@ -68,6 +68,7 @@ copier(path.join(COORD, 'Rapport', 'LIFEWISE Rapport.pdf'), path.join(SORTIE, 'l
 const CADRAGES = {
   'adila-yassir': [150, 0, 1500],
   'adnane-qassiri': [127, 0, 800],
+  'aymane-azaagag': [100, 0, 580],
   'aymane-hayoun': [295, 77, 330],
   'bachirou-konate': [130, 40, 480],
   'karamo-sylla': [92, 0, 410],
