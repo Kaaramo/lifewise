@@ -27,6 +27,14 @@ export const projet: Projet = {
     },
     {
       groupe: 'presenter',
+      titre: 'Application mobile en ligne',
+      description: 'La version web de l’application, en mode démonstration, à ouvrir au format téléphone.',
+      type: 'Web',
+      icone: 'smartphone',
+      url: 'https://lifewise-application-mobile.vercel.app',
+    },
+    {
+      groupe: 'presenter',
       titre: 'Présentation du projet',
       description: 'Les diapositives de la présentation, sur Canva.',
       type: 'Canva',
