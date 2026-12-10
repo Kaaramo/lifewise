@@ -23,8 +23,8 @@ export const maillons: Maillon[] = [
     nom: 'Analyse VLM',
     produit: 'Objets vus et confiance',
     equipes: [3],
-    taches: ['3.3', '3.4', '3.5'],
-    preuve: 'Trois modèles évalués sur vingt images annotées ; piste YOLO-World.',
+    taches: ['3.2', '3.3', '3.4'],
+    preuve: 'Trois modèles évalués ; YOLO-World retenu et branché dans le pilote du backend.',
   },
   {
     numero: 4,
@@ -48,7 +48,7 @@ export const maillons: Maillon[] = [
     produit: 'Alerte et trois réponses',
     equipes: [6],
     taches: ['6.4', '6.6'],
-    preuve: "Application et notifications prêtes ; branchement à l'API à venir.",
+    preuve: "Application reliée à l'API commune : alertes, réponses, historique.",
   },
   {
     numero: 7,
@@ -56,6 +56,6 @@ export const maillons: Maillon[] = [
     produit: 'Événements dans SQLite',
     equipes: [2, 4, 5],
     taches: ['2.6', '4.7', '5.3'],
-    preuve: "Schéma SQLite et historique écrits ; branchement à l'API à venir.",
+    preuve: "Historique SQLite du backend, lu par les applications à travers l'API.",
   },
 ];

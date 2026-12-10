@@ -331,7 +331,6 @@ code { font-family: var(--barlow); font-weight: 600; font-size: 0.95em; color: v
 .haut-etape .fleche { color: var(--inactif); }
 .pied-etape { display: flex; align-items: center; gap: 7px; margin-top: 8px; }
 .contrat .defile { margin-top: 8px; }
-.note-contrat { margin-top: auto; padding-top: 12px; }
 .technologies ul { list-style: none; margin-top: 8px; }
 .technologies li { display: flex; flex-direction: column; gap: 2px; padding: 11px 0; border-top: 1px solid var(--filet); font-size: 14px; line-height: 19px; }
 .technologies li:first-child { border-top: 0; }
@@ -552,4 +551,31 @@ code { font-family: var(--barlow); font-weight: 600; font-size: 0.95em; color: v
   .cartes { max-height: 520px; }
   .filtres { justify-content: flex-start; }
   .kanban .tuile-tete { flex-wrap: wrap; row-gap: 10px; }
+}
+
+/* Application (10/12) : le lien vers le code rejoint les pilules du parcours, dans l'en-tête. */
+.cote-application { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: flex-end; }
+.lien-code { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid var(--filet); color: var(--texte); font-size: 14px; transition: border-color 160ms; }
+.lien-code:hover { border-color: var(--texte-2); }
+@media (max-width: 1023px) {
+  .tete-ecran .cote:has(.cote-application) { min-width: 0; width: 100%; }
+  .cote-application { justify-content: flex-start; width: 100%; min-width: 0; }
+  .cote-application > .volet { min-width: 0; max-width: 100%; overflow-x: auto; }
+}
+
+/* Équipes (10/12) : organigramme de portraits, sans tâches ni livraisons. */
+.portrait { border-radius: 50%; object-fit: cover; background: var(--filet); flex: none; display: inline-grid; place-items: center;
+  font-family: var(--condense); font-weight: 700; color: var(--texte-2); }
+.portrait.moyen { width: 56px; height: 56px; font-size: 18px; }
+.portrait.grand { width: 108px; height: 108px; font-size: 30px; }
+.organigramme .equipe { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 16px 12px 20px; }
+.organigramme .equipe .surtitre-equipe { font-size: 12px; color: var(--texte-2); letter-spacing: 0.4px; }
+.organigramme .equipe .titre { font-size: 16px; line-height: 21px; font-weight: 600; margin-top: 4px; min-height: 42px; }
+.portraits { list-style: none; display: flex; flex-direction: column; align-items: center; gap: 16px; margin-top: 12px; }
+.portraits li { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.nom-membre { font-size: 14px; line-height: 18px; font-weight: 500; max-width: 150px; }
+@media (max-width: 1023px) {
+  .portrait.grand { width: 84px; height: 84px; }
+  .portraits { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 18px 22px; }
 }

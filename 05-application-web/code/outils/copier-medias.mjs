@@ -60,10 +60,8 @@ const image = execFileSync('ffmpeg', ['-loglevel', 'error', '-ss', '4', '-i', vi
 await webp(image, path.join(SORTIE, 'affiche-video.webp'), 1920);
 
 // Documents.
-copier(path.join(COORD, 'Marque', 'Charte', 'LIFEWISE_Charte_graphique.pdf'), path.join(SORTIE, 'lifewise-charte.pdf'));
-copier(path.join(COORD, 'Marque', 'Logo', 'LIFEWISE_Logo_usage.pdf'), path.join(SORTIE, 'lifewise-logo-usage.pdf'));
 copier(path.join(COORD, 'Équipes', 'LIFEWISE Missions des sous-équipes.pdf'), path.join(SORTIE, 'lifewise-missions.pdf'));
-copier(path.join(COORD, 'Rapport', 'LIFEWISE Rapport (base de travail).pdf'), path.join(SORTIE, 'lifewise-rapport.pdf'));
+copier(path.join(COORD, 'Rapport', 'LIFEWISE Rapport.pdf'), path.join(SORTIE, 'lifewise-rapport.pdf'));
 
 // Photos des membres, si elles ont été déposées dans medias-sources/membres (Prenom_Nom.jpg) : 192 × 192, cadrées.
 // Chaque photo est recadrée sur la tête entière, avec une marge : [gauche, haut, côté] en pixels de l'original.

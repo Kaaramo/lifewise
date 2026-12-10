@@ -74,10 +74,6 @@ export default function Architecture() {
               </tbody>
             </table>
           </div>
-          <p className="secondaire note-contrat">
-            Proposé par la Data le 25/11. Retours en cours : champ <code>status</code> demandé par la Vision, réponse{' '}
-            <code>confirm</code> demandée par le mobile.
-          </p>
         </section>
         <section className="tuile technologies" style={{ gridColumn: '9 / 13' }}>
           <TeteTuile nom="Technologies" />

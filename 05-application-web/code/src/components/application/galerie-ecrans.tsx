@@ -1,6 +1,8 @@
 'use client';
 
-/** Quatre parcours, les écrans en grand ; la visionneuse parcourt les treize écrans dans l'ordre (SPEC §5.7). */
+/** Quatre parcours, les écrans en grand ; la visionneuse parcourt les treize écrans dans l'ordre (SPEC §5.7). Le volet
+ * « État de l'application » est retiré le 10/12 (demande de Karamo) ; le lien vers le code passe dans l'en-tête. */
+import { ArrowUpRight } from 'lucide-react';
 import { useState } from 'react';
 
 import { TeteEcran } from '@/components/instruments';
@@ -20,9 +22,21 @@ export function GalerieEcrans({ ecrans, parcours }: { ecrans: Ecran[]; parcours:
       initiale="quotidien"
       rendu={(cle, pilules) => (
         <>
-          <TeteEcran titre="Application mobile" suite="Treize écrans répartis en quatre parcours, avec un mode démonstration sans serveur." cote={pilules} />
+          <TeteEcran
+            titre="Application mobile"
+            suite="Treize écrans en quatre parcours, reliés à l'API du backend."
+            cote={
+              <div className="cote-application">
+                {pilules}
+                <a className="lien-code" href="https://github.com/Kaaramo/lifewise/tree/karamo-sylla/06-application-mobile/code" target="_blank" rel="noopener noreferrer">
+                  Voir le code
+                  <ArrowUpRight size={14} strokeWidth={1.8} aria-hidden />
+                </a>
+              </div>
+            }
+          />
           <div className="grille scene">
-            <section className="tuile plateau" style={{ gridColumn: '1 / 10' }} aria-label="Écrans du parcours">
+            <section className="tuile plateau" style={{ gridColumn: '1 / 13' }} aria-label="Écrans du parcours">
               {ecrans
                 .filter((e) => e.parcours === cle)
                 .map((e, k) => (
@@ -36,20 +50,6 @@ export function GalerieEcrans({ ecrans, parcours }: { ecrans: Ecran[]; parcours:
                     </figcaption>
                   </figure>
                 ))}
-            </section>
-            <section className="tuile prouve" style={{ gridColumn: '10 / 13' }}>
-              <div className="tuile-tete">
-                <span className="nom-tuile">État de l&apos;application</span>
-              </div>
-              <ul>
-                <li><span className="chiffres gros">148</span><span>tests automatiques, tous passés ; types et linter sans erreur.</span></li>
-                <li><span className="chiffres gros">13</span><span>écrans, ouverts sur un téléphone avec Expo Go.</span></li>
-                <li><span className="chiffres gros">3</span><span>réponses à une alerte : rappeler dans 5 min, je l&apos;ai, ignorer.</span></li>
-              </ul>
-              <p className="secondaire">Le mode démonstration joue le scénario pilote sans serveur, en attendant l&apos;API du backend.</p>
-              <a className="pilule" href="https://github.com/Kaaramo/lifewise/tree/karamo-sylla/06-application-mobile/code" target="_blank" rel="noopener noreferrer" style={{ marginTop: 'auto', alignSelf: 'flex-start' }}>
-                Voir le code
-              </a>
             </section>
           </div>
           <Visionneuse images={images} index={vue} surFermer={() => setVue(null)} surChanger={setVue} />

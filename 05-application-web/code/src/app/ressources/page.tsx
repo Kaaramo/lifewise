@@ -1,4 +1,4 @@
-/** 08 Ressources : chaque livrable, un lien chacun ; la vidéo est le seul lien principal (SPEC §5.9). */
+/** 08 Ressources : deux blocs, Présentation et Développement (retouche du 10/12) ; chaque lien s'ouvre dans un nouvel onglet. */
 import {
   ArrowUpRight,
   Braces,
@@ -6,8 +6,6 @@ import {
   FolderOpen,
   GitBranch,
   NotebookPen,
-  Palette,
-  PenTool,
   Play,
   Presentation,
   Smartphone,
@@ -22,20 +20,17 @@ import type { Ressource } from '@/contenu/schemas';
 const ICONES: Record<Ressource['icone'], LucideIcon> = {
   play: Play,
   presentation: Presentation,
-  palette: Palette,
   'file-text': FileText,
-  users: Users,
   braces: Braces,
+  users: Users,
   'folder-open': FolderOpen,
   github: GitBranch,
   'notebook-pen': NotebookPen,
   smartphone: Smartphone,
-  'pen-tool': PenTool,
 };
 
 const GROUPES = [
   { cle: 'presenter', nom: 'Présentation' },
-  { cle: 'documenter', nom: 'Documentation' },
   { cle: 'construire', nom: 'Développement' },
 ] as const;
 
@@ -45,7 +40,7 @@ export default function Ressources() {
       <TeteEcran titre="Ressources" suite="Accès direct aux livrables du projet, dans leur dernière version." />
       <div className="grille ressources">
         {GROUPES.map((g) => (
-          <section key={g.cle} className="tuile groupe" style={{ gridColumn: 'span 4' }}>
+          <section key={g.cle} className="tuile groupe" style={{ gridColumn: 'span 6' }}>
             <TeteTuile nom={g.nom} />
             <ul>
               {projet.ressources

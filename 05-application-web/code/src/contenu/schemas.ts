@@ -75,11 +75,11 @@ export const livrableSchema = z.strictObject({
 });
 
 export const ressourceSchema = z.strictObject({
-  groupe: z.enum(['presenter', 'documenter', 'construire']),
+  groupe: z.enum(['presenter', 'construire']),
   titre: z.string().min(1),
   description: z.string().min(1),
   type: z.enum(['PDF', 'Canva', 'GitHub', 'Drive', 'Vidéo']),
-  icone: z.enum(['play', 'presentation', 'palette', 'file-text', 'users', 'braces', 'folder-open', 'github', 'notebook-pen', 'smartphone', 'pen-tool']),
+  icone: z.enum(['play', 'presentation', 'file-text', 'users', 'braces', 'folder-open', 'github', 'notebook-pen', 'smartphone']),
   url: z.string().refine((u) => u.startsWith('/') || u.startsWith('https://'), { error: 'Lien interne ou https.' }),
 });
 
