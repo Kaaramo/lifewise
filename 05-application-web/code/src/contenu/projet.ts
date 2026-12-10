@@ -12,7 +12,7 @@ export const projet: Projet = {
     {
       groupe: 'presenter',
       titre: 'Rapport',
-      description: 'Le rapport complet, 67 pages, sur le modèle LaTeX du professeur.',
+      description: 'Le rapport complet, 68 pages, sur le modèle LaTeX du professeur.',
       type: 'PDF',
       icone: 'file-text',
       url: '/medias/lifewise-rapport.pdf',

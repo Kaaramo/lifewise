@@ -36,9 +36,10 @@ vision par ordinateur, le traitement local des données et l'intelligence artifi
 Un boîtier compact recueille des indices issus d'une caméra et de capteurs de mouvement, de porte et de luminosité.
 Ces informations alimentent une chaîne logicielle qui décrit la situation observée, en extrait les éléments
 pertinents, puis déclenche si nécessaire une assistance. Deux modèles d'intelligence artificielle se complètent :
-un modèle vision-langage (VLM) transforme les images en descriptions structurées, et un petit modèle de langage
-(SLM) croise ces descriptions avec les données des capteurs, des règles de fonctionnement et, si l'utilisateur y
-consent, son historique.
+un modèle de vision transforme les images en une liste structurée d'objets vus, et un petit modèle de langage (SLM)
+formule l'assistance à partir de ces objets, des données des capteurs, de règles de fonctionnement et, si
+l'utilisateur y consent, de son historique. Le sujet propose pour la vision un modèle vision-langage (VLM) ; nous en
+avons comparé deux à un détecteur léger avant de choisir.
 
 Le dispositif a aussi une dimension analytique. Les événements et les recommandations sont enregistrés dans une base
 locale SQLite. Un tableau de bord permet à l'utilisateur de consulter son historique, de corriger une observation
@@ -125,8 +126,8 @@ les étapes.
 \subsection{Fonctions retenues pour le prototype}
 
 Le prototype doit réaliser la chaîne suivante, en sept étapes : acquisition par les capteurs, prétraitement,
-analyse visuelle par le VLM, fusion contextuelle, décision par le SLM, notification sur le téléphone, et
-inscription dans l'historique local.
+analyse visuelle, fusion contextuelle, décision, notification sur le téléphone, et inscription dans l'historique
+local.
 
 \subsection{Limites du périmètre}
 
@@ -179,8 +180,8 @@ tableau~\ref{tab:modules} résume ce que chacun doit faire.
 
 \subsection{Indicateurs de performance}
 
-Le sujet définit sept dimensions d'évaluation (tableau~\ref{tab:kpi}). Les seuils de réussite seront fixés après
-les premiers essais, en fonction du matériel et des jeux de test.
+Le sujet définit sept dimensions d'évaluation (tableau~\ref{tab:kpi}). Le chapitre~5 rend compte de chacune, sur
+les jeux d'essai qu'il décrit.
 
 \begin{table}[H]
   \centering
@@ -282,8 +283,8 @@ chaque remise, complète le dispositif.
 \subsection{Planification}
 
 Le sujet prévoyait quatre mois. Nous en gardons la logique, logiciel sur données simulées d'abord et matériel en
-parallèle, sur cinq semaines de développement (figure~\ref{fig:gantt}). Les dates sont proposées dans l'attente
-de la date de rendu fixée par l'encadrant.
+parallèle, sur cinq semaines de développement (figure~\ref{fig:gantt}). Le rapport est remis en S3 ; la démonstration
+et les mesures sur le banc matériel accompagnent la présentation finale.
 
 \begin{figure}[H]
   \centering
