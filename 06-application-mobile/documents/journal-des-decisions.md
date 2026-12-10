@@ -83,3 +83,10 @@ changements d'heure légale.
 | Une correction ne porte que sur un objet que la vision a vu ; les autres sont écartées, l'erreur ne remonte que si aucune ne passe | Le backend répond 404 sur un objet sans observation ; à proposer à la sous-équipe 4 |
 | La liaison vérifie seulement que le backend répond ; question, envoi d'image et laboratoire vision répondent « indisponible » | Le backend n'a pas encore de liaison par code ni ces routes |
 | Un test d'intégration (`__tests__/api-backend-reel.test.ts`) fait tout le parcours contre un vrai backend, ignoré sans `LIFEWISE_BACKEND_URL` | Preuve de bout en bout, sans dépendre d'un serveur pour la suite courante |
+
+## 10/12/2026 : version web en ligne
+
+| Décision | Motif |
+|---|---|
+| La version web de l'application est publiée sur Vercel en mode démonstration (`EXPO_PUBLIC_MODE_DEMO=1` à la construction), projet `lifewise-application-mobile`, racine `06-application-mobile/code`, branche `karamo-sylla` | Demande de Karamo du 10/12 ; une page publique ne peut pas joindre le backend, qui tourne sur un ordinateur du réseau local |
+| `vercel.json` renvoie toutes les routes vers `index.html` | Export web en page unique (`web.output` = « single ») : une route ouverte directement doit charger l'application |
