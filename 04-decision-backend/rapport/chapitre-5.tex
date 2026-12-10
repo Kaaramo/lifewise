@@ -1,10 +1,38 @@
 % Sous-équipe 4 : Décision et backend. Section du chapitre 5, appelée par rapport/main chapters.
-% Retirer l'encadré \aRediger une fois la section écrite.
 
 \section{Évaluation des décisions}
 
-\aRediger{4 (Décision et backend)}{Présenter le taux de décisions correctes, les fausses alertes et la latence mesurée.}
-
 \subsection{Décisions correctes et fausses alertes}
 
+Les essais S2 comparent d'abord les modèles sur 18 scénarios synthétiques répétés
+trois fois. Dans cette configuration, le rappel des alertes attendues est nul pour
+les trois modèles. L'essai hybride évalue ensuite la rédaction sur quatre
+scénarios d'alerte répétés trois fois par modèle.
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabularx}{\linewidth}{Xrr}
+    \toprule
+    Modèle & Textes conformes & Latence médiane (ms) \\
+    \midrule
+    Phi-4 Mini & 100\,\% & 665,04 \\
+    Qwen3 4B & 100\,\% & 797,62 \\
+    Ministral 3B & 50\,\% & 841,39 \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Conformité heuristique et temps de rédaction des alertes en S2}
+\end{table}
+
+Le rejeu local sur l'API a produit 18 décisions attendues sur 18 et zéro fausse
+alerte. Les scénarios synthétiques vérifient le comportement de référence.
+L'évaluation finale demande des captures annotées indépendantes avec des départs,
+des contre-exemples et des objets difficiles à reconnaître.
+
 \subsection{Latence de bout en bout}
+
+Le protocole S4 enregistre les étapes de prétraitement, de Vision et de réponse de
+l'API. La latence de bout en bout est calculée à partir de l'heure de la capture
+et de la réception observée sur le téléphone. Le tableau donne le nombre de décisions
+correctes, le nombre de fausses alertes et les quantiles des latences disponibles.
+Les mesures sur le montage retenu seront renseignées après les essais physiques.

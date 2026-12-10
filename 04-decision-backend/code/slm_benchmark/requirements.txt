@@ -1,0 +1,2 @@
+# Projet S2 sans dépendances Python externes : Python >= 3.10.
+# Ollama est requis uniquement pour les expériences SLM réelles.

@@ -1,14 +1,32 @@
 % Sous-équipe 4 : Décision et backend. Section du chapitre 4, appelée par rapport/main chapters.
-% Retirer l'encadré \aRediger une fois la section écrite.
 
 \section{Réalisation du moteur de décision et du backend}
 
-\aRediger{4 (Décision et backend)}{Présenter les règles codées, le module de décision, le service et l'API.}
-
 \subsection{Les règles de validation}
+
+Le backend prend en compte l'ouverture de la porte ou la détection de mouvement.
+Lorsque ces mesures sont absentes, le départ reste indéterminé. La qualité issue du
+prétraitement commande l'utilisation de l'image. Les réglages de collecte, de plage
+horaire et d'espacement des alertes s'appliquent avant l'envoi au téléphone.
 
 \subsection{Le module de décision}
 
+Pour chaque événement, le module enregistre son état, le motif et sa justification.
+Lorsqu'il conseille une vérification, il produit une invitation telle que
+« Pensez à vérifier votre portefeuille avant de partir. » Le service Ollama peut
+reformuler cette invitation après vérification de la réponse.
+
 \subsection{Le service qui enchaîne les modules}
 
+Le programme pilote reçoit une image, un contexte et une source de capture. Il
+utilise le prétraitement publié par l'équipe Data, puis appelle Vision sur l'image
+retenue. Un adaptateur permet d'utiliser YOLO-World ou un programme Vision qui
+émet les détections en JSON. L'image de travail est supprimée à la fin du traitement.
+
 \subsection{L'API et la notification}
+
+Le service FastAPI présente son contrat dans Swagger. Le canal ntfy envoie la
+notification et permet les actions « Ignorer » et « Rappeler dans 5 min ».
+Le serveur enregistre les réponses dans SQLite et vérifie périodiquement les
+rappels à échéance. Une vue de lecture expose les observations et les réponses
+au format proposé par Data.
