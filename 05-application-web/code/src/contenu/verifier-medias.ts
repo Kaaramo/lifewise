@@ -1,6 +1,7 @@
 /**
- * Vérifie au chargement, côté serveur, que chaque média cité par le contenu existe dans `public/` (SPEC §9). La vidéo
- * est exclue : elle n'entre pas dans Git et le lecteur dit quoi faire si elle manque.
+ * Vérifie au chargement, côté serveur, que chaque média cité par le contenu existe dans `public/` (SPEC §9). Depuis le
+ * 10/12, photos et vidéo sont dans le dépôt pour le déploiement ; la vidéo reste exclue de la vérification, le lecteur
+ * dit quoi faire si elle manque.
  */
 import { existsSync } from 'node:fs';
 import path from 'node:path';
