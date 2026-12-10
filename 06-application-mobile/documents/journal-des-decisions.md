@@ -71,3 +71,15 @@ changements d'heure légale.
 | Sans mouvement (réglage d'accessibilité) : logo posé d'emblée, simple fondu | Aucun déplacement pour qui l'a demandé |
 | Expo Go affiche d'abord son propre écran (l'icône sur fond blanc) | Limite d'Expo Go depuis le SDK 52 ; l'écran natif noir ne se voit que dans une build de l'application |
 
+
+## 10/12/2026 : branchement sur l'API commune du backend
+
+| Décision | Motif |
+|---|---|
+| L'application parle par défaut à l'API commune de la sous-équipe 4 (`src/lib/api/backend.ts`) ; le client du serveur imaginé par la SPEC reste disponible avec `extra.api` = « spec » | Le backend réel existe depuis le 09/12 avec d'autres routes et d'autres formes ; l'adaptateur les traduit vers les formes de l'application, validées par Zod |
+| Alertes lues sur `/alerts?status=pending`, réponses envoyées sur `/responses` au format `user.response` 0.1.0, historique reconstruit jour par jour depuis `/history`, corrections sur `/history/{event_id}/corrections`, réglages sur `/settings` | Routes documentées dans `04-decision-backend/documents/api_commune_s3.md` |
+| « Je l'ai » (`confirm`) part comme `ignore` | Le backend ne connaît que `remind_5min` et `ignore` ; à proposer à la sous-équipe 4 |
+| Le backend n'a qu'un interrupteur de collecte (`collection_active` est un alias de `collection_enabled`) : le téléphone retient l'arrêt, la fin de pause, les jours de la plage, la conservation et le détail des consentements ; le backend reçoit « ouverte » ou « fermée » | Écart constaté en faisant tourner le vrai backend : une pause revenait comme un arrêt |
+| Une correction ne porte que sur un objet que la vision a vu ; les autres sont écartées, l'erreur ne remonte que si aucune ne passe | Le backend répond 404 sur un objet sans observation ; à proposer à la sous-équipe 4 |
+| La liaison vérifie seulement que le backend répond ; question, envoi d'image et laboratoire vision répondent « indisponible » | Le backend n'a pas encore de liaison par code ni ces routes |
+| Un test d'intégration (`__tests__/api-backend-reel.test.ts`) fait tout le parcours contre un vrai backend, ignoré sans `LIFEWISE_BACKEND_URL` | Preuve de bout en bout, sans dépendre d'un serveur pour la suite courante |

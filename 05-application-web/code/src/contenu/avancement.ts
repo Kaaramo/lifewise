@@ -4,6 +4,8 @@ import type { Avancee, Livrable } from './schemas';
 const GITHUB = 'https://github.com/Kaaramo/lifewise';
 
 export const avancees: Avancee[] = [
+  { date: '2026-12-10', personne: 'Karamo', quoi: 'Application mobile reliée à l’API commune : alertes, réponses, historique, corrections et réglages.', lien: { libelle: 'Voir', url: `${GITHUB}/tree/karamo-sylla/06-application-mobile` } },
+  { date: '2026-12-10', personne: 'Adila', quoi: "Matériel récupéré et inventorié avec Mohamed, montage du boîtier lancé." },
   { date: '2026-12-10', personne: 'Adnane', quoi: 'Contrat intégré au backend et mesure du scénario pilote prête.', lien: { libelle: 'Voir', url: `${GITHUB}/tree/adnane-qassiri/04-decision-backend` } },
   { date: '2026-12-10', personne: 'Karamo', quoi: 'Tableau de bord du projet.', lien: { libelle: 'Voir', url: `${GITHUB}/tree/karamo-sylla/05-application-web` } },
   { date: '2026-12-09', personne: 'Aymane A.', quoi: 'API commune, notifications sur le téléphone et historique SQLite.', lien: { libelle: 'Voir', url: `${GITHUB}/tree/aymane-azaagag/04-decision-backend` } },
@@ -20,13 +22,13 @@ export const avancees: Avancee[] = [
 export const livrables: Livrable[] = [
   { nom: "Contrat d'interface JSON", equipe: 'Data', echeance: 'S1', etat: 'fait' },
   { nom: 'Jeu de scénarios annotés', equipe: 'Data', echeance: 'S1', etat: 'fait' },
-  { nom: 'Choix de la caméra', equipe: 'IoT et matériel', echeance: 'S1', etat: 'a_confirmer' },
+  { nom: 'Choix de la caméra', equipe: 'IoT et matériel', echeance: 'S1', etat: 'en_cours' },
   { nom: 'Guide du projet, version 1', equipe: 'Coordination', echeance: 'S1', etat: 'fait' },
   { nom: 'Choix du modèle de vision', equipe: 'Vision', echeance: 'S2', etat: 'fait' },
   { nom: 'Chaîne complète sur ordinateur', equipe: 'Décision et backend', echeance: 'S2', etat: 'fait' },
   { nom: 'API documentée', equipe: 'Décision et backend', echeance: 'S2, puis S3', etat: 'fait' },
   { nom: 'Chaîne sur le Raspberry Pi', equipe: 'IoT et Vision', echeance: 'S3', etat: 'en_cours' },
-  { nom: 'Application mobile reliée', equipe: 'Application mobile', echeance: 'S3', etat: 'en_cours' },
+  { nom: 'Application mobile reliée', equipe: 'Application mobile', echeance: 'S3', etat: 'fait' },
   { nom: 'Tableau de bord web', equipe: 'Application web', echeance: 'S3 à S4', etat: 'fait' },
   { nom: 'Démonstration filmée du scénario pilote', equipe: 'Coordination', echeance: 'S4', etat: 'a_faire' },
   { nom: 'Rapport LaTeX et guide final', equipe: 'Toutes', echeance: 'Fin', etat: 'en_cours' },
@@ -39,7 +41,7 @@ export const difficultes = [
 ];
 
 export const prochainesEtapes = [
-  "Brancher l'application mobile et l'application web sur l'API commune.",
+  "Brancher l'application web sur l'API commune et essayer l'application mobile sur le téléphone avec le backend.",
   "Mesurer la chaîne sur le Raspberry Pi avec l'équipe IoT.",
   'Filmer la démonstration du scénario pilote.',
   'Réunir les branches dans main.',

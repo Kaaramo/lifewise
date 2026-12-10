@@ -1,6 +1,10 @@
-/** Choix de l'implémentation : démonstration en mémoire ou serveur local (SPEC §16, `extra.modeDemo`). */
+/**
+ * Choix de l'implémentation (SPEC §16) : démonstration en mémoire (`extra.modeDemo`), API commune du backend (par
+ * défaut), ou client du serveur décrit par la SPEC (`extra.api` = « spec »), gardé pour ses routes à venir.
+ */
 import Constants from 'expo-constants';
 
+import { creerApiBackend } from './backend';
 import { creerApiDemo } from './demo';
 import { creerApiHttp } from './http';
 import type { ApiLifewise } from './types';
@@ -11,6 +15,7 @@ export type { ApiLifewise, CodeErreurApi, ResultatImage } from './types';
 
 interface Extra {
   modeDemo?: boolean;
+  api?: 'backend' | 'spec';
   serveurParDefaut?: string;
   detectionMouvement?: boolean;
   BLUETOOTH_LIAISON?: boolean;
@@ -27,7 +32,7 @@ export function modeDemo(): boolean {
 let instance: ApiLifewise | null = null;
 
 export function api(): ApiLifewise {
-  if (!instance) instance = modeDemo() ? creerApiDemo() : creerApiHttp();
+  if (!instance) instance = modeDemo() ? creerApiDemo() : extra().api === 'spec' ? creerApiHttp() : creerApiBackend();
   return instance;
 }
 

@@ -7,7 +7,7 @@ export const sousEquipes: SousEquipe[] = [
     "nom": "IoT et matériel",
     "nomCourt": "IoT et matériel",
     "mission": "Monter le banc d'essai qui voit l'utilisateur partir : un Raspberry Pi, une caméra et des capteurs qui produisent des mesures et des images horodatées.",
-    "derniereLivraison": "Montage présenté à la remise.",
+    "derniereLivraison": "Matériel récupéré et inventorié, montage en cours.",
     "membres": [
       {
         "nom": "Adila Yassir",
@@ -15,7 +15,7 @@ export const sousEquipes: SousEquipe[] = [
         "photo": "/medias/membres/adila-yassir.webp",
         "branche": "adila-yassir",
         "commits": null,
-        "contribution": "Contribution présentée en séance."
+        "contribution": "Récupéré le matériel au bureau du professeur, l'a inventorié et a lancé le montage du boîtier : Raspberry Pi, caméra et capteurs."
       },
       {
         "nom": "Mohamed Channa",
@@ -23,7 +23,7 @@ export const sousEquipes: SousEquipe[] = [
         "photo": "/medias/membres/mohamed-channa.webp",
         "branche": "mohamed-channa",
         "commits": null,
-        "contribution": "Contribution présentée en séance."
+        "contribution": "Récupéré le matériel au bureau du professeur, l'a inventorié et a lancé le montage du boîtier : Raspberry Pi, caméra et capteurs."
       }
     ],
     "taches": [
@@ -31,19 +31,19 @@ export const sousEquipes: SousEquipe[] = [
         "numero": "1.1",
         "libelle": "Récupérer le matériel au bureau du professeur et l'inventorier",
         "semaine": "S1",
-        "etat": "a_confirmer"
+        "etat": "fait"
       },
       {
         "numero": "1.2",
         "libelle": "Définir les caractéristiques de la nouvelle caméra, la choisir, étudier son branchement au Raspberry Pi",
         "semaine": "S1",
-        "etat": "a_confirmer"
+        "etat": "en_cours"
       },
       {
         "numero": "1.3",
         "libelle": "Installer le Raspberry Pi : système, Python, accès réseau, accès à distance",
         "semaine": "S2",
-        "etat": "a_confirmer"
+        "etat": "en_cours"
       },
       {
         "numero": "1.4",
@@ -372,7 +372,7 @@ export const sousEquipes: SousEquipe[] = [
     "nom": "Application mobile et coordination",
     "nomCourt": "Application mobile",
     "mission": "Porter l'alerte jusqu'à la main de l'utilisateur, et faire tenir la chaîne entière jusqu'à la démonstration.",
-    "derniereLivraison": "Tableau de bord du projet, 10 déc.",
+    "derniereLivraison": "Application reliée à l'API commune, 10 déc.",
     "membres": [
       {
         "nom": "Karamo Sylla",
@@ -380,7 +380,7 @@ export const sousEquipes: SousEquipe[] = [
         "photo": "/medias/membres/karamo-sylla.webp",
         "branche": "karamo-sylla",
         "commits": 32,
-        "contribution": "Écrit l'application mobile et ce tableau de bord ; coordonné les équipes, monté le dépôt, le guide, le rapport, la charte et la vidéo."
+        "contribution": "Écrit l'application mobile, l'a reliée à l'API commune et écrit ce tableau de bord ; coordonné les équipes, monté le dépôt, le guide, le rapport, la charte et la vidéo."
       }
     ],
     "taches": [
@@ -418,7 +418,7 @@ export const sousEquipes: SousEquipe[] = [
         "numero": "6.6",
         "libelle": "Relier la notification et les réponses à l'API",
         "semaine": "S3",
-        "etat": "en_cours"
+        "etat": "fait"
       },
       {
         "numero": "6.7",

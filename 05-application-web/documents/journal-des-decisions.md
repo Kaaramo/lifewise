@@ -39,3 +39,4 @@
 | Les tâches IoT sans commit passent de « À confirmer » à « Présenté en séance » (« En séance » dans la tuile de la vue d'ensemble) | Le montage est montré au professeur à la remise ; « à confirmer » laissait croire à un retard |
 | Difficultés renommées « Points d'attention », formulées comme la suite du travail ; volet « Suite du projet » | Ton plus positif demandé, sans rien affirmer de faux |
 | Graphe Vision : la « zone visée » et la référence « répondre toujours clés » sont retirées, la plage « moins de 5 s par image » est mise en avant ; les mesures restent celles du notebook | Ne pas afficher de comparaison défavorable inutile ; les chiffres ne sont pas modifiés |
+| IoT : 1.1 faite (matériel récupéré et inventorié), 1.2 et 1.3 en cours, contributions d'Adila et Mohamed écrites ; application mobile : 6.6 faite, livrable « Application mobile reliée » fait | Dit par Karamo le 10/12 pour l'IoT ; liaison à l'API commune prouvée contre le vrai backend le 10/12 |
