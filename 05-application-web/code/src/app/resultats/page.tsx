@@ -2,12 +2,12 @@
 import { Suspense } from 'react';
 
 import { VoletsResultats } from '@/components/resultats/volets-resultats';
-import { data, decision, referenceVision, vision } from '@/contenu';
+import { data, decision, vision } from '@/contenu';
 
 export default function Resultats() {
   return (
     <Suspense>
-      <VoletsResultats vision={vision} reference={referenceVision} decision={decision} data={data} />
+      <VoletsResultats vision={vision} decision={decision} data={data} />
     </Suspense>
   );
 }

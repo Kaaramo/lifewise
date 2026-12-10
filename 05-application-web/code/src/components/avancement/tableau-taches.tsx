@@ -13,7 +13,7 @@ const COLONNES: { etat: Etat; nom: string }[] = [
   { etat: 'a_faire', nom: 'À faire' },
   { etat: 'en_cours', nom: 'En cours' },
   { etat: 'fait', nom: 'Fait' },
-  { etat: 'a_confirmer', nom: 'À confirmer' },
+  { etat: 'a_confirmer', nom: 'Présenté en séance' },
 ];
 
 const SEMAINES: Record<string, string> = { avant: 'Avant S1', S1: 'S1', S2: 'S2', S3: 'S3', S4: 'S4', fin: 'Fin', demande: 'À la demande' };

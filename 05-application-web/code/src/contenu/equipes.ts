@@ -1,4 +1,4 @@
-/** Sous-équipes, membres et tâches (fiches de mission du 21/11 ; états relevés le 07/12, à confirmer par Karamo). */
+/** Sous-équipes, membres et tâches (fiches de mission du 21/11 ; états relevés sur les branches le 10/12). */
 import type { SousEquipe } from './schemas';
 
 export const sousEquipes: SousEquipe[] = [
@@ -82,15 +82,15 @@ export const sousEquipes: SousEquipe[] = [
     "nom": "Data",
     "nomCourt": "Data",
     "mission": "Fixer le langage commun de la chaîne et fournir les données sur lesquelles chaque maillon se prouve : contrat d'interface, prétraitement, scénarios annotés, base de l'historique.",
-    "derniereLivraison": "Contexte et historique SQLite, 2 déc.",
+    "derniereLivraison": "Politique de conservation et rapport, 7 déc.",
     "membres": [
       {
         "nom": "Michel Sagesse Kolie",
         "referent": true,
         "photo": "/medias/membres/michel-sagesse-kolie.webp",
         "branche": "michel-sagesse-kolie",
-        "commits": 2,
-        "contribution": "Écrit le prétraitement des images et ses tests ; constitué le jeu de photos de scénarios et l'agenda simulé de 69 rendez-vous."
+        "commits": 3,
+        "contribution": "Écrit le prétraitement des images et ses tests, constitué le jeu de 157 images annotées et l'agenda simulé de 69 rendez-vous, rédigé la politique de conservation et de consentement."
       },
       {
         "nom": "Zakaria Tahiri",
@@ -114,13 +114,13 @@ export const sousEquipes: SousEquipe[] = [
         "numero": "2.1",
         "libelle": "Écrire le contrat d'interface JSON avec un représentant de chaque sous-équipe, source de chaque image comprise",
         "semaine": "S1",
-        "etat": "en_cours"
+        "etat": "fait"
       },
       {
         "numero": "2.2",
         "libelle": "Constituer le jeu de scénarios : départs avec et sans téléphone, clés, portefeuille, pris avec plusieurs caméras, annotés",
         "semaine": "S1",
-        "etat": "en_cours"
+        "etat": "fait"
       },
       {
         "numero": "2.3",
@@ -150,13 +150,13 @@ export const sousEquipes: SousEquipe[] = [
         "numero": "2.7",
         "libelle": "Écrire la politique de conservation et de consentement : activation, suspension, suppression",
         "semaine": "S3",
-        "etat": "a_faire"
+        "etat": "fait"
       },
       {
         "numero": "2.8",
         "libelle": "Fournir la vérité terrain pour les mesures finales",
         "semaine": "S4",
-        "etat": "a_faire"
+        "etat": "en_cours"
       }
     ]
   },
@@ -165,7 +165,7 @@ export const sousEquipes: SousEquipe[] = [
     "nom": "Vision (VLM)",
     "nomCourt": "Vision (VLM)",
     "mission": "Dire, pour chaque image de départ, quels objets sont vus et avec quelle confiance.",
-    "derniereLivraison": "Évaluation de trois modèles, 3 déc.",
+    "derniereLivraison": "Choix de YOLO-World, 3 déc.",
     "membres": [
       {
         "nom": "Bachirou Konate",
@@ -207,13 +207,13 @@ export const sousEquipes: SousEquipe[] = [
         "numero": "3.4",
         "libelle": "Choisir le modèle sur la qualité, la mémoire, la latence et la licence",
         "semaine": "S2",
-        "etat": "en_cours"
+        "etat": "fait"
       },
       {
         "numero": "3.5",
         "libelle": "Faire tourner le modèle retenu sur les deux montages : téléphone et ordinateur, Raspberry Pi en local (quantifié si nécessaire)",
         "semaine": "S3",
-        "etat": "a_faire"
+        "etat": "en_cours"
       },
       {
         "numero": "3.6",
@@ -225,7 +225,7 @@ export const sousEquipes: SousEquipe[] = [
         "numero": "3.7",
         "libelle": "Documenter les limites du champ visuel et les erreurs de reconnaissance",
         "semaine": "S4",
-        "etat": "a_faire"
+        "etat": "en_cours"
       }
     ]
   },
@@ -234,23 +234,23 @@ export const sousEquipes: SousEquipe[] = [
     "nom": "Décision et backend",
     "nomCourt": "Décision et backend",
     "mission": "Transformer ce qui est vu et ce qui est connu en une décision justifiée, puis la rendre accessible aux deux applications.",
-    "derniereLivraison": "Comparatif de trois petits modèles, 3 déc.",
+    "derniereLivraison": "API commune et notifications, 10 déc.",
     "membres": [
       {
         "nom": "Adnane Qassiri",
         "referent": true,
         "photo": "/medias/membres/adnane-qassiri.webp",
         "branche": "adnane-qassiri",
-        "commits": 1,
-        "contribution": "Comparé Phi-4 Mini, Qwen3 4B et Ministral 3B, écrit le pipeline hybride règles et modèle, le bilan S2 et une proposition d'API."
+        "commits": 2,
+        "contribution": "Comparé Phi-4 Mini, Qwen3 4B et Ministral 3B, écrit le pipeline hybride règles et modèle, intégré le contrat d'interface et l'outil de mesure du scénario pilote."
       },
       {
         "nom": "Aymane Azaagag",
         "referent": false,
         "photo": null,
         "branche": "aymane-azaagag",
-        "commits": 1,
-        "contribution": "Écrit le moteur de règles du scénario pilote et ses 22 tests."
+        "commits": 2,
+        "contribution": "Écrit le moteur de règles et ses 22 tests, puis l'API commune FastAPI : notifications ntfy sur le téléphone, rappels et historique SQLite."
       }
     ],
     "taches": [
@@ -276,31 +276,31 @@ export const sousEquipes: SousEquipe[] = [
         "numero": "4.4",
         "libelle": "Écrire le service qui enchaîne les modules, de l'image à la décision",
         "semaine": "S2",
-        "etat": "en_cours"
+        "etat": "fait"
       },
       {
         "numero": "4.5",
         "libelle": "Publier l'API commune : notifications, réponses (rappeler dans 5 min, ignorer), historique, réglages",
         "semaine": "S3",
-        "etat": "a_faire"
+        "etat": "fait"
       },
       {
         "numero": "4.6",
         "libelle": "Choisir avec le mobile le mode d'envoi de la notification, puis le mettre en place",
         "semaine": "S3",
-        "etat": "a_faire"
+        "etat": "fait"
       },
       {
         "numero": "4.7",
         "libelle": "Inscrire chaque événement et la réponse de l'utilisateur dans SQLite",
         "semaine": "S3",
-        "etat": "a_faire"
+        "etat": "fait"
       },
       {
         "numero": "4.8",
         "libelle": "Mesurer décisions correctes, fausses alertes et latence de bout en bout",
         "semaine": "S4",
-        "etat": "a_faire"
+        "etat": "en_cours"
       }
     ]
   },
@@ -309,15 +309,15 @@ export const sousEquipes: SousEquipe[] = [
     "nom": "Application web",
     "nomCourt": "Application web",
     "mission": "Donner à l'utilisateur un tableau de bord web où il consulte son historique, comprend ses indicateurs et règle son assistant.",
-    "derniereLivraison": "Contribution présentée en séance.",
+    "derniereLivraison": "Application web de l'utilisateur, 9 déc.",
     "membres": [
       {
         "nom": "Saïd Jadli",
         "referent": true,
         "photo": "/medias/membres/said-jadli.webp",
         "branche": "said-jadli",
-        "commits": null,
-        "contribution": "Contribution présentée en séance."
+        "commits": 2,
+        "contribution": "Écrit l'application web de l'utilisateur : historique avec correction, indicateurs, réglages et suppression, testée sur ordinateur et sur téléphone."
       },
       {
         "nom": "Aymane Hayoun",
@@ -333,37 +333,37 @@ export const sousEquipes: SousEquipe[] = [
         "numero": "5.1",
         "libelle": "Maquetter les écrans dans la charte LIFEWISE : historique, indicateurs, réglages",
         "semaine": "S1",
-        "etat": "en_cours"
+        "etat": "fait"
       },
       {
         "numero": "5.2",
         "libelle": "Mettre en place le projet web et le relier à l'API, sur données simulées d'abord",
         "semaine": "S2",
-        "etat": "a_faire"
+        "etat": "en_cours"
       },
       {
         "numero": "5.3",
         "libelle": "Écrire l'historique consultable, avec correction d'une observation",
         "semaine": "S3",
-        "etat": "a_faire"
+        "etat": "fait"
       },
       {
         "numero": "5.4",
         "libelle": "Écrire les indicateurs du sujet : types d'alertes, routines, taux d'alertes jugées utiles",
         "semaine": "S3",
-        "etat": "a_faire"
+        "etat": "fait"
       },
       {
         "numero": "5.5",
         "libelle": "Écrire les réglages : fréquence des alertes, plages de fonctionnement, suppression de l'historique",
         "semaine": "S4",
-        "etat": "a_faire"
+        "etat": "fait"
       },
       {
         "numero": "5.6",
         "libelle": "Préparer l'accès au projet en ligne via un serveur",
         "semaine": "S4",
-        "etat": "a_faire"
+        "etat": "en_cours"
       }
     ]
   },
@@ -372,14 +372,14 @@ export const sousEquipes: SousEquipe[] = [
     "nom": "Application mobile et coordination",
     "nomCourt": "Application mobile",
     "mission": "Porter l'alerte jusqu'à la main de l'utilisateur, et faire tenir la chaîne entière jusqu'à la démonstration.",
-    "derniereLivraison": "Application et coordination, 6 déc.",
+    "derniereLivraison": "Tableau de bord du projet, 10 déc.",
     "membres": [
       {
         "nom": "Karamo Sylla",
         "referent": true,
         "photo": "/medias/membres/karamo-sylla.webp",
         "branche": "karamo-sylla",
-        "commits": 26,
+        "commits": 32,
         "contribution": "Écrit l'application mobile et ce tableau de bord ; coordonné les équipes, monté le dépôt, le guide, le rapport, la charte et la vidéo."
       }
     ],
@@ -400,7 +400,7 @@ export const sousEquipes: SousEquipe[] = [
         "numero": "6.3",
         "libelle": "Remettre au professeur la première version du guide PPT",
         "semaine": "S1",
-        "etat": "en_cours"
+        "etat": "fait"
       },
       {
         "numero": "6.4",
@@ -424,7 +424,7 @@ export const sousEquipes: SousEquipe[] = [
         "numero": "6.7",
         "libelle": "Intégrer la chaîne de bout en bout et conduire la démonstration du scénario pilote",
         "semaine": "S4",
-        "etat": "a_faire"
+        "etat": "en_cours"
       },
       {
         "numero": "6.8",

@@ -83,12 +83,12 @@ export function etatMaillon(m: Maillon): Etat {
 /** « 3 sur 7 », ou « À confirmer » quand toutes les tâches attendent leur point d'équipe. */
 export function libelleEquipe(e: SousEquipe): string {
   const { faites, total } = compterTaches(e.taches);
-  return e.taches.every((t) => t.etat === 'a_confirmer') ? 'À confirmer' : `${faites} sur ${total}`;
+  return e.taches.every((t) => t.etat === 'a_confirmer') ? 'En séance' : `${faites} sur ${total}`;
 }
 
 export const LIBELLES_ETAT: Record<Etat, string> = {
   fait: 'Fait',
   en_cours: 'En cours',
   a_faire: 'À faire',
-  a_confirmer: 'À confirmer',
+  a_confirmer: 'Présenté en séance',
 };

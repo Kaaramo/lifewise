@@ -34,14 +34,14 @@ function Externe({ href, children }: { href: string; children: ReactNode }) {
   );
 }
 
-function Vision({ modeles, reference }: { modeles: ModeleVision[]; reference: number }) {
+function Vision({ modeles }: { modeles: ModeleVision[] }) {
   const [figure, setFigure] = useState<number | null>(null);
   return (
     <div className="grille mesures">
       <section className="tuile graphe" style={{ gridColumn: '1 / 8', gridRow: '1 / 3' }}>
         <TeteTuile nom="Justesse contre temps" droite={<Externe href="https://github.com/Kaaramo/lifewise/tree/bachirou-konate/03-vision/code">Notebook d&apos;évaluation</Externe>} />
-        <p className="grand-constat">Aucun des trois modèles n&apos;atteint la zone visée : F1 de 0,7 ou plus en moins de 5 s.</p>
-        <NuageVision modeles={modeles} largeur={760} hauteur={520} reference={reference} />
+        <p className="grand-constat">LLaVA 7B reconnaît le mieux les objets ; YOLO‑World est le seul à répondre en moins de 5 s par image.</p>
+        <NuageVision modeles={modeles} largeur={760} hauteur={520} />
         <p className="secondaire pied-graphe">
           F1 en ordonnée, temps médian par image en abscisse (échelle logarithmique), sur vingt images annotées à la
           main. Mesures sur un processeur i5 de 8e génération, sans carte graphique.
@@ -73,7 +73,7 @@ function Vision({ modeles, reference }: { modeles: ModeleVision[]; reference: nu
         <TeteTuile nom="Conclusions de l'équipe" />
         <ol>
           <li>LLaVA voit le mieux, mais met plus d&apos;une minute par image.</li>
-          <li>{'YOLO‑World tient la limite de 5 s, mais rate presque toujours les clés et le portefeuille.'}</li>
+          <li>{"YOLO‑World répond en une demi-seconde et invente le moins d'objets ; les clés et le portefeuille sont à renforcer."}</li>
           <li>{'Piste retenue : YOLO‑World, à améliorer sur ces deux objets, puis à mesurer sur le Raspberry Pi.'}</li>
         </ol>
         <button className="pilule" style={{ marginTop: 'auto', alignSelf: 'flex-start' }} onClick={() => setFigure(0)}>
@@ -171,7 +171,7 @@ function DataVolet({ data }: { data: Data }) {
   );
 }
 
-export function VoletsResultats({ vision, reference, decision, data }: { vision: ModeleVision[]; reference: number; decision: ModeleDecision[]; data: Data }) {
+export function VoletsResultats({ vision, decision, data }: { vision: ModeleVision[]; decision: ModeleDecision[]; data: Data }) {
   return (
     <VoletAdresse
       positions={POSITIONS}
@@ -179,7 +179,7 @@ export function VoletsResultats({ vision, reference, decision, data }: { vision:
       rendu={(cle, pilules) => (
         <>
           <TeteEcran titre="Résultats des équipes" suite="Mesures issues des notebooks et des bilans des sous-équipes, reproduites telles quelles." cote={pilules} />
-          {cle === 'vision' && <Vision modeles={vision} reference={reference} />}
+          {cle === 'vision' && <Vision modeles={vision} />}
           {cle === 'decision' && <Decision modeles={decision} />}
           {cle === 'data' && <DataVolet data={data} />}
         </>

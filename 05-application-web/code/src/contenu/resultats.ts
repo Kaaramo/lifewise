@@ -61,7 +61,7 @@ export const data = [
   },
   {
     titre: 'Jeu de scénarios',
-    texte: "Photos de départs prises par l'équipe, déposées sur le Drive ; agenda simulé de 69 rendez-vous.",
+    texte: "157 images de départs annotées (téléphone, clés, portefeuille, lumière, caméra) ; agenda simulé de 69 rendez-vous.",
     lien: 'https://github.com/Kaaramo/lifewise/tree/michel-sagesse-kolie/02-data/donnees',
   },
 ] as const;

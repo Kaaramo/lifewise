@@ -13,7 +13,7 @@ const POSITIONS = [
   { cle: 'taches', libelle: 'Tâches' },
   { cle: 'gantt', libelle: 'Calendrier' },
   { cle: 'livrables', libelle: 'Livrables' },
-  { cle: 'difficultes', libelle: 'Difficultés et suite' },
+  { cle: 'difficultes', libelle: 'Suite du projet' },
 ];
 
 export function VoletsAvancement({ equipes, gantt, livrables, difficultes, etapes }: { equipes: SousEquipe[]; gantt: ReactNode; livrables: Livrable[]; difficultes: string[]; etapes: string[] }) {
@@ -37,7 +37,7 @@ export function VoletsAvancement({ equipes, gantt, livrables, difficultes, etape
                     <span><PointEtat etat="fait" /> Fait</span>
                     <span><PointEtat etat="en_cours" /> En cours</span>
                     <span><PointEtat etat="a_faire" /> À faire</span>
-                    <span><PointEtat etat="a_confirmer" /> À confirmer</span>
+                    <span><PointEtat etat="a_confirmer" /> Présenté en séance</span>
                   </span>
                 </div>
                 {gantt}
@@ -62,7 +62,7 @@ export function VoletsAvancement({ equipes, gantt, livrables, difficultes, etape
             {cle === 'difficultes' && (
               <>
                 <section className="tuile suivi" style={{ gridColumn: '1 / 7' }}>
-                  <div className="tuile-tete"><span className="nom-tuile">Difficultés relevées</span></div>
+                  <div className="tuile-tete"><span className="nom-tuile">Points d'attention</span></div>
                   <ul className="liste-points">{difficultes.map((d) => <li key={d}>{d}</li>)}</ul>
                 </section>
                 <section className="tuile suivi" style={{ gridColumn: '7 / 13' }}>

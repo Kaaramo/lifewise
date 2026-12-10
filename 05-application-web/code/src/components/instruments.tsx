@@ -93,8 +93,8 @@ export function AnneauTaches({ faites, enCours, total, taille, trait }: { faites
   );
 }
 
-/** Justesse (F1) contre temps médian par image, échelle logarithmique, zone visée et limite de 5 s. */
-export function NuageVision({ modeles, largeur, hauteur, reference }: { modeles: ModeleVision[]; largeur: number; hauteur: number; reference?: number }) {
+/** Justesse (F1) contre temps médian par image, échelle logarithmique, avec la limite de 5 s du scénario pilote. */
+export function NuageVision({ modeles, largeur, hauteur }: { modeles: ModeleVision[]; largeur: number; hauteur: number }) {
   const g = 34;
   const d = largeur - 12;
   const haut = 14;
@@ -103,8 +103,8 @@ export function NuageVision({ modeles, largeur, hauteur, reference }: { modeles:
   const ly = (f: number) => b - f * (b - haut);
   return (
     <svg viewBox={`0 0 ${largeur} ${hauteur}`} width="100%" role="img" aria-label="F1 contre temps médian par image, pour chaque modèle">
-      <rect x={g} y={ly(1)} width={lx(5) - g} height={ly(0.7) - ly(1)} rx={6} fill="#2BD67B" fillOpacity={0.1} />
-      <text x={g + 10} y={ly(1) + 19} fontSize={12.5} fill="#2BD67B" className="texte-svg">Zone visée</text>
+      <rect x={g} y={ly(1)} width={lx(5) - g} height={b - ly(1)} rx={6} fill="#2BD67B" fillOpacity={0.07} />
+      <text x={g + 10} y={ly(1) + 19} fontSize={12.5} fill="#2BD67B" className="texte-svg">Moins de 5 s par image</text>
       {[0, 0.5, 1].map((f) => (
         <g key={f}>
           <line x1={g} x2={d} y1={ly(f)} y2={ly(f)} stroke="#2A2C30" />
@@ -116,14 +116,6 @@ export function NuageVision({ modeles, largeur, hauteur, reference }: { modeles:
       ))}
       <line x1={lx(5)} x2={lx(5)} y1={haut} y2={b} stroke="#8B8F96" strokeDasharray="4 4" />
       <text x={lx(5) + 6} y={b - 8} fontSize={12} fill="#8B8F96" className="texte-svg">5 s</text>
-      {reference !== undefined && (
-        <>
-          <line x1={g} x2={d} y1={ly(reference)} y2={ly(reference)} stroke="#5E6269" strokeDasharray="2 4" />
-          <text x={d} y={ly(reference) - 7} textAnchor="end" fontSize={12} fill="#8B8F96" className="texte-svg">
-            {`répondre toujours « clés » : F1 ${virgule(reference)}`}
-          </text>
-        </>
-      )}
       {modeles.map((m) => {
         const x = lx(m.tempsMedian);
         const y = ly(m.f1);

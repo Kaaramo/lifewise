@@ -129,7 +129,7 @@ export function TrameEquipes({ equipes }: { equipes: SousEquipe[] }) {
                   ))}
                 </span>
                 <span className="derniere">
-                  <span className="secondaire">{c.aConfirmer ? `${c.total} tâches à confirmer` : 'Dernière livraison'}</span>
+                  <span className="secondaire">Dernière livraison</span>
                   <span>{e.derniereLivraison}</span>
                 </span>
               </button>
@@ -189,7 +189,7 @@ export function TrameEquipes({ equipes }: { equipes: SousEquipe[] }) {
               <h3 className="nom-tuile">
                 Tâches{' '}
                 <span className="chiffres">
-                  {compter(choisie).aConfirmer ? 'à confirmer' : `${compter(choisie).faites} sur ${choisie.taches.length}`}
+                  {compter(choisie).aConfirmer ? 'présenté en séance' : `${compter(choisie).faites} sur ${choisie.taches.length}`}
                 </span>
               </h3>
               <ul className="liste-taches">
