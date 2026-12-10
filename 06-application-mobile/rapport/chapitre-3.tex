@@ -1,10 +1,46 @@
 % Sous-équipe 6 : Application mobile et coordination. Section du chapitre 3, appelée par rapport/main chapters.
-% Retirer l'encadré \aRediger une fois la section écrite.
 
 \section{Conception de l'application mobile}
 
-\aRediger{6 (Application mobile et coordination)}{Décrire les écrans de l'application et le parcours d'une notification jusqu'à la réponse de l'utilisateur.}
+L'application mobile est la partie de LIFEWISE que l'utilisateur voit au moment qui compte : quand il passe la porte.
+Elle doit donc dire en une phrase ce qui se passe, proposer une réponse en un geste, et laisser l'utilisateur maître
+de ce que le système observe. Les écrans ont été maquettés dans la charte LIFEWISE avant d'être codés.
 
 \subsection{Les écrans de l'application}
 
+L'application compte treize écrans, regroupés en trois moments.
+
+L'entrée se fait une seule fois. L'écran de bienvenue présente l'assistant et fait choisir le rôle du téléphone :
+recevoir les alertes, ou servir de caméra au boîtier de l'entrée. L'écran de consentement liste ce que LIFEWISE peut
+observer (caméra, porte et mouvement, agenda, habitudes), avec un interrupteur par source et le choix de la durée de
+conservation des images ; rien ne démarre sans cet accord. Un dernier écran relie le téléphone au serveur local.
+
+Le quotidien tient en quatre écrans (figure~\ref{fig:mobile-alerte}). L'accueil montre l'état du départ : les objets
+vus, celui qui n'est pas repéré et le prochain rendez-vous. La notification apparaît sur l'écran verrouillé avec ses
+trois réponses. La liste des alertes garde la semaine, et le détail d'une alerte explique pourquoi elle a été émise :
+départ détecté, objets vus sur l'image, rendez-vous à venir.
+
+Enfin, l'utilisateur garde la main (figure~\ref{fig:mobile-suivi}). L'historique montre les départs des sept derniers
+jours et l'heure habituelle de départ. Les réglages arrêtent ou suspendent la collecte, choisissent les objets suivis,
+la plage horaire et la fréquence des alertes, et effacent l'historique. Deux écrans servent la démonstration : un
+laboratoire de vision qui fait analyser une photo par les modèles de la sous-équipe Vision, et le rôle « caméra du
+boîtier », où le téléphone posé face à la porte remplace la caméra du Raspberry Pi.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{../06-application-mobile/rapport/figures/entree-et-suivi.jpg}
+  \caption{Bienvenue, consentement, historique et réglages de l'application mobile}
+  \label{fig:mobile-suivi}
+\end{figure}
+
 \subsection{Réception et traitement de la notification}
+
+Le parcours d'une alerte suit le contrat d'interface. Le backend produit une décision \texttt{decision.created} qui
+cite l'objet à vérifier. L'application la récupère auprès de l'API, vérifie sa forme avec le même schéma que le
+contrat, puis présente une notification avec trois réponses : « Rappeler dans 5 min », « Je l'ai » et « Ignorer ».
+
+La réponse part vers le backend sous la forme d'un message \texttt{user.response}, avec un identifiant unique. Si le
+réseau manque, elle est gardée sur le téléphone et renvoyée plus tard avec le même identifiant : le backend ne
+l'applique qu'une fois. Une alerte déjà répondue n'est plus présentée. Le texte suit la règle du projet : l'alerte
+invite à vérifier (« Pensez à vérifier votre portefeuille »), elle n'affirme jamais un oubli, et le détail rappelle
+que l'objet est peut-être déjà dans un sac.

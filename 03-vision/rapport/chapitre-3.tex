@@ -1,12 +1,44 @@
 % Sous-équipe 3 : Vision (VLM). Section du chapitre 3, appelée par rapport/main chapters.
-% Retirer l'encadré \aRediger une fois la section écrite.
 
 \section{Conception de la chaîne de perception}
 
-\aRediger{3 (Vision (VLM))}{Décrire la chaîne de traitement visuel, son format de sortie (objets et confiances) et la gestion des cas incertains.}
+Le module de vision reçoit une seule image, déjà choisie par le prétraitement, et répond par la liste des objets
+qu'il y voit. Il ne décide de rien : dire qu'un objet manque est le travail du backend. Cette séparation est le
+premier choix de conception de la sous-équipe.
 
 \subsection{Sélection des images}
 
+La vision ne trie pas les images elle-même. Le prétraitement de la sous-équipe Data écarte les images floues,
+sombres ou vides et transmet la plus nette, prise dans les secondes qui suivent l'ouverture de la porte (message
+\texttt{image.selected}). Le modèle ne travaille donc que sur une image exploitable, et une mauvaise photo n'est pas
+comptée comme une erreur de reconnaissance. Si aucune image n'est retenue, la vision n'est pas appelée et le
+backend sait qu'il ne peut pas conclure.
+
 \subsection{Entrées et sorties du module de vision}
 
+En entrée, le module reçoit le chemin de l'image et l'identifiant de l'événement. Il charge le modèle, l'interroge sur
+trois catégories (\texttt{keys}, \texttt{wallet}, \texttt{phone}) et produit le message \texttt{vision.objects} du
+contrat d'interface : la liste des objets vus, chacun avec un score de confiance entre 0 et 1.
+
+Pour les VLM, la sortie est obtenue par une consigne système écrite par l'équipe. Elle définit les trois catégories
+(un portefeuille n'est pas un sac, un téléphone n'est pas une tablette), interdit de déduire un objet de la scène ou
+de son emplacement habituel, interdit d'écrire qu'un objet est absent ou oublié, et impose un JSON strict de la forme
+\texttt{\{"objects": [\{"label": ..., "confidence": ...\}]\}}. Deux versions de cette consigne ont été testées
+(protocoles 1 et 2) ; la seconde a supprimé les phrases parasites et les objets hors liste.
+
+La sous-équipe a aussi fait évoluer le contrat commun : elle a proposé un champ \texttt{status}
+(\texttt{success} ou \texttt{error}) qui signale un échec du modèle. Le backend distingue ainsi « rien vu » de « pas
+pu regarder », et une panne de la vision ne déclenche jamais d'alerte.
+
 \subsection{Gestion de la confiance et des observations incertaines}
+
+Un objet n'est retenu que si sa confiance dépasse un seuil. Pour les VLM, la consigne fixe une échelle : de 0,90 à 1
+quand la forme et les détails sont nets, de 0,70 à 0,89 quand l'objet reste identifiable malgré un masquage ou un
+flou, de 0,50 à 0,69 quand l'indice est faible mais l'objet reste le plus probable, et rien en dessous de 0,50. Pour
+YOLO-World, le score vient du détecteur, et le seuil se règle à partir de la courbe précision-rappel de l'évaluation
+(chapitre~5).
+
+Le seuil est un compromis. Trop haut, des objets présents sont manqués et le système invite à vérifier pour rien.
+Trop bas, des objets sont inventés et une vraie absence passe inaperçue. Dans les deux cas, la règle du projet reste
+la même : la vision rapporte ce qu'elle voit avec sa confiance, et le backend formule au plus une invitation à
+vérifier.

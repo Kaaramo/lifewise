@@ -1,14 +1,31 @@
 % Sous-équipe 1 : IoT et matériel. Section du chapitre 4, appelée par rapport/main chapters.
-% Retirer l'encadré \aRediger une fois la section écrite.
 
 \section{Installation du banc d'essai}
 
-\aRediger{1 (IoT et matériel)}{Présenter le montage réalisé, la procédure d'installation et le déclenchement de la capture sur l'indice de départ.}
-
 \subsection{Montage du Raspberry Pi et de la caméra}
+
+Adila et Mohamed ont récupéré le matériel au bureau de l'encadrant et en ont dressé l'inventaire. Le montage du banc
+est en cours : installation du système sur la carte, de Python et de l'accès à distance, puis branchement de la
+caméra. Chaque étape est écrite dans une procédure, pour qu'un membre d'une autre sous-équipe puisse remonter le banc
+sans aide. Le banc est présenté en séance.
 
 \subsection{Branchement des capteurs}
 
+Les trois capteurs se branchent sur les broches GPIO : le capteur de mouvement et le contact de porte sur des entrées
+numériques, le capteur de luminosité selon sa sortie. Le script d'acquisition lit chaque capteur, ajoute l'horodatage
+UTC et la source (\texttt{raspberry}), et produit un message par mesure. Le contrat prévoit aussi la source
+\texttt{simulator} : la sous-équipe Data a construit et testé l'objet contexte sur des mesures simulées de ce format,
+ce qui a permis d'avancer sur le contexte et le backend sans attendre le matériel.
+
 \subsection{Déclenchement de la capture}
 
+La capture est déclenchée par l'indice de départ : l'ouverture de la porte, ou un mouvement devant l'entrée. Le
+script prend alors quelques images dans les secondes qui suivent, que le prétraitement trie pour ne garder que la plus
+nette. Le déclenchement est le même quelle que soit la caméra branchée.
+
 \subsection{Liaison avec le téléphone}
+
+Le banc rejoint le reste de la chaîne par le réseau local. Les images et les mesures partent vers le prétraitement,
+puis la vision et le backend ; la notification arrive sur le téléphone par l'API du backend. La partie qui va du backend au
+téléphone est déjà vérifiée avec le vrai backend et l'application mobile (section consacrée à l'intégration, à la fin
+de ce chapitre) ; le banc s'y branche en amont, à la place de la caméra du téléphone.

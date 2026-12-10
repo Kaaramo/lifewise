@@ -1,12 +1,57 @@
 % Sous-équipe 6 : Application mobile et coordination. Section du chapitre 4, appelée par rapport/main chapters.
-% Retirer l'encadré \aRediger une fois la section écrite.
 
 \section{Application mobile et intégration de bout en bout}
 
-\aRediger{6 (Application mobile et coordination)}{Présenter l'application mobile, l'intégration de la chaîne et le déroulé du scénario pilote sur le prototype.}
-
 \subsection{Réalisation de l'application mobile}
+
+L'application est écrite en TypeScript avec React Native et Expo, ce qui donne une seule base de code pour Android et
+iOS. La navigation repose sur Expo Router, les notifications locales sur \texttt{expo-notifications}, et chaque
+message reçu du serveur est validé par un schéma Zod qui reprend le contrat d'interface : un message mal formé n'est
+jamais affiché. Les écrans suivent la charte LIFEWISE, avec une animation du logo à chaque ouverture.
+
+Toutes les données passent par une interface unique, avec deux implémentations. La première est un mode de
+démonstration en mémoire, qui rejoue le scénario pilote sans serveur : elle a permis de construire et de montrer les
+écrans dès la première semaine. La seconde est un adaptateur vers l'API commune du backend, écrit une fois l'API
+publiée. Il traduit les routes et les formats du backend vers ceux de l'application : alertes en attente, réponses,
+historique jour par jour, corrections, réglages et état du départ.
+
+L'application est couverte par 164 tests automatiques, qui portent sur le contrat, l'écoute des alertes, la file des
+réponses hors réseau, les réglages, les écrans et l'adaptateur de l'API.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{../06-application-mobile/rapport/figures/parcours-alerte.jpg}
+  \caption{Le parcours d'une alerte : accueil, notification, liste des alertes et détail}
+  \label{fig:mobile-alerte}
+\end{figure}
 
 \subsection{Intégration de la chaîne complète}
 
+Le contrat d'interface est ce qui a rendu l'intégration possible : chaque sous-équipe a travaillé sur sa branche du
+dépôt, avec des messages de même forme. La chaîne réalisée est la suivante. Le prétraitement de Data retient la
+meilleure image et construit le contexte ; YOLO-World, retenu par la Vision, liste les objets vus ; le programme pilote
+du backend enchaîne ces deux modules à partir d'une photo, applique les règles de décision et enregistre tout dans
+SQLite ; l'API commune publie la décision ; l'application mobile la présente et renvoie la réponse.
+
+Nous avons vérifié la liaison entre le backend et l'application mobile sur le vrai service, lancé en local. Une
+alerte « portefeuille non reconnu » a été créée sur le backend. L'application l'a lue, y a répondu « rappeler dans
+5 minutes », puis a retrouvé la réponse dans l'historique ; une correction et une mise en pause de la collecte ont
+ensuite été enregistrées sur le serveur. Ce parcours est gardé comme test d'intégration.
+
+Cet essai a révélé deux écarts entre les conceptions des équipes, corrigés aussitôt. Le backend n'a qu'un
+interrupteur de collecte, alors que l'application distingue une pause d'un arrêt : c'est désormais le téléphone qui
+retient la différence. Le backend ne corrige qu'un objet que la vision a vu : l'application applique les corrections
+possibles et n'échoue que si aucune ne passe. C'est exactement le rôle d'une intégration : faire apparaître ce que
+chaque équipe avait supposé de l'autre.
+
 \subsection{Le prototype fonctionnel}
+
+Le prototype rejoue le scénario pilote, du backend jusqu'au téléphone. Le backend reçoit les messages d'un départ au
+format du contrat : porte ouverte, image exploitable, clés reconnues, portefeuille non reconnu et rendez-vous dans
+l'heure. Il décide d'une invitation à vérifier et la justifie (« un départ a été détecté et le portefeuille n'a pas
+été reconnu dans l'image analysée ; un rendez-vous est prévu dans l'heure »). Le téléphone affiche « Pensez à vérifier votre portefeuille ».
+L'utilisateur choisit « Rappeler dans 5 min » : la réponse est inscrite dans l'historique et le rappel est programmé.
+
+Les notifications peuvent aussi passer par l'application ntfy, que le backend alimente directement, avec les boutons
+« Rappeler dans 5 min » et « Ignorer ». Le dernier maillon à brancher est le banc de la sous-équipe IoT, qui
+remplacera la photo fournie au pilote par la capture déclenchée à l'ouverture de la porte.

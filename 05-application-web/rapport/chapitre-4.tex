@@ -1,12 +1,40 @@
 % Sous-équipe 5 : Application web. Section du chapitre 4, appelée par rapport/main chapters.
-% Retirer l'encadré \aRediger une fois la section écrite.
 
 \section{Réalisation du tableau de bord web}
 
-\aRediger{5 (Application web)}{Présenter les écrans réalisés et l'accès en ligne au projet.}
-
 \subsection{Mise en place du projet web}
+
+Le code se trouve dans \texttt{05-application-web/code/}. L'application utilise Next.js 16 et React 19 ; les
+dépendances sont figées par un fichier de verrouillage npm. Les styles et les composants sont écrits dans le projet,
+sans police chargée depuis un service externe. Le README du module donne les commandes de lancement et de contrôle.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{../05-application-web/rapport/figures/tableau-de-bord-web.png}
+  \caption{Vue d'ensemble du tableau de bord web, sur les scénarios de démonstration}
+  \label{fig:web-ensemble}
+\end{figure}
 
 \subsection{Historique, indicateurs et réglages}
 
+Douze événements de démonstration couvrent plusieurs jours, trois catégories d'alertes, des départs sans
+notification et une observation incertaine. L'historique se filtre par période et par type d'alerte, et l'événement
+ouvert est gardé dans l'adresse de la page, ce qui permet de le partager ou d'y revenir. Une correction reste en place
+après rechargement, sans modifier l'observation d'origine.
+
+Sur cet échantillon, l'écran des indicateurs compte huit alertes distinctes, dont trois jugées utiles sur quatre
+évaluées : un taux de 75~\% pour une couverture de 50~\%. Ce chiffre mesure l'avis de l'utilisateur sur les alertes,
+pas la précision du modèle. Une réponse « rappeler dans 5 min » ou « ignorer » n'est d'ailleurs pas comptée comme un
+avis d'utilité.
+
+Les réglages portent sur la fréquence des alertes et sur la plage horaire de fonctionnement, vérifiées avant d'être
+enregistrées ; une plage qui traverse minuit est refusée dans cette version. La suppression de l'historique demande
+une confirmation, efface les événements et les corrections, et conserve les réglages. Une action distincte relance la
+démonstration.
+
 \subsection{Accès en ligne au projet}
+
+La version de production a été construite et servie localement avec succès. Une procédure de mise en ligne est
+rédigée dans les documents du module : installation de Node.js sur l'hôte, service applicatif et proxy HTTPS. La
+publication sur un hôte public se fera avec la version reliée à l'API du backend, en même temps que le contrôle
+d'accès qu'exige un historique réel.

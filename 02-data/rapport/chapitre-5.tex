@@ -1,12 +1,49 @@
 % Sous-équipe 2 : Data. Section du chapitre 5, appelée par rapport/main chapters.
-% Retirer l'encadré \aRediger une fois la section écrite.
 
 \section{Protocole expérimental}
 
-\aRediger{2 (Data)}{Décrire les scénarios de test, la vérité terrain et les métriques retenues.}
+Chaque maillon a été évalué sur des données dont on connaît la bonne réponse, avant d'être branché sur la chaîne
+réelle. Cette section décrit ces jeux d'essai, la manière dont la référence a été construite et les métriques
+communes à toutes les sous-équipes.
 
 \subsection{Scénarios de test}
 
+Trois jeux servent aux évaluations de ce chapitre (tableau~\ref{tab:jeux-essai}). Le jeu de scénarios de la
+sous-équipe Data reproduit la situation du départ, avec plusieurs caméras, plusieurs éclairages et des objets
+volontairement absents. La vision a d'abord travaillé sur vingt images annotées, choisies pour couvrir les cas
+difficiles : scènes normales, pièges, objets cachés et faible lumière. Le backend, enfin, a été éprouvé sur des
+scénarios synthétiques au format du contrat, qui décrivent un départ, un contexte et des objets vus, sans image.
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabularx}{\linewidth}{lrX}
+    \toprule
+    Jeu & Taille & Usage \\
+    \midrule
+    Jeu de scénarios Data & 157 images & 11 prises par l'équipe, 146 issues de Roboflow Universe ; calibrage du prétraitement et vérité terrain des mesures finales \\
+    Images de test de la vision & 20 images & comparaison des trois modèles de vision \\
+    Scénarios synthétiques du backend & 18 scénarios & comparaison des petits modèles de langage et rejeu de l'API \\
+    Agendas simulés & 13 agendas & cas utiles aux règles : rendez-vous proche, lointain, passé, multiple \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Les jeux d'essai du projet}
+  \label{tab:jeux-essai}
+\end{table}
+
 \subsection{Constitution de la vérité terrain}
 
+La vérité terrain est établie à partir des annotations, selon le protocole décrit au chapitre~2 : on annote ce qui
+est visible sur l'image, un objet douteux est marqué ambigu plutôt que supprimé, et un objet hors champ n'est pas un
+oubli. Pour chaque scénario, la sous-équipe Data en déduit le résultat attendu : objets présents, départ, rendez-vous
+proche et alerte attendue. Ce fichier est figé par une étiquette Git avant les mesures finales, pour qu'aucune équipe
+ne puisse ajuster la référence à ses résultats.
+
 \subsection{Choix des métriques}
+
+Les métriques suivent les définitions du chapitre~2. Pour la vision, on compte les objets bien vus, manqués et
+inventés, et l'on donne la précision, le rappel et le F1, par modèle et par objet. Pour la décision, on compte les
+décisions correctes et les fausses alertes, en exigeant aussi le bon objet quand une vérification est attendue. Pour
+le temps, on donne la médiane et le 95\textsuperscript{e} centile, après avoir écarté le chargement du modèle. Ces
+métriques sont les mêmes dans toutes les sections qui suivent, ce qui permet de les rapprocher dans la discussion
+générale.

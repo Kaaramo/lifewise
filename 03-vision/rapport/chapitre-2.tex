@@ -1,14 +1,65 @@
 % Sous-équipe 3 : Vision (VLM). Section du chapitre 2, appelée par rapport/main chapters.
-% Retirer l'encadré \aRediger une fois la section écrite.
 
 \section{Vision par ordinateur et modèles vision-langage}
 
-\aRediger{3 (Vision (VLM))}{Présenter les fondements de la détection d'objets, les détecteurs légers et les modèles vision-langage, puis comparer les options.}
+La vision est le maillon qui regarde la scène du départ et dit quels objets s'y trouvent. Deux familles de modèles
+peuvent remplir ce rôle : les détecteurs d'objets, rapides et spécialisés, et les modèles vision-langage, plus
+généraux mais plus lourds. Cette section présente les deux, puis les trois modèles retenus pour nos essais.
 
 \subsection{Détection et classification d'objets}
 
+La classification attribue une étiquette à une image entière. La détection va plus loin : elle localise chaque objet
+par une boîte englobante, avec une classe et un score de confiance. Pour LIFEWISE, la position de l'objet n'est pas
+le but, mais elle reste utile : elle permet de montrer à l'utilisateur ce que le système a vu et de vérifier le
+résultat image par image.
+
+Un détecteur classique est entraîné sur une liste fermée de classes. S'il n'a jamais appris le portefeuille, il ne
+le trouvera pas. Les détecteurs à vocabulaire ouvert lèvent cette limite : on leur donne en texte le nom des objets
+cherchés, et ils les cherchent sans nouvel entraînement.
+
 \subsection{La famille YOLO}
+
+YOLO (\emph{You Only Look Once}) traite l'image en une seule passe d'un réseau convolutif, ce qui le rend assez rapide
+pour le temps réel. Ses versions successives ont gagné en précision sans perdre cette rapidité, et ses variantes de
+petite taille tournent sur processeur, sans carte graphique.
+
+YOLO-World ajoute à YOLOv8 un encodeur de texte issu de CLIP. Les classes cherchées sont écrites en langage naturel
+(\texttt{keys}, \texttt{wallet}, \texttt{phone}) puis comparées aux régions de l'image dans un espace commun au texte
+et à l'image. Le modèle garde la vitesse de YOLO et accepte des objets absents de ses classes d'entraînement. La
+version utilisée, \texttt{yolov8s-worldv2}, compte 12,8 millions de paramètres pour le détecteur.
 
 \subsection{Les modèles vision-langage : LLaVA et Moondream2}
 
+Un modèle vision-langage (VLM) associe un encodeur d'images à un modèle de langage. Il reçoit une image et une
+consigne, et répond en texte : une description libre, ou une réponse structurée comme une liste d'objets en JSON.
+
+LLaVA relie l'encodeur visuel de CLIP à un modèle de langage de la famille Llama ; nous avons testé sa version à
+7 milliards de paramètres. Moondream2 est un VLM compact d'environ un milliard de paramètres, pensé pour les petites
+machines. Les deux ont été exécutés en local avec Ollama, dans des versions quantifiées sur 4 bits (Q4\_0) qui
+réduisent la taille des poids et la mémoire nécessaire.
+
 \subsection{Comparaison des approches candidates}
+
+Le tableau~\ref{tab:candidats-vision} résume les trois modèles évalués. Ils couvrent les deux familles : un détecteur
+rapide et deux VLM de tailles différentes.
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabularx}{\linewidth}{lXXl}
+    \toprule
+    Modèle & Famille & Taille & Licence \\
+    \midrule
+    YOLO-World & Détecteur à vocabulaire ouvert & 12,8 M paramètres, 26 Mo & AGPL-3.0 \\
+    Moondream2 & VLM compact & 1 Md paramètres, 1,74 Go & Apache 2.0 \\
+    LLaVA 7B & VLM & 7 Md paramètres, 4,73 Go & Apache 2.0 \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Les trois modèles de vision évalués}
+  \label{tab:candidats-vision}
+\end{table}
+
+Sur le papier, les VLM comprennent mieux la scène, au prix d'un calcul bien plus long. Le détecteur promet la
+vitesse et une empreinte mémoire compatible avec un Raspberry Pi. Le scénario pilote fixe l'arbitre : l'alerte doit
+arriver pendant que la personne est encore à la porte, soit 5 secondes au plus par image. Le chapitre~5 confronte ces
+promesses à nos propres images.

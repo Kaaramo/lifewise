@@ -1,12 +1,77 @@
 % Sous-équipe 3 : Vision (VLM). Section du chapitre 5, appelée par rapport/main chapters.
-% Retirer l'encadré \aRediger une fois la section écrite.
 
 \section{Évaluation du module de vision}
 
-\aRediger{3 (Vision (VLM))}{Présenter les résultats (objets bien vus, manqués, inventés), l'écart entre les deux montages et l'analyse des erreurs.}
+\subsection{Résultats par modèle et par objet}
 
-\subsection{Résultats par modèle et par caméra}
+Le tableau~\ref{tab:resultats-vision} donne les résultats des trois modèles sur les vingt images annotées, au seuil
+de confiance de 0,5. Les images contiennent 26 objets présents (10 clés, 10 portefeuilles, 6 téléphones). Le temps est
+le temps médian par image, après chargement du modèle.
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabularx}{\linewidth}{Xrrrrrr}
+    \toprule
+    Modèle & Bien vus & Inventés & Précision & Rappel & F1 & Temps (s) \\
+    \midrule
+    LLaVA 7B & 17 & 15 & 0,53 & 0,65 & 0,59 & 81,4 \\
+    Moondream2 & 11 & 10 & 0,52 & 0,42 & 0,47 & 7,7 \\
+    YOLO-World & 2 & 3 & 0,40 & 0,08 & 0,13 & 0,48 \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Résultats des modèles de vision sur les vingt images annotées (seuil de 0,5)}
+  \label{tab:resultats-vision}
+\end{table}
+
+LLaVA 7B obtient le meilleur rappel : il retrouve 17 des 26 objets présents et reconnaît toutes les clés. C'est aussi
+le modèle qui invente le plus, avec au moins un objet imaginaire sur 12 images. YOLO-World se place à l'opposé : il
+répond en une demi-seconde et n'invente un objet que sur 3 images, mais il ne retrouve ni les clés ni les
+portefeuilles au seuil de 0,5. Seul le téléphone est reconnu (rappel de 0,33).
+
+La figure~\ref{fig:grille-vision} détaille ces résultats image par image. Elle montre où se concentrent les erreurs :
+les cinq images en faible lumière, où même LLaVA manque une partie des objets, et les scènes pièges, où les VLM
+inventent des clés.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{../03-vision/rapport/figures/1_grille_resultats.png}
+  \caption{Résultats par image et par objet pour les trois modèles (vert : bien vu, orange : manqué, rouge : inventé)}
+  \label{fig:grille-vision}
+\end{figure}
+
+\subsection{Effet du seuil de confiance}
+
+La figure~\ref{fig:seuil-vision} montre la précision, le rappel et le taux d'objets inventés quand le seuil varie. Pour
+YOLO-World, les scores donnés aux clés et aux portefeuilles sont faibles : baisser le seuil fait remonter le rappel
+(0,19 au seuil de 0,05) au prix de davantage d'objets inventés. Le seuil n'est donc pas une constante à copier d'un
+modèle à l'autre ; il se règle sur la courbe du modèle retenu, en fonction de l'erreur que l'on préfère éviter.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{../03-vision/rapport/figures/5_courbe_seuil.png}
+  \caption{Précision, rappel et objets inventés selon le seuil de confiance}
+  \label{fig:seuil-vision}
+\end{figure}
 
 \subsection{Comparaison ordinateur et Raspberry Pi}
 
+Toutes les mesures ci-dessus ont été faites sur processeur, sans carte graphique, ce qui donne déjà une idée du coût
+d'une exécution embarquée. YOLO-World y occupe 1,4~Go de mémoire au pic, contre 5,0~Go pour Moondream2 et 8,3~Go pour
+LLaVA 7B : seul le détecteur entre sans difficulté dans la mémoire d'un Raspberry Pi. Le temps par image sur la carte
+sera relevé pendant la démonstration finale, avec le banc de la sous-équipe IoT, et rapproché des 0,48~s mesurées sur
+ordinateur.
+
 \subsection{Analyse des erreurs}
+
+Trois causes ressortent de la grille. La faible lumière d'abord : sur les images sombres, les contours disparaissent
+et tous les modèles manquent des objets ; c'est la raison d'être des seuils de luminosité du prétraitement. Les
+objets proches ensuite : un carnet, un étui ou une tablette sont pris pour un portefeuille ou un téléphone, surtout
+par les VLM. La petite taille enfin : un trousseau de clés occupe peu de pixels dans une scène large, et le détecteur
+lui donne un score trop faible pour franchir le seuil.
+
+Ces erreurs n'ont pas le même poids pour l'utilisateur. Un objet manqué déclenche au pire une invitation à vérifier
+inutile ; un objet inventé peut masquer un vrai oubli. YOLO-World commet surtout la première erreur, la moins grave.
+Trois pistes doivent remonter son rappel sur les clés et le portefeuille : enrichir le vocabulaire donné au modèle
+(« key ring », « leather wallet »), passer à une variante plus grande de la même famille, et réentraîner le
+détecteur sur les 157 images annotées par la sous-équipe Data.

@@ -7,9 +7,10 @@ par exemple, qu'on n'y pense pas.
 
 Le projet \textbf{LIFEWISE} propose un assistant contextuel qui observe la situation et intervient de lui-même.
 Un boîtier équipé d'une caméra et de capteurs (mouvement, porte, luminosité) recueille des indices sur
-l'environnement. Un modèle vision-langage léger (VLM) décrit ce que voit la caméra ; un petit modèle de langage
-(SLM), précédé de règles écrites, croise cette description avec le contexte (agenda, habitudes) et décide s'il
-faut alerter l'utilisateur sur son téléphone. Les événements sont conservés dans une base SQLite locale et
+l'environnement. Un modèle de vision repère les objets dans l'image : après avoir comparé deux modèles
+vision-langage (LLaVA, Moondream2) et un détecteur, nous avons retenu le détecteur YOLO-World, seul à tenir la limite
+de 5 secondes par image. Des règles écrites croisent ces objets avec le contexte (agenda, habitudes) et décident s'il
+faut alerter l'utilisateur sur son téléphone ; un petit modèle de langage (SLM) rédige le message. Les événements sont conservés dans une base SQLite locale et
 consultables dans un tableau de bord web. Les traitements restent en local, sur un Raspberry Pi qui sert de banc
 d'essai pour l'Edge AI.
 
@@ -19,7 +20,7 @@ l'utilisateur à vérifier. L'alerte reste une invitation : une caméra prouve s
 son champ, jamais qu'il a été oublié.
 
 Le projet est mené par douze élèves ingénieurs organisés en six sous-équipes, une par maillon de la chaîne.
-Ce rapport en présente le contexte, l'état de l'art, la conception, la réalisation et l'évaluation.
+Chaque maillon a été réalisé et évalué, et l'application mobile est reliée au backend par une API commune. Ce rapport en présente le contexte, l'état de l'art, la conception, la réalisation et l'évaluation.
 
 \vspace{1cm}
 

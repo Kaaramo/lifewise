@@ -1,14 +1,40 @@
 % Sous-équipe 1 : IoT et matériel. Section du chapitre 3, appelée par rapport/main chapters.
-% Retirer l'encadré \aRediger une fois la section écrite.
 
 \section{Architecture matérielle et réseau}
 
-\aRediger{1 (IoT et matériel)}{Décrire le choix de la caméra et des capteurs, leur positionnement près de la porte, le réseau et la liaison avec le téléphone.}
+Le banc d'essai est le point de départ de la chaîne : il voit la personne partir et produit les mesures et l'image du
+départ. Il sert aussi de preuve de l'Edge AI, puisque la vision doit pouvoir tourner sur la même carte. Le matériel de
+base, un Raspberry Pi et ses accessoires, est fourni par l'encadrant ; la sous-équipe l'a récupéré et inventorié en
+début de projet.
 
 \subsection{Choix de la caméra}
 
+La caméra doit cadrer le plateau ou le meuble de l'entrée où l'on pose ses affaires. Les critères retenus sont la
+résolution (une image de 640 pixels de large suffit à la vision, mais une marge permet de recadrer), le champ de
+vision (assez large pour couvrir le meuble depuis le mur ou le plafond), la tenue en faible lumière (l'entrée est
+souvent sombre le matin), le branchement au Raspberry Pi et le prix. Deux options sont étudiées : un module caméra
+sur le port CSI, le plus intégré, et une webcam USB, la plus simple à remplacer.
+
+L'architecture ne dépend pas de ce choix. Le contrat d'interface porte la source de l'image (Raspberry Pi, téléphone
+ou webcam), et le reste de la chaîne traite toutes les sources de la même façon. Les autres sous-équipes ont donc pu
+avancer avec la caméra du téléphone pendant le montage du banc.
+
 \subsection{Positionnement de la caméra et des capteurs}
+
+Le contact magnétique se fixe sur la porte et son cadre : il donne l'indice de départ le plus fiable. Le capteur de
+mouvement se place face à l'entrée, pour détecter la personne qui s'approche. Le capteur de luminosité se place près
+du meuble de l'entrée, dans le champ de la caméra. La caméra elle-même surplombe ce meuble et cadre les objets, pas
+les visages, conformément à la politique de la sous-équipe Data.
 
 \subsection{Raspberry Pi et accès réseau}
 
+Le Raspberry Pi est relié au Wi-Fi de la maison et administré à distance par SSH, sans écran ni clavier. Un script
+Python lit les capteurs sur les broches GPIO, horodate chaque mesure en UTC et l'écrit au format du contrat
+(\texttt{sensor.measurement}). Les images capturées sont décrites par le message \texttt{image.captured} et transmises
+au prétraitement.
+
 \subsection{Liaison avec le téléphone}
+
+Le téléphone et le Raspberry Pi communiquent sur le réseau local, sans passer par Internet. Le téléphone ne parle pas
+directement aux capteurs : il interroge l'API du backend, qui tourne sur la même machine ou sur un ordinateur du même
+réseau. Le Bluetooth reste une option si le matériel le permet, pour une liaison sans Wi-Fi.

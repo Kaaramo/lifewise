@@ -1,4 +1,27 @@
 \chapter*{\textcolor{mycolor}{Conclusion générale}}
 \addcontentsline{toc}{chapter}{Conclusion générale}
 
-\aRediger{6 (coordination)}{Rappeler la problématique, résumer la solution et les résultats obtenus sur le scénario pilote, et dire ce que le projet a apporté à l'équipe. À écrire en fin de projet, une fois les résultats du chapitre 5 connus.}
+Nous sommes partis d'un constat simple : les assistants personnels attendent qu'on les sollicite, alors que l'oubli
+arrive précisément au moment où l'on ne pense pas à demander de l'aide. La question posée était de concevoir une
+chaîne locale, de la caméra jusqu'au téléphone, qui intervienne au bon moment sans affirmer plus que ce que ses
+capteurs observent.
+
+Pour y répondre, nous avons construit LIFEWISE autour d'un scénario pilote, l'assistance à la sortie du domicile. Le
+prétraitement retient la meilleure image et décrit le contexte ; le détecteur YOLO-World repère le téléphone, les clés
+et le portefeuille ; des règles décident s'il faut alerter, et un petit modèle de langage rédige le message ; le
+téléphone présente l'invitation à vérifier et renvoie la réponse, gardée dans un historique local que le tableau de
+bord web rend consultable. Tout reste sur l'appareil, et l'utilisateur garde la main sur ce qui est observé.
+
+Les résultats valident les choix les plus structurants. La décision par règles ne produit aucune fausse alerte sur
+les scénarios de référence, et Phi-4 Mini rédige des messages conformes dans ce cadre. La comparaison des modèles de
+vision a montré qu'un détecteur léger est le seul compatible avec la limite de 5 secondes et avec la mémoire d'un
+Raspberry Pi. Les applications sont testées, et le backend comme l'application mobile parlent la même API. Le chantier
+principal reste la reconnaissance des petits objets, les clés et le portefeuille, pour laquelle des pistes précises
+sont déjà tracées.
+
+Ce projet nous a aussi appris à travailler à douze sur un même produit. Un contrat d'interface écrit tôt, une branche
+par membre et des données simulées au bon format ont permis à chaque sous-équipe d'avancer sans attendre les autres ;
+l'intégration a ensuite montré que deux équipes qui respectent le même contrat peuvent encore faire des hypothèses
+différentes, et qu'il faut faire tourner les modules ensemble le plus tôt possible. Enfin, la règle qui a guidé toute
+la chaîne, distinguer ce qui est vu de ce qui est interprété, vaut bien au-delà de ce projet : c'est la condition pour
+qu'un assistant qui agit de lui-même mérite la confiance de son utilisateur.

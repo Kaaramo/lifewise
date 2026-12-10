@@ -1,14 +1,53 @@
 % Sous-équipe 3 : Vision (VLM). Section du chapitre 4, appelée par rapport/main chapters.
-% Retirer l'encadré \aRediger une fois la section écrite.
 
 \section{Réalisation du module de vision}
 
-\aRediger{3 (Vision (VLM))}{Présenter la mise en place des modèles, le choix argumenté et le déploiement sur ordinateur et sur Raspberry Pi.}
-
 \subsection{Mise en place des modèles candidats}
+
+Les trois modèles ont été installés sur un ordinateur portable de l'équipe, sans carte graphique : un processeur
+Intel Core i5 de 8\textsuperscript{e} génération (4 cœurs, 8 fils d'exécution). Ce choix est volontaire : un processeur
+seul est plus proche des conditions d'un Raspberry Pi qu'une carte graphique de bureau. LLaVA 7B et Moondream2
+tournent avec Ollama, YOLO-World avec la bibliothèque Ultralytics. Yasser a d'abord fait fonctionner LLaVA dans un
+notebook, en affichant la réponse au fil de sa génération ; Bachirou a ensuite écrit les deux notebooks
+d'exploration et le notebook d'évaluation qui servent de base à ce chapitre.
+
+L'exploration a soumis les vingt images de test à chaque modèle, avec la consigne système et une question simple. Les
+notebooks relèvent pour chaque modèle les réponses brutes, le respect du format JSON et des règles de la consigne,
+ainsi que le temps de chargement, le temps par image, la mémoire et l'usage du processeur.
 
 \subsection{Évaluation sur le jeu de scénarios}
 
+Les vingt images ont été annotées à la main : pour chacune, la présence des clés, du portefeuille et du téléphone.
+Elles couvrent des scènes normales, des scènes pièges (objets qui ressemblent aux nôtres), des objets cachés et cinq
+images en faible lumière. Le notebook d'évaluation compare les réponses des modèles à ces annotations et classe chaque
+cas en objet bien vu, manqué ou inventé, selon la définition de la sous-équipe Data (section précédente du
+chapitre~2). Il produit les métriques et les figures du chapitre~5.
+
 \subsection{Choix du modèle}
 
+Les essais montrent un arbitrage net entre justesse et vitesse. LLaVA 7B retrouve le plus d'objets, mais met plus d'une
+minute par image et demande 8,3~Go de mémoire au pic. Moondream2 répond en 7,7~s, encore au-dessus de la limite de
+5~s. YOLO-World répond en une demi-seconde, demande 1,4~Go de mémoire et invente très peu d'objets.
+
+Nous avons retenu YOLO-World. C'est le seul modèle compatible à la fois avec la limite de 5~s et avec la mémoire d'un
+Raspberry Pi, et ses fausses détections sont les plus rares : il signale peu d'objets qui ne sont pas là. Sa faiblesse
+est connue et ciblée : il manque souvent les clés et le portefeuille. Les pistes d'amélioration sont listées dans le
+chapitre~5.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{../03-vision/rapport/figures/4_yolo_world_boites.jpg}
+  \caption{Détections de YOLO-World sur les vingt images de test (trait plein : score d'au moins 0,5)}
+  \label{fig:yolo-boites}
+\end{figure}
+
 \subsection{Déploiement sur les deux montages}
+
+Le modèle retenu est déjà branché dans la chaîne sur ordinateur. Le programme pilote du backend appelle le
+prétraitement de Data, puis YOLO-World sur l'image retenue avec le seuil fixé par la vision, et transmet les objets
+vus au moteur de décision. Le même code accepte une image du téléphone, d'une webcam ou du Raspberry Pi : seule la
+source change dans le message.
+
+Le second montage, YOLO-World exécuté sur le Raspberry Pi, dépend du banc de la sous-équipe IoT. Les 1,4~Go de mémoire
+mesurés sur ordinateur restent compatibles avec une carte de 4 ou 8~Go ; la mesure du temps par image sur la carte
+fait partie des essais de la démonstration finale.

@@ -17,7 +17,19 @@ Avant de présenter nos choix, nous situons le projet dans son domaine. Ce chapi
 
 \section{Assistants personnels et informatique contextuelle}
 
-\aRediger{6 (coordination)}{Présenter les assistants vocaux et applications de rappel existants, leurs limites (commandes explicites, absence de contexte) et les travaux sur l'assistance contextuelle.}
+Les assistants vocaux grand public, comme Siri, Google Assistant ou Alexa, répondent à une commande : on leur pose une
+question, on leur demande de programmer un rappel. Les applications de rappel fonctionnent de la même manière, avec
+une heure ou un lieu fixés à l'avance par l'utilisateur. Dans les deux cas, l'initiative vient de la personne. Or
+l'oubli d'un objet au moment de partir est justement une situation où l'on ne pense pas à demander de l'aide.
+
+L'informatique contextuelle (\emph{context-aware computing}) part de l'idée inverse : le système observe la situation,
+par des capteurs, l'agenda ou l'historique, et adapte son comportement sans attendre de commande. Les traqueurs
+d'objets à balise Bluetooth en sont une forme simple : ils sonnent quand on s'éloigne d'un objet équipé d'une balise.
+Ils supposent toutefois d'équiper chaque objet, et ils ne savent rien de l'agenda ni des habitudes.
+
+LIFEWISE se place entre ces deux mondes. Comme l'informatique contextuelle, il agit de lui-même au moment du départ.
+Comme un assistant, il formule une phrase compréhensible et propose une réponse. Il ne demande d'équiper ni les objets
+ni la personne : une caméra et quelques capteurs à l'entrée suffisent.
 
 \input{../01-iot-materiel/rapport/chapitre-2}
 
@@ -29,7 +41,29 @@ Avant de présenter nos choix, nous situons le projet dans son domaine. Ce chapi
 
 \section{Synthèse et positionnement de LIFEWISE}
 
-\aRediger{6 (coordination)}{Comparer les approches étudiées et justifier les choix de LIFEWISE pour le scénario pilote.}
+Les sections précédentes conduisent à quatre choix pour le scénario pilote, résumés dans le
+tableau~\ref{tab:positionnement}.
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabularx}{\linewidth}{>{\bfseries}p{3.4cm}XX}
+    \toprule
+    Maillon & Options étudiées & Choix de LIFEWISE \\
+    \midrule
+    Calcul & Cloud ou traitement local & Local, sur Raspberry Pi ou ordinateur : les images ne quittent pas la maison \\
+    Indices de départ & Caméra seule, capteurs seuls & Contact de porte et mouvement pour le départ, caméra pour les objets \\
+    Vision & Détecteur léger, modèles vision-langage & Comparaison des deux familles sur nos images, sous la contrainte de 5 s par image \\
+    Décision & Modèle de langage seul, règles seules & Règles qui décident, petit modèle qui rédige, avec repli sur un texte fixe \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Les choix de LIFEWISE au regard de l'état de l'art}
+  \label{tab:positionnement}
+\end{table}
+
+Le fil commun de ces choix est la prudence. Le calcul local protège la vie privée ; les capteurs simples donnent un
+indice de départ fiable sans analyser la personne ; la décision par règles garantit qu'une alerte ne sera jamais
+inventée par un modèle de langage. Le chapitre suivant montre comment ces choix s'assemblent dans l'architecture.
 
 
 \section*{Conclusion}

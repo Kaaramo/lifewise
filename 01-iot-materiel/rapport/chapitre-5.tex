@@ -1,10 +1,36 @@
 % Sous-équipe 1 : IoT et matériel. Section du chapitre 5, appelée par rapport/main chapters.
-% Retirer l'encadré \aRediger une fois la section écrite.
 
 \section{Performances matérielles}
 
-\aRediger{1 (IoT et matériel)}{Présenter les mesures matérielles relevées pendant la démonstration.}
+Les mesures matérielles se font sur le banc monté, pendant la démonstration du scénario pilote. Cette section en fixe
+le protocole ; les valeurs relevées le jour de la démonstration complètent le tableau~\ref{tab:mesures-materiel}.
 
 \subsection{Temps d'acquisition}
 
+Le temps d'acquisition va de l'indice de départ (porte ouverte ou mouvement) à l'écriture de l'image capturée. Il se
+lit dans les horodatages des messages \texttt{sensor.measurement} et \texttt{image.captured}, qui portent le même
+identifiant d'événement. Chaque départ est répété plusieurs fois, et l'on donne la médiane, comme pour les autres
+mesures de latence du projet.
+
 \subsection{Processeur et mémoire sur le Raspberry Pi}
+
+Pendant la démonstration, l'occupation du processeur et de la mémoire est relevée sur la carte, au repos puis pendant
+l'exécution de la vision. La mesure de référence existe déjà sur ordinateur : YOLO-World y occupe 1,4~Go de mémoire au
+pic et répond en 0,48~s par image (tableau~\ref{tab:resultats-vision}). L'écart entre les deux machines donne le coût
+réel du passage à l'Edge AI.
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabularx}{\linewidth}{Xll}
+    \toprule
+    Mesure & Ordinateur (processeur seul) & Raspberry Pi \\
+    \midrule
+    Temps de vision par image (YOLO-World) & 0,48 s & relevé en démonstration \\
+    Mémoire au pic pendant la vision & 1,4 Go & relevé en démonstration \\
+    Temps d'acquisition (indice de départ à image) & sans objet & relevé en démonstration \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Mesures matérielles du scénario pilote}
+  \label{tab:mesures-materiel}
+\end{table}

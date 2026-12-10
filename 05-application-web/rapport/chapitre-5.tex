@@ -1,10 +1,25 @@
 % Sous-équipe 5 : Application web. Section du chapitre 5, appelée par rapport/main chapters.
-% Retirer l'encadré \aRediger une fois la section écrite.
 
 \section{Tests d'usage}
 
-\aRediger{5 (Application web)}{Présenter les tests d'usage du tableau de bord : historique, suppression, réglages.}
-
 \subsection{Protocole des tests d'usage}
 
+Les tests portent sur les données de démonstration. Des tests unitaires vérifient les calculs des indicateurs, les
+doublons, les périodes sans données, le fuseau horaire, les corrections, les réglages et le fait qu'un historique
+effacé le reste après rechargement.
+
+Des tests de parcours, écrits avec Playwright, pilotent un vrai navigateur sur ordinateur et sur un profil de
+téléphone. Le parcours corrige une observation puis recharge la page, enregistre des réglages, annule puis confirme
+une suppression, et recharge encore. Un second scénario simule un stockage corrompu et vérifie que l'application
+l'affiche au lieu de remplacer les données en silence.
+
 \subsection{Résultats}
+
+Tous les tests passent : les six tests unitaires et les quatre tests de parcours (deux scénarios sur deux profils
+d'écran), ainsi que la vérification des types, l'analyse statique du code et la construction de production. Les
+observations d'origine restent distinctes des corrections, les réglages sont conservés, et l'historique reste vide
+après suppression et rechargement.
+
+Les tests vérifient aussi deux points d'accessibilité : le lien d'évitement au clavier et le focus initial sur le
+bouton d'annulation de la fenêtre de suppression. Ils ne remplacent pas un audit d'accessibilité complet. L'étape
+suivante est de rejouer les mêmes parcours avec l'adaptateur relié à l'API du backend.

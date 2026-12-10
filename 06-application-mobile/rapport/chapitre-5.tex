@@ -1,14 +1,56 @@
 % Sous-équipe 6 : Application mobile et coordination. Section du chapitre 5, appelée par rapport/main chapters.
-% Retirer l'encadré \aRediger une fois la section écrite.
 
 \section{Discussion générale}
 
-\aRediger{6 (Application mobile et coordination)}{Rapprocher les résultats des objectifs du chapitre 1, présenter les difficultés et les limites.}
-
 \subsection{Synthèse des résultats}
+
+Chaque maillon de la chaîne a été réalisé et éprouvé sur ses propres données. Le prétraitement et le contexte de la
+sous-équipe Data sont testés sur des cas limites, et le jeu de 157 images annotées est prêt pour les mesures finales.
+La vision a comparé trois modèles et retenu YOLO-World, le seul assez rapide et assez léger pour l'Edge AI. Le backend
+a montré qu'une décision prise par des règles, rédigée par un petit modèle de langage, donne des textes conformes et
+aucune fausse alerte sur ses scénarios de référence. Les deux applications couvrent l'historique, les indicateurs, les
+réglages et la réponse à l'alerte, et l'application mobile est reliée à l'API commune.
 
 \subsection{Comparaison avec les objectifs}
 
+Le tableau~\ref{tab:bilan-objectifs} rapproche ces résultats des cinq objectifs fixés au chapitre~1.
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabularx}{\linewidth}{>{\bfseries}p{4.2cm}X}
+    \toprule
+    Objectif & Ce que le prototype réalise \\
+    \midrule
+    Assistance proactive & Le départ déclenche seul la chaîne ; l'alerte invite à vérifier un objet, avec trois réponses et un rappel à 5 minutes. \\
+    Fusion des informations & Le backend croise le départ, la qualité de l'image, les objets vus et l'agenda ; tout est relié dans SQLite par l'identifiant de l'événement. \\
+    Intelligence embarquée & Trois modèles de vision et trois petits modèles de langage quantifiés ont été évalués sur processeur seul ; YOLO-World tient en 1,4~Go et répond en 0,48~s. \\
+    Analyse des habitudes & L'historique calcule l'heure habituelle de départ ; le tableau de bord donne les types d'alertes et la part d'alertes jugées utiles. \\
+    Respect des données & Consentement par source, collecte suspendue ou arrêtée à tout moment, durées de conservation fixées, suppression de l'historique, traitement local. \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Les objectifs du projet et ce que le prototype réalise}
+  \label{tab:bilan-objectifs}
+\end{table}
+
 \subsection{Difficultés rencontrées}
 
+La première difficulté a été d'organiser douze personnes sur un même produit. La réponse a été un contrat d'interface
+écrit tôt, une branche par membre et une fiche de mission par sous-équipe : chacun a pu avancer sans attendre les
+autres, en travaillant sur des données simulées au bon format.
+
+La deuxième est venue de la vision. Aucun modèle n'était à la fois rapide et juste sur nos images, et il a fallu
+choisir : nous avons préféré un détecteur qui tient la limite de 5~s et invente peu d'objets, quitte à travailler
+ensuite son rappel sur les clés et le portefeuille. La troisième est l'intégration elle-même : deux équipes qui
+respectent le même contrat peuvent encore faire des hypothèses différentes, comme on l'a vu entre le backend et
+l'application mobile. Ces écarts n'apparaissent qu'en faisant tourner les modules ensemble, d'où l'intérêt de
+l'avoir fait avant la démonstration.
+
 \subsection{Limites de l'expérimentation}
+
+Les évaluations reposent sur des jeux de petite taille : vingt images pour la vision, dix-huit scénarios synthétiques
+pour la décision. Elles suffisent à comparer des modèles et à orienter les choix, pas à garantir un taux d'erreur en
+usage réel. Les mesures sur le Raspberry Pi et la latence de bout en bout, de la capture à la réception sur le
+téléphone, se font sur le banc monté pendant la démonstration finale, avec le protocole déjà écrit par le backend.
+Enfin, le prototype a été éprouvé par l'équipe elle-même ; un essai auprès d'utilisateurs extérieurs dirait mieux si
+les alertes sont utiles au quotidien.

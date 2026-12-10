@@ -1,14 +1,142 @@
 % Sous-équipe 2 : Data. Section du chapitre 3, appelée par rapport/main chapters.
-% Retirer l'encadré \aRediger une fois la section écrite.
+% Cette section décrit le contrat 0.1.0 et le code réellement présents dans 02-data/.
 
 \section{Contrat d'interface et modèle de données}
 
-\aRediger{2 (Data)}{Décrire le contrat d'interface commun, l'objet contexte, le schéma SQLite et la politique de conservation.}
+Les six sous-équipes travaillent en parallèle sur une même chaîne. Pour qu'elles n'attendent pas les unes après les autres, la sous-équipe Data a fixé le langage commun de la chaîne : un contrat d'interface, un objet « contexte » qui résume la situation, et une base SQLite qui garde l'historique. Cette section présente ces trois éléments, puis la politique qui encadre les données conservées.
 
 \subsection{Le contrat d'interface JSON}
 
+Chaque maillon reçoit et produit des messages JSON. Le contrat est écrit sous la forme d'un schéma JSON (\emph{JSON Schema}, version 2020-12), qui permet à chaque équipe de vérifier automatiquement ses propres messages avant de les envoyer. Il est en version \texttt{0.1.0}, proposée à la validation des six référents ; toute modification passe ensuite par une demande de fusion relue par les équipes concernées.
+
+\paragraph*{Enveloppe commune.}
+Tous les messages portent les mêmes champs : la version du contrat (\texttt{schema\_version}), un identifiant unique (\texttt{id}), le type du message (\texttt{type}), un horodatage en UTC au format ISO~8601 avec le suffixe \texttt{Z} (\texttt{timestamp}) et l'émetteur (\texttt{source}). L'identifiant de l'événement (\texttt{event\_id}) est le fil rouge : il reste le même du premier capteur à la réponse de l'utilisateur, ce qui permet de retrouver, pour une alerte donnée, ce qui a été mesuré, vu, décidé et répondu. Un identifiant de scénario (\texttt{scenario\_id}) est facultatif et relie un message à un scénario du jeu de test.
+
+\paragraph*{Sept types de messages.}
+Le contrat décrit un message par maillon de la chaîne (tableau~\ref{tab:messages}).
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{|l|l|p{5.8cm}|}
+\hline
+\textbf{Type} & \textbf{De $\rightarrow$ vers} & \textbf{Contenu} \\
+\hline
+\texttt{sensor.measurement} & Capteurs $\rightarrow$ Data & une mesure (porte, mouvement, luminosité) \\
+\hline
+\texttt{image.captured} & Caméra $\rightarrow$ Data & une image brute \\
+\hline
+\texttt{image.selected} & Data $\rightarrow$ Vision & l'image retenue après prétraitement \\
+\hline
+\texttt{vision.objects} & Vision $\rightarrow$ Backend & les objets vus et leur confiance \\
+\hline
+\texttt{context.updated} & Data $\rightarrow$ Backend & l'objet contexte \\
+\hline
+\texttt{decision.created} & Backend $\rightarrow$ applications & la décision et sa justification \\
+\hline
+\texttt{user.response} & Mobile $\rightarrow$ Backend & la réponse de l'utilisateur \\
+\hline
+\end{tabular}
+\caption{Les messages du contrat d'interface}
+\label{tab:messages}
+\end{table}
+
+\paragraph*{Vocabulaires fermés.}
+Les valeurs possibles sont limitées à des listes fixes, pour que deux équipes écrivent toujours la même chose : trois objets (\texttt{phone}, \texttt{keys}, \texttt{wallet}), trois sources d'image (\texttt{raspberry}, \texttt{phone}, \texttt{webcam}), deux sources de capteurs (\texttt{raspberry}, \texttt{simulator}), trois capteurs (\texttt{door}, \texttt{motion}, \texttt{luminosity}) et deux réponses de l'utilisateur (\texttt{remind\_5min}, \texttt{ignore}). La source d'image est une information du contrat, de sorte que la chaîne fonctionne de la même façon avec la caméra du Raspberry Pi, celle d'un téléphone ou une webcam. Les chemins d'image sont relatifs : le schéma refuse les chemins absolus, les adresses et les remontées de dossier (\texttt{..}).
+
+\paragraph*{Distinguer le vu de l'interprété.}
+Le schéma traduit en règles l'un des principes du projet. Le message de la Vision ne contient que des objets et des confiances : jamais une phrase sur un oubli. La conclusion appartient à la décision, qui formule une invitation à vérifier. Le schéma impose aussi la cohérence de la décision : une alerte exige un statut « évalué », au moins un objet à vérifier et au moins une observation de la Vision ; avec le statut « données insuffisantes », il n'y a jamais d'alerte. Un exemple de message de la Vision :
+
+\begin{verbatim}
+{
+  "schema_version": "0.1.0",
+  "id": "msg_objets_vus",
+  "type": "vision.objects",
+  "timestamp": "2026-11-27T08:31:07Z",
+  "source": "phone",
+  "event_id": "evt_0042",
+  "image_id": "img_0042_selected",
+  "objects_seen": [
+    {"label": "phone", "confidence": 0.93},
+    {"label": "keys", "confidence": 0.81}
+  ]
+}
+\end{verbatim}
+
+Le schéma valide un message isolé. Les références entre messages (par exemple une décision qui cite un contexte) et la fraîcheur des mesures sont vérifiées par les modules eux-mêmes.
+
 \subsection{L'objet « contexte »}
+
+L'objet contexte est le message \texttt{context.updated}. Il résume ce que l'on sait de la situation en dehors de l'image, et il est transmis au Backend avec les objets vus. Il est construit par la fonction \texttt{build\_context} du module \texttt{backend\_context.py}, puis validé par le schéma. Il contient trois blocs.
+
+\begin{itemize}
+  \item \textbf{Les mesures.} Pour chaque capteur, la dernière mesure disponible dans les 30 secondes qui précèdent le contexte. Une mesure plus ancienne, ou postérieure au contexte, est écartée. Une valeur inconnue est omise, jamais inventée.
+  \item \textbf{La qualité des données.} Elle indique quels capteurs ont répondu, l'âge maximal accepté pour une mesure, si une image exploitable existe et son identifiant. Quand le prétraitement a rejeté des images, leurs identifiants et leurs motifs (floue, trop sombre, invalide) sont conservés. Sans image exploitable, l'indicateur d'image vaut \texttt{false} et aucun identifiant d'image n'est transmis : le Backend sait alors qu'il ne peut pas conclure sur un objet absent.
+  \item \textbf{L'agenda.} Les rendez-vous connus qui commencent dans les deux heures suivantes, triés par heure. Une liste vide signifie qu'aucun rendez-vous n'est connu dans cette fenêtre.
+\end{itemize}
+
+La construction est défensive. Le module vérifie que l'image sélectionnée appartient au même événement et n'est pas postérieure au contexte, que chaque mesure est du bon type et du bon événement, et qu'un même identifiant de mesure ne désigne pas deux messages différents. L'identifiant du contexte est calculé à partir de son contenu (empreinte SHA-256 d'une écriture canonique du message) : le même contenu donne toujours le même identifiant, ce qui rend les retransmissions inoffensives. Les deux fenêtres de temps (30 secondes et deux heures) sont des paramètres de la fonction. Des tests unitaires couvrent l'exemple du contrat, le choix de la dernière mesure, les capteurs indisponibles, une image rejetée et la fenêtre d'agenda.
 
 \subsection{Le modèle de données SQLite}
 
+L'historique est lu et écrit par plusieurs équipes : le Backend y écrit, le tableau de bord web et l'application mobile le consultent. Le schéma, défini dans \texttt{alert\_history\_schema.sql}, doit permettre de retrouver, pour chaque alerte, ce qui a été vu, décidé et répondu. Il relie donc l'événement à l'image sélectionnée, au contexte, aux détections, à la décision du Backend et aux réponses de l'utilisateur. La base conserve le chemin de l'image préparée, pas l'image elle-même, ce qui facilite la suppression des images selon la politique de conservation.
+
+Le module d'accès garantit la cohérence des données :
+\begin{itemize}
+  \item l'import d'une trace complète se fait dans une \textbf{transaction} : si une référence est invalide, l'import entier est annulé ;
+  \item l'import est \textbf{idempotent} : une retransmission identique est acceptée sans créer de doublon ;
+  \item une \textbf{réponse tardive} de l'utilisateur est ajoutée à une alerte déjà enregistrée ; une réponse qui contredit la première est refusée ;
+  \item une \textbf{correction} depuis le tableau de bord conserve le label et la confiance d'origine, et indique la valeur corrigée ; corriger vers « aucun objet » signale une fausse détection ;
+  \item les clés étrangères sont activées et l'intégrité de la base est contrôlée à l'ouverture.
+\end{itemize}
+
+Une vue, \texttt{alert\_history}, présente l'historique à plat : une ligne par couple détection--réponse. Toutes les décisions restent dans la table des décisions. Le tableau~\ref{tab:historique} montre le résultat obtenu en rejouant l'événement d'exemple, qui retrouve bien le trajet « vu, décidé, répondu ».
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{|l|c|l|l|}
+\hline
+\textbf{Objet détecté} & \textbf{Confiance} & \textbf{Objet à vérifier} & \textbf{Réponse} \\
+\hline
+Clés & 0,81 & Portefeuille & Rappeler dans 5 min \\
+\hline
+Téléphone & 0,93 & Portefeuille & Rappeler dans 5 min \\
+\hline
+\end{tabular}
+\caption{Extrait de la vue \texttt{alert\_history} pour l'événement d'exemple}
+\label{tab:historique}
+\end{table}
+
+La table des réglages initialise la collecte et le consentement à « faux » : rien ne démarre sans action explicite de l'utilisateur. Les plages horaires de fonctionnement et l'intervalle minimal entre deux alertes restent à paramétrer.
+
 \subsection{Politique de conservation et de consentement}
+
+Le projet observe un lieu de vie. La politique retenue limite donc ce qui est gardé et laisse l'utilisateur maître de ses données. Tout reste en local : les images ne quittent jamais l'appareil.
+
+\paragraph*{Activation, suspension et suppression.}
+Aucun capteur ni aucune caméra ne démarre sans le consentement explicite de l'utilisateur, donné dans l'application mobile, et un indicateur visible montre que la collecte est active. L'utilisateur peut suspendre la collecte à tout moment, avec effet immédiat, et la reprise exige une action explicite. Il peut effacer son historique depuis le tableau de bord web, par événement, pour les images seules ou en totalité ; la suppression est définitive et efface les lignes de la base comme les fichiers d'images.
+
+\paragraph*{Durées de conservation.}
+Les images sont les données les plus sensibles : elles sont conservées moins longtemps que les événements (tableau~\ref{tab:durees}). Un script de purge quotidien est prévu pour appliquer ces durées, et supprimer un événement supprime aussi ses images.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{|p{5cm}|c|p{5.4cm}|}
+\hline
+\textbf{Donnée} & \textbf{Durée} & \textbf{Justification} \\
+\hline
+Images brutes & 24 heures & les plus sensibles ; elles ne servent qu'à la sélection \\
+\hline
+Image sélectionnée & 7 jours & permet de revoir ce qui a été vu et de corriger une observation \\
+\hline
+Événements (détections, décisions, réponses) & 30 jours & texte seul, nécessaire aux indicateurs et aux routines \\
+\hline
+Réglages et consentement & jusqu'à suppression & nécessaires au fonctionnement \\
+\hline
+\end{tabular}
+\caption{Durées de conservation des données}
+\label{tab:durees}
+\end{table}
+
+\paragraph*{Pendant les essais.}
+Les personnes présentes dans le champ des capteurs sont informées, et les essais ont lieu dans des lieux autorisés. Les prises de vue cadrent les objets et les mains, jamais les visages, et aucune photo où l'on reconnaît une personne n'est déposée dans le dépôt du projet.
