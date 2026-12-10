@@ -1,14 +1,33 @@
 % Sous-équipe 4 : Décision et backend. Section du chapitre 2, appelée par rapport/main chapters.
-% Retirer l'encadré \aRediger une fois la section écrite.
 
 \section{Petits modèles de langage et fusion multimodale}
 
-\aRediger{4 (Décision et backend)}{Présenter les petits modèles de langage candidats, leur exécution locale (quantification, Ollama) et les approches de fusion.}
-
 \subsection{Des grands aux petits modèles de langage}
+
+Le petit modèle de langage (SLM) traite une tâche de rédaction bornée. Il reçoit les
+faits validés par le moteur de règles et produit en français une invitation à vérifier
+l'objet et une justification. Ce rôle limite le nombre d'appels et facilite la validation
+du texte avant affichage.
 
 \subsection{Phi, Qwen et Mistral}
 
+Les essais comparatifs utilisent Phi-4 Mini, Qwen3 4B et Ministral 3B, de la famille
+Mistral. Les trois modèles ont été évalués avec le même format de réponse et les mêmes
+scénarios. Le chapitre d'évaluation présente les résultats de décision directe et ceux
+de rédaction dans la chaîne hybride.
+
 \subsection{Quantification et exécution locale}
 
+Les modèles sont servis localement par Ollama. La quantification réduit la taille des
+poids et la mémoire nécessaire à l'inférence. Le candidat retenu pour les essais
+d'intégration est Phi-4 Mini dans sa variante quantifiée \texttt{Q4\_K\_M}. La latence
+dépend du matériel utilisé et de l'état de chargement du modèle.
+
 \subsection{Fusion de données multimodales et règles de décision}
+
+La fusion associe les mesures des capteurs, la qualité de la capture, les objets
+détectés par Vision et les rendez-vous imminents rattachés à l'événement.
+Une règle vérifie d'abord si les éléments observés autorisent une alerte. Une
+non-détection sur une image exploitable autorise une invitation à vérifier un objet
+habituel. La qualité insuffisante de l'image ou l'échec de Vision entraîne un
+diagnostic de données insuffisantes.

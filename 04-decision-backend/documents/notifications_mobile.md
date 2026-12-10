@@ -29,4 +29,16 @@ Pour livrer une notification réelle sur téléphone dès S3 sans bloquer sur la
    cd 04-decision-backend/code
    python api/send_test_notification.py --topic lifewise-s3-<votre-nom>
    ```
-4. Vérifier que la notification s'affiche sur l'écran du téléphone et apparaît dans `GET /api/v1/history`.
+4. Vérifier que le message de test s'affiche sur le téléphone.
+
+## Vérifier les actions du scénario pilote
+
+Démarrer le backend de démonstration avec `LIFEWISE_PUBLIC_URL` pointant vers une adresse accessible
+par le téléphone, par exemple l'adresse locale de l'ordinateur sur le même Wi-Fi. Configurer le même
+topic dans l'API et l'application ntfy. Générer deux alertes distinctes avec le
+[pilote image](evaluation_s4.md). Une notification de test seule ne contient pas d'actions.
+
+- Sur la première alerte, sélectionner **Ignorer**, puis vérifier la réponse `ignore` dans `GET /api/v1/history`.
+- Sur la deuxième, sélectionner **Rappeler dans 5 min**. Vérifier la réponse `remind_5min` dans l'historique et
+  la réception du rappel à échéance. Laisser le backend en marche pendant l'essai.
+- Pour une mesure S4, relever l'heure de réception et l'`event_id` de la capture correspondante.

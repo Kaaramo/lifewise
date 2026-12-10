@@ -10,11 +10,12 @@ from typing import Any
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.encoders import jsonable_encoder
 from fastapi.responses import JSONResponse
 
 from .config import AppConfig
 from .database import Database
-from .decision_service import evaluate_and_persist
+from .decision_service import contract_decision, evaluate_and_persist
 from .models import (
     AlertListResponse,
     AlertOut,
@@ -27,6 +28,7 @@ from .models import (
     SettingsOut,
     SettingsUpdateRequest,
     TestNotificationRequest,
+    UserResponseMessage,
 )
 from .notifications import HttpSender, NotificationService
 
@@ -113,14 +115,15 @@ def create_app(
 
     @app.exception_handler(RequestValidationError)
     async def validation_exception_handler(_: Request, exc: RequestValidationError) -> JSONResponse:
+        errors = jsonable_encoder(exc.errors(), exclude={"ctx"})
         # Si le JSON brut est invalide (json_invalid), retourner 400 conformément au contrat API.
         for err in exc.errors():
             if err.get("type") == "json_invalid":
                 return JSONResponse(
                     status_code=400,
-                    content={"detail": "JSON invalide.", "errors": exc.errors()},
+                    content={"detail": "JSON invalide.", "errors": errors},
                 )
-        return JSONResponse(status_code=422, content={"detail": exc.errors()})
+        return JSONResponse(status_code=422, content={"detail": errors})
 
     # ------------------------------------------------------------------
     # Santé
@@ -157,13 +160,17 @@ def create_app(
         summary="Exécuter le pipeline décisionnel et notifier si autorisé",
     )
     def create_decision(body: DecisionCreateRequest) -> dict[str, Any]:
-        stored, should_notify = evaluate_and_persist(
-            payload=body.model_dump(),
-            db=database,
-            config=cfg,
-            use_slm=body.use_slm,
-        )
-        notification_record: dict[str, Any] | None = None
+        payload = body.model_dump(mode="json", exclude_unset=True)
+        try:
+            stored, should_notify = evaluate_and_persist(
+                payload=payload,
+                db=database,
+                config=cfg,
+                use_slm=body.use_slm,
+            )
+        except ValueError as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
+        notification_record = stored.pop("notification", None)
         if should_notify and stored["alert_id"] and stored["message"]:
             notification_record = notifier.send_alert(
                 alert_id=stored["alert_id"],
@@ -173,7 +180,11 @@ def create_app(
                 justification=stored["justification"] or "",
                 kind="initial",
             )
-        return {**stored, "notification": notification_record}
+        return {
+            **stored,
+            "notification": notification_record,
+            "decision_created": contract_decision(stored, payload),
+        }
 
     # ------------------------------------------------------------------
     # Alertes & Réponses (4.5 + 4.6 + 4.7)
@@ -228,6 +239,24 @@ def create_app(
             raise HTTPException(status_code=404, detail=f"Alerte introuvable: {alert_id}") from exc
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    @app.post("/api/v1/responses", response_model=AlertResponseOut, tags=["Alertes & Réponses"])
+    def receive_mobile_response(body: UserResponseMessage) -> dict[str, Any]:
+        alert_id = database.find_alert_id(body.event_id, body.decision_id)
+        if alert_id is None:
+            raise HTTPException(status_code=404, detail="Alerte introuvable pour cette décision.")
+        try:
+            return database.record_response(
+                alert_id=alert_id,
+                action=body.action,
+                response_id=body.id,
+                remind_delay_seconds=cfg.reminder_delay_seconds,
+                responded_at=body.timestamp.isoformat(),
+            )
+        except KeyError as exc:
+            raise HTTPException(status_code=404, detail="Alerte introuvable.") from exc
+        except ValueError as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
 
     # ------------------------------------------------------------------
     # Historique & Corrections (4.5 + 4.7)

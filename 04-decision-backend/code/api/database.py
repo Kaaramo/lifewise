@@ -135,10 +135,14 @@ class Database:
         pipeline_result: dict[str, Any],
         suppress_alert: bool = False,
         suppression_reason: str | None = None,
+        suppression_justification: str | None = None,
+        request_digest: str | None = None,
         created_at: str | None = None,
     ) -> dict[str, Any]:
         now_iso = created_at or utc_iso()
-        context_id = context_payload.get("context_id") or f"ctx_{uuid.uuid4().hex[:12]}"
+        supplied_context_id = context_payload.get("context_id")
+        supplied_vision_id = vision_payload.get("vision_id")
+        context_id = supplied_context_id or f"ctx_{uuid.uuid4().hex[:12]}"
         vision_id = vision_payload.get("vision_id") or f"vis_{uuid.uuid4().hex[:12]}"
         decision_id = f"dec_{uuid.uuid4().hex[:12]}"
 
@@ -148,7 +152,7 @@ class Database:
                 "decision": "no_alert",
                 "item": None,
                 "message": None,
-                "justification": suppression_reason or "Alerte suspendue par les réglages utilisateur.",
+                "justification": suppression_justification or "Alerte suspendue par les réglages utilisateur.",
                 "reason_code": suppression_reason or "SUPPRESSED_BY_SETTINGS",
             }
 
@@ -159,6 +163,45 @@ class Database:
 
         alert_id: str | None = None
         with self.connect() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            if supplied_context_id:
+                existing = conn.execute(
+                    """SELECT d.*, a.id AS alert_id, v.status AS vision_status, i.digest
+                       FROM decisions d
+                       JOIN vision_results v ON v.id = d.vision_id
+                       LEFT JOIN alerts a ON a.decision_id = d.id
+                       LEFT JOIN decision_inputs i ON i.decision_id = d.id
+                       WHERE d.context_id = ?""",
+                    (supplied_context_id,),
+                ).fetchone()
+                if existing is not None:
+                    if (
+                        existing["event_id"] != event_id
+                        or (supplied_vision_id and existing["vision_id"] != supplied_vision_id)
+                        or (not supplied_vision_id and existing["vision_status"] != "unavailable")
+                        or (existing["digest"] is not None and existing["digest"] != request_digest)
+                    ):
+                        raise ValueError("Cet identifiant de contexte est déjà associé à une autre décision.")
+                    notification = conn.execute(
+                        """SELECT id, alert_id, event_id, channel, target, kind,
+                                  status, http_status, error, sent_at
+                           FROM notifications WHERE alert_id = ? AND kind = 'initial'
+                           ORDER BY sent_at LIMIT 1""",
+                        (existing["alert_id"],),
+                    ).fetchone()
+                    return {
+                        **dict(existing),
+                        "decision_id": existing["id"],
+                        "alert": bool(existing["alert"]),
+                        "missing_objects": json.loads(existing["missing_objects_json"]),
+                        "notification": dict(notification) if notification else None,
+                        "idempotent_replay": True,
+                    }
+            if supplied_vision_id and conn.execute(
+                "SELECT 1 FROM vision_results WHERE id = ?", (supplied_vision_id,)
+            ).fetchone():
+                raise ValueError("Cet identifiant de résultat Vision est déjà associé à une décision.")
+
             conn.execute(
                 "INSERT OR IGNORE INTO events (id, source, created_at) VALUES (?, ?, ?)",
                 (event_id, source, now_iso),
@@ -232,6 +275,12 @@ class Database:
                     now_iso,
                 ),
             )
+
+            if request_digest is not None:
+                conn.execute(
+                    "INSERT INTO decision_inputs (decision_id, digest) VALUES (?, ?)",
+                    (decision_id, request_digest),
+                )
 
             if is_alert:
                 alert_id = f"alt_{uuid.uuid4().hex[:12]}"
@@ -320,6 +369,14 @@ class Database:
             ).fetchone()
         return self._row_to_alert(row) if row else None
 
+    def find_alert_id(self, event_id: str, decision_id: str) -> str | None:
+        with self.connect() as conn:
+            row = conn.execute(
+                "SELECT id FROM alerts WHERE event_id = ? AND decision_id = ?",
+                (event_id, decision_id),
+            ).fetchone()
+        return row["id"] if row else None
+
     @staticmethod
     def _row_to_alert(row: sqlite3.Row) -> dict[str, Any]:
         return {
@@ -367,6 +424,7 @@ class Database:
         resp_id = response_id or f"rsp_{uuid.uuid4().hex[:12]}"
 
         with self.connect() as conn:
+            conn.execute("BEGIN IMMEDIATE")
             if response_id:
                 existing = conn.execute(
                     "SELECT * FROM responses WHERE id = ?", (response_id,)

@@ -19,6 +19,10 @@ uvicorn api.app:app --reload --host 0.0.0.0 --port 8000
 Documentation interactive Swagger UI : `http://localhost:8000/docs`  
 Schéma OpenAPI JSON : `http://localhost:8000/openapi.json`
 
+Pour traiter une image, rejouer les 18 scénarios ou produire le tableau S4, suivre le
+[protocole du pilote](../../documents/evaluation_s4.md). Pour la première exécution,
+utiliser une base SQLite dédiée à la démonstration.
+
 ## Variables d'environnement principales
 
 | Variable | Défaut | Rôle |

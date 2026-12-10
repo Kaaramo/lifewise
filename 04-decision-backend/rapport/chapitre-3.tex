@@ -1,14 +1,32 @@
 % Sous-équipe 4 : Décision et backend. Section du chapitre 3, appelée par rapport/main chapters.
-% Retirer l'encadré \aRediger une fois la section écrite.
 
 \section{Conception du moteur de décision et du backend}
 
-\aRediger{4 (Décision et backend)}{Décrire les règles, le rôle du SLM, l'architecture du service qui enchaîne les modules et l'API commune aux applications.}
-
 \subsection{Règles de validation du scénario pilote}
+
+Une alerte est autorisée seulement si un indice de départ est présent, si une image
+exploitable a été analysée et si un objet attendu n'a pas été reconnu. Une absence
+d'indice de départ produit une décision sans alerte. Lorsque les données essentielles
+manquent, le moteur signale une information insuffisante. Un rendez-vous dans
+l'heure qui suit le contexte peut compléter la justification.
 
 \subsection{Rôle du petit modèle de langage}
 
+Le moteur fixe l'action et l'objet à vérifier. Le SLM rédige ensuite le message et la
+justification. Le backend contrôle le format, la mention de l'objet et le caractère
+prudent de la formulation. Si le modèle est indisponible ou si la rédaction échoue
+aux contrôles, il reprend le texte déterministe.
+
 \subsection{Architecture logicielle du service}
 
+Le pilote soumet une capture au prétraitement Data puis transmet l'image
+sélectionnée au module Vision. Le service relie le contexte et le résultat de
+Vision par leur événement et leur identifiant d'image. La décision, ses références
+et les réponses utilisateur alimentent l'historique local SQLite.
+
 \subsection{Conception de l'API}
+
+L'API REST commune publie les décisions, les alertes, les réponses, l'historique et
+les réglages. Les applications peuvent relier une alerte à la décision et à
+l'observation enregistrées. Un identifiant stable permet de reconnaître une
+retransmission et d'éviter une deuxième notification pour le même envoi.

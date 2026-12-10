@@ -64,7 +64,13 @@ CREATE TABLE IF NOT EXISTS decisions (
     created_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_decisions_event ON decisions(event_id);
+CREATE INDEX IF NOT EXISTS idx_decisions_context ON decisions(context_id);
 CREATE INDEX IF NOT EXISTS idx_decisions_created ON decisions(created_at DESC);
+
+CREATE TABLE IF NOT EXISTS decision_inputs (
+    decision_id TEXT PRIMARY KEY NOT NULL REFERENCES decisions(id) ON DELETE CASCADE,
+    digest TEXT NOT NULL
+);
 
 CREATE TABLE IF NOT EXISTS alerts (
     id TEXT PRIMARY KEY NOT NULL,
@@ -112,3 +118,17 @@ CREATE TABLE IF NOT EXISTS settings (
     key TEXT PRIMARY KEY NOT NULL,
     value_json TEXT NOT NULL CHECK (json_valid(value_json))
 );
+
+-- Projection de lecture utilisée par Data pour les alertes et leurs réponses.
+CREATE VIEW IF NOT EXISTS alert_history AS
+SELECT d.event_id, d.id AS decision_id, d.created_at AS decision_at,
+       c.selected_image_id AS image_id, CAST(NULL AS TEXT) AS image_path,
+       d.context_id, d.vision_id, o.label AS observed_label, o.confidence,
+       o.corrected, CASE WHEN o.corrected = 1 THEN o.corrected_label ELSE o.label END AS reviewed_label,
+       d.status, d.missing_objects_json, d.message, d.justification,
+       r.id AS response_id, r.canonical_action AS action, r.responded_at AS response_at
+FROM decisions d
+JOIN contexts c ON c.id = d.context_id
+LEFT JOIN observations o ON o.vision_id = d.vision_id
+LEFT JOIN responses r ON r.decision_id = d.id
+WHERE d.alert = 1;

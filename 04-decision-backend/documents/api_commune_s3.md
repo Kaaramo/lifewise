@@ -3,7 +3,8 @@
 **Base URL (local)** : `http://localhost:8000/api/v1`  
 **Swagger UI interactif** : `http://localhost:8000/docs`
 
-Cette API implémente le contrat défini dans [`contrat_api_proposition.md`](contrat_api_proposition.md) et assure la compatibilité avec les messages `0.1.0` de Data/Vision ([`docs/contrat-interface.md`](../../docs/contrat-interface.md)) ainsi qu'avec les besoins de l'application Web et de l'application Mobile.
+L'API conserve le format de la [proposition S2](contrat_api_proposition.md) et accepte les messages de la
+[proposition Data/Vision 0.1.0](https://github.com/Kaaramo/lifewise/blob/99d7af3e2bf602ed0e9848b5f12b928079108877/docs/contrat-interface.md).
 
 ## Endpoints
 
@@ -14,6 +15,7 @@ Cette API implémente le contrat défini dans [`contrat_api_proposition.md`](con
 | `GET` | `/api/v1/alerts` | Liste les alertes (`pending`, `reminded`, `ignored`) |
 | `GET` | `/api/v1/alerts/{alert_id}` | Détail d'une alerte |
 | `POST` | `/api/v1/alerts/{alert_id}/responses` | Enregistre `remind_in_5_minutes` (`remind_5min`) ou `ignore` |
+| `POST` | `/api/v1/responses` | Accepte un message mobile `user.response` 0.1.0 |
 | `GET` | `/api/v1/history` | Retourne l'historique complet depuis SQLite |
 | `POST` | `/api/v1/history/{event_id}/corrections` | Enregistre une correction d'observation |
 | `DELETE` | `/api/v1/history` | Réinitialise l'historique (démonstration) |
@@ -23,6 +25,20 @@ Cette API implémente le contrat défini dans [`contrat_api_proposition.md`](con
 | `POST` | `/api/v1/reminders/dispatch` | Déclenche les rappels arrivés à échéance |
 
 ## Exemples d'appels
+
+### Messages Data, Vision et Mobile
+
+Envoyer les messages Data et Vision dans une même requête `POST /api/v1/decisions`. Placer le message
+`context.updated` dans `context`, le message `vision.objects` dans `vision` et leur `event_id` commun au
+niveau supérieur. Si Data a rejeté l'image, utiliser `"vision": null`. La réponse renvoie un message
+`decision.created` dans le champ du même nom, avec les références d'origine, une justification, le statut et
+le texte à afficher. Deux envois identiques des mêmes messages retrouvent la décision enregistrée. Un même
+identifiant réutilisé pour d'autres données entraîne une réponse `409`.
+
+Le mobile peut envoyer `user.response` à `POST /api/v1/responses` avec `schema_version: "0.1.0"`,
+`type: "user.response"`, `source: "mobile"`, un `id` stable, le `timestamp` horodaté, les `event_id` et
+`decision_id` de l'alerte et l'action `remind_5min` ou `ignore`. Les boutons ntfy utilisent déjà la route
+`/api/v1/alerts/{alert_id}/responses`.
 
 ### 1. Exécuter une décision (`POST /api/v1/decisions`)
 

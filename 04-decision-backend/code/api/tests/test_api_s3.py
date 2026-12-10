@@ -343,3 +343,126 @@ def test_invalid_json_returns_400_and_test_notification(tmp_path: Path) -> None:
     assert test_notif.status_code == 200
     assert test_notif.json()["kind"] == "test"
     assert test_notif.json()["status"] == "sent"
+
+
+def _data_request():
+    return {
+        "event_id": "evt-42",
+        "source": "phone",
+        "context": {
+            "schema_version": "0.1.0",
+            "type": "context.updated",
+            "id": "ctx-42",
+            "event_id": "evt-42",
+            "source": "data",
+            "timestamp": "2026-11-27T08:31:07Z",
+            "scenario_id": "s4-example",
+            "measurements": [
+                {"sensor": "door", "value": "open"},
+                {"sensor": "motion", "value": False},
+            ],
+            "quality": {"image_usable": True, "selected_image_id": "img-42"},
+            "agenda": [{"id": "meeting", "title": "Réunion", "start": "2026-11-27T08:45:00Z"}],
+        },
+        "vision": {
+            "schema_version": "0.1.0",
+            "type": "vision.objects",
+            "id": "vis-42",
+            "event_id": "evt-42",
+            "image_id": "img-42",
+            "source": "phone",
+            "objects_seen": [
+                {"label": "keys", "confidence": 0.95},
+                {"label": "phone", "confidence": 0.9},
+            ],
+        },
+    }
+
+
+@pytest.mark.parametrize(
+    ("variant", "expected_reason"),
+    [
+        ("closed", "NO_DEPARTURE"),
+        ("no_measurements", "DEPARTURE_UNKNOWN"),
+        ("rejected", "IMAGE_UNUSABLE"),
+        ("vision_failure", "VISION_FAILURE"),
+    ],
+)
+def test_data_context_is_used_before_alerting(tmp_path: Path, variant: str, expected_reason: str) -> None:
+    sent_calls: list[dict] = []
+    client, _ = _make_test_client(tmp_path, sent_calls)
+    payload = _data_request()
+    if variant == "closed":
+        payload["context"]["measurements"][0]["value"] = "closed"
+    elif variant == "no_measurements":
+        payload["context"]["measurements"] = []
+    elif variant == "rejected":
+        payload["context"]["quality"] = {"image_usable": False, "selected_image_id": None}
+        payload["vision"] = None
+    else:
+        payload["vision"].update(status="error", error={"code": "inference_failed"})
+    response = client.post("/api/v1/decisions", json=payload)
+    assert response.status_code == 201
+    body = response.json()
+    assert body["alert"] is False
+    assert body["reason_code"] == expected_reason
+    assert body["justification"]
+    assert body["decision_created"]["justification"] == body["justification"]
+    assert sent_calls == []
+
+
+def test_contract_decision_keeps_references_and_mobile_reply(tmp_path: Path) -> None:
+    sent_calls: list[dict] = []
+    client, db = _make_test_client(tmp_path, sent_calls)
+    payload = _data_request()
+    first = client.post("/api/v1/decisions", json=payload)
+    assert first.status_code == 201
+    decision = first.json()["decision_created"]
+    assert decision["type"] == "decision.created"
+    assert decision["schema_version"] == "0.1.0"
+    assert decision["alert"] is True
+    assert decision["context_id"] == "ctx-42"
+    assert decision["observation_ids"] == ["vis-42"]
+    assert decision["scenario_id"] == "s4-example"
+    assert decision["missing_objects"] == ["wallet"]
+    assert "rendez-vous" in decision["justification"]
+    replay = client.post("/api/v1/decisions", json=payload)
+    assert replay.status_code == 201
+    assert replay.json()["decision_created"] == decision
+    assert replay.json()["notification"] == first.json()["notification"]
+    assert len(sent_calls) == 1
+    payload["context"]["measurements"][0]["value"] = "closed"
+    assert client.post("/api/v1/decisions", json=payload).status_code == 409
+
+    reply = {
+        "schema_version": "0.1.0", "type": "user.response", "id": "reply-42", "source": "mobile",
+        "timestamp": "2026-11-27T08:31:10Z", "event_id": "evt-42", "decision_id": decision["id"],
+        "action": "remind_5min",
+    }
+    response = client.post("/api/v1/responses", json=reply)
+    assert response.status_code == 200
+    assert response.json()["remind_at"] == "2026-11-27T08:36:10Z"
+    assert client.post("/api/v1/responses", json=reply).json()["idempotent_replay"] is True
+    history = client.get("/api/v1/history").json()
+    assert history["count"] == 1
+    assert history["items"][0]["responses"][0]["canonical_action"] == "remind_5min"
+    with db.connect() as conn:
+        rows = conn.execute(
+            """SELECT decision_id, image_id, observed_label, action
+               FROM alert_history ORDER BY observed_label"""
+        ).fetchall()
+    assert [tuple(row) for row in rows] == [
+        (decision["id"], "img-42", "keys", "remind_5min"),
+        (decision["id"], "img-42", "phone", "remind_5min"),
+    ]
+
+
+@pytest.mark.parametrize(
+    ("field", "value"), [("event_id", "wrong-event"), ("image_id", "wrong-image"), ("source", "webcam")]
+)
+def test_data_and_vision_must_refer_to_same_capture(tmp_path: Path, field: str, value: str) -> None:
+    client, _ = _make_test_client(tmp_path, [])
+    payload = _data_request()
+    payload["vision"][field] = value
+    assert client.post("/api/v1/decisions", json=payload).status_code == 422
+    assert client.get("/api/v1/history").json()["count"] == 0

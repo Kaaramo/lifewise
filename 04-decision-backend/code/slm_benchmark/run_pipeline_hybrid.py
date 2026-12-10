@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from benchmark_hybrid import evaluate_text, query
-from decision_rules import LABELS_FR, decide
+from decision_rules import LABELS_FR, REASON_TEXT, decide
 
 HERE = Path(__file__).resolve().parent
 
@@ -47,8 +47,13 @@ def execute(case: dict, model: str | None = None, host: str = 'http://localhost:
                 answer['justification'] = text['justification']
         except Exception as exc:
             error = f'{type(exc).__name__}: {str(exc)[:120]}'
-    if rule['decision'] == 'verification_recommended' and 'justification' not in answer:
-        answer['justification'] = fallback_justification(rule['item'])
+    if rule['decision'] == 'verification_recommended':
+        if 'justification' not in answer:
+            answer['justification'] = fallback_justification(rule['item'])
+        if case['context'].get('calendar_event_soon'):
+            answer['justification'] += " Un rendez-vous est prévu dans l'heure."
+    else:
+        answer['justification'] = REASON_TEXT[rule['reason_code']]
     result = {
         'schema_version': '1.0-prototype',
         'event_id': case['id'],
