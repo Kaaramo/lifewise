@@ -47,7 +47,7 @@ La solution est une chaîne de sept étapes, de la caméra jusqu'à l'historique
 Quatre principes s'imposent à toutes les sous-équipes.
 
 \begin{itemize}
-  \item \textbf{Exécution locale.} Les traitements restent sur l'appareil ; aucune image n'est envoyée à un service distant.
+  \item \textbf{Données protégées.} Les mesures restent sur l'appareil ; seules les images retenues sont envoyées, chiffrées, au service de vision, qui ne les conserve pas.
   \item \textbf{Plusieurs sources d'image.} La caméra du Raspberry Pi, celle du téléphone ou une webcam peuvent alimenter la chaîne sans changer les modules. Le Raspberry Pi est le banc d'essai de l'Edge AI.
   \item \textbf{Un contrat d'interface commun.} Chaque étape reçoit et produit du JSON au format écrit par la sous-équipe Data ; un changement de format se propose et se relit.
   \item \textbf{Distinguer le vu de l'interprété.} La vision dit ce qu'elle voit, avec sa confiance ; la décision formule une invitation à vérifier, jamais un constat d'oubli.
