@@ -2,14 +2,14 @@
 
 Les notebooks GPU reprennent les modèles, images, prompts et paramètres des protocoles existants, avec des sorties séparées. Ils nécessitent une carte NVIDIA utilisable par CUDA et un serveur Ollama capable de l'utiliser. Ils arrêtent l'exécution si PyTorch ne voit pas CUDA ou si Ollama ne signale aucune VRAM utilisée. Une utilisation partielle du GPU par Ollama reste possible : consulte `ollama ps` pour vérifier la répartition CPU/GPU.
 
-1. Rétablir le pilote NVIDIA si nécessaire et vérifier dans un terminal :
+1. Vérifier dans un terminal que la carte et le pilote NVIDIA sont accessibles :
 
    ```bash
-   C
+   nvidia-smi
    python -c "import torch; print(torch.__version__, torch.version.cuda, torch.cuda.is_available())"
    ```
 
-   `nvidia-smi` doit afficher la carte et la dernière commande doit afficher `True`. Sur cette machine, la RTX 3060 est détectée par PCI mais le pilote ne fonctionne pas actuellement. Il faut corriger le pilote avant de continuer ; une installation de bibliothèques Python seule ne suffit pas.
+   `nvidia-smi` doit afficher la carte et la dernière commande doit afficher `True`. Si les commandes échouent depuis un environnement isolé, vérifie qu'il a accès à la carte NVIDIA.
 
 2. Dans l'environnement Python choisi comme noyau Jupyter, installer les dépendances manquantes :
 

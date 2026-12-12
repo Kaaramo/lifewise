@@ -143,14 +143,77 @@ ont été mesurés sur notre ordinateur et non sur le Raspberry Pi.
 
 \subsection{Résultats sur GPU}
 
-\aRediger{3 (Vision (VLM), partie GPU : Yasser Nadi)}{Évaluer les réponses obtenues sur GPU avec le même
-protocole : mêmes 20 images, mêmes annotations, même seuil et même référence naïve, en relançant le notebook
-\texttt{02\_evaluation.ipynb} sur le fichier de réponses GPU. Donner le même tableau que le
-tableau~\ref{tab:vision-cpu-resultats}, puis commenter les erreurs qui disparaissent et celles qui restent.}
+Le notebook \texttt{02\_evaluation.ipynb} a été relancé sur les réponses GPU. Il utilise les mêmes 20 images,
+les mêmes annotations, le seuil de 0,50 et la référence « toujours keys ». Le
+tableau~\ref{tab:vision-gpu-resultats} présente les résultats de la tâche spécialisée, soit 60 cas par modèle.
+Les temps mesurent les appels locaux après chargement du modèle.
+
+\begin{table}[H]
+  \centering
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{lcccccc}
+    \toprule
+    & \textbf{Précision} & \textbf{Rappel} & \textbf{$F_1$} & \textbf{\makecell{Objets\\inventés}} & \textbf{\makecell{Temps\\médian}} & \textbf{\makecell{Temps\\p95}} \\
+    \midrule
+    Moondream2 & 0,55 & 0,42 & 0,48 & 26 \% & 0,56 s & 0,62 s \\
+    LLaVA 7B & 0,50 & 0,58 & 0,54 & 44 \% & 2,18 s & 3,60 s \\
+    YOLO-World & 0,40 & 0,08 & 0,13 & 9 \% & 0,0085 s & 0,0101 s \\
+    \midrule
+    \makecell[l]{Référence\\« toujours keys »} & 0,50 & 0,38 & 0,43 & 29 \% & -- & -- \\
+    \bottomrule
+  \end{tabular}
+  \caption{Résultats sur GPU, au seuil de 0,50 (tâche spécialisée, 20 images)}
+  \label{tab:vision-gpu-resultats}
+\end{table}
+
+\textbf{Moondream2.} Sur la scène encombrée \texttt{img18}, les clés sont trouvées et le portefeuille inventé
+sur processeur disparaît. Sur \texttt{img13}, en faible lumière, le modèle manque désormais les clés.
+Le nombre d'objets trouvés reste à 11 sur 26. Le modèle ne détecte toujours qu'un portefeuille sur dix et
+confond encore le téléphone fixe de \texttt{img08} avec un mobile.
+
+\textbf{LLaVA 7B.} Le modèle retire le portefeuille et le téléphone inventés sur \texttt{img18}. Sur
+\texttt{img06}, la tablette graphique s'accompagne désormais de deux nouvelles fausses annonces, un téléphone
+et un portefeuille. Sur \texttt{img09}, le téléphone et le portefeuille visibles sont tous les deux manqués.
+Le modèle annonce encore des clés sur les 20 images.
+
+\textbf{YOLO-World.} Au seuil de 0,50, les détections sont identiques sur les deux machines. Le détecteur trouve
+deux téléphones, en invente trois et ne trouve aucune clé ni aucun portefeuille.
 
 \subsection{Comparaison et choix du modèle final}
 
-\aRediger{3 (Vision (VLM), partie GPU : Yasser Nadi)}{Comparer les résultats sur processeur et sur GPU (justesse
-et temps), puis choisir le modèle final en explicitant les compromis entre qualité, temps de réponse, mémoire,
-coût du cloud et licence. Fixer le seuil de confiance du modèle retenu à partir de sa courbe de précision et de
-rappel. Conclure sur les limites restantes et la suite du travail.}
+\textbf{Comparaison des deux machines.} Le temps médian de la tâche spécialisée passe de 7,65 à 0,56~s pour
+Moondream2, de 81,41 à 2,18~s pour LLaVA et de 0,48 à 0,0085~s pour YOLO-World. Ces gains ont été mesurés sur
+deux machines distinctes. Le $F_1$ varie peu pour Moondream2 (de 0,47 à 0,48), baisse pour LLaVA (de 0,59 à
+0,54) et reste à 0,13 pour YOLO-World.
+
+\textbf{Choix pour le prototype.} Nous retenons Moondream2 pour le pilote. LLaVA trouve quatre objets de plus
+sur 26, mais annonce 15 objets absents contre 9 pour Moondream2 au seuil de comparaison. Moondream2 présente
+aussi le temps le plus court des deux VLM et laisse davantage de marge pour le transfert. Sa mémoire vidéo
+signalée par Ollama est de 1,15~Gio, contre 2,98~Gio pour LLaVA, qui utilise aussi la RAM. YOLO-World est plus
+rapide, mais son rappel de 0,08 est trop faible. La fiche de Moondream2 indique une licence
+Apache~2.0~[\ref{web:moondream}].
+
+\textbf{Coût du cloud.} La faible empreinte de Moondream2 permet d'envisager une instance GPU plus petite ou
+partagée, sous réserve de vérifier son débit et sa latence. Le coût dépendra du tarif de l'instance, des heures
+pendant lesquelles elle reste disponible et des frais réseau. Garder le modèle chargé réduit la latence des
+premières requêtes. Sur une instance dédiée à facturation horaire, les périodes sans requête restent
+facturées. Le coût réel sera calculé après le choix de l'hébergement.
+
+\textbf{Seuil de confiance.} La courbe de la figure~\ref{fig:vision-gpu-seuil} indique que les seuils de
+0,55 et 0,60 donnent le même meilleur $F_1$ parmi les seuils testés pour Moondream2. Nous retenons 0,55,
+le premier seuil testé qui écarte une fausse détection sans perdre de vrai positif. Il élimine le téléphone
+annoncé sur \texttt{img05}, une scène sans objet cible. Par rapport à 0,50, la précision passe de 0,55 à
+0,58, le rappel reste à 0,42 et le $F_1$ atteint 0,49.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.82\linewidth]{../03-vision/rapport/figures/moondream2-seuil-gpu.pdf}
+  \caption{Précision, rappel et $F_1$ de Moondream2 sur GPU selon le seuil de confiance}
+  \label{fig:vision-gpu-seuil}
+\end{figure}
+
+\textbf{Limites et suite.} Le seuil a été choisi sur les mêmes 20 images que celles de la comparaison.
+Il doit être vérifié sur un autre jeu d'images, avec davantage de portefeuilles, de scènes en faible lumière
+et d'objets partiellement cachés. L'essai sur le Raspberry Pi et l'instance cloud devra ensuite vérifier
+le délai complet, le comportement en cas de panne et la suppression des images après traitement.

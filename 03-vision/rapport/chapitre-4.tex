@@ -6,8 +6,8 @@
 
 Le module de vision a été réalisé en deux phases. La première, sur processeur seul, a servi à mettre en place les
 trois modèles candidats, à fixer un protocole de comparaison et à mesurer ce qu'un matériel sans accélérateur
-permet d'obtenir. La seconde reprend les mêmes modèles sur GPU, pour obtenir des résultats exploitables et choisir
-le modèle final. Cette section présente la mise en place commune, puis les deux phases et le déploiement retenu.
+permet d'obtenir. La seconde reprend les mêmes modèles sur le GPU d'un ordinateur portable, afin de comparer
+leurs performances et de choisir un modèle pour le prototype.
 
 \subsection{Mise en place des modèles candidats}
 
@@ -111,14 +111,54 @@ chapitre~5.
 
 \subsection{Expérimentation sur GPU}
 
-\aRediger{3 (Vision (VLM), partie GPU : Yasser Nadi)}{Présenter la machine GPU (carte, mémoire, pilote, système),
-les modèles et versions utilisés, et les réglages qui diffèrent de la phase sur processeur. Reprendre les mêmes 20
-images, les mêmes deux tâches et le même prompt du second protocole pour que les résultats soient comparables, et
-donner le même tableau de mesures que le tableau~\ref{tab:vision-cpu-materiel}.}
+\textbf{Machine de test.} Les essais ont été menés sur un ordinateur équipé d'une NVIDIA GeForce RTX 3060
+Laptop GPU avec 6~Gio de mémoire vidéo et de 16,4~Go de RAM. Le système utilisait le noyau Linux
+\texttt{6.14.0-37-generic}. Le pilote relevé lors des essais YOLO-World était la version \texttt{580.126.09}.
+Moondream2 (\texttt{moondream:latest}) et LLaVA (\texttt{llava:7b}) ont tourné avec Ollama~0.40.18, en
+quantification Q4\_0. YOLO-World (\texttt{yolov8s-worldv2.pt}) a tourné avec Ultralytics~8.4.137 et
+PyTorch~2.11.0 (CUDA~13.0), en précision 32~bits.
+
+\textbf{Protocole.} La campagne reprend les 20 images, les deux tâches et le prompt du second protocole. Pour
+les VLM, la température reste à 0, la graine à 42 et la génération est limitée à 300~tokens. Le plus grand côté
+des images reste limité à 1280~pixels. Ollama signale 1,15~Gio en mémoire vidéo sur les 1,15~Gio du modèle
+chargé pour Moondream2, et 2,98~Gio sur 4,51~Gio pour LLaVA. Ce dernier utilise donc aussi la RAM. Pour
+YOLO-World, le détecteur et l'encodeur de texte CLIP sont placés sur CUDA dès l'initialisation.
+
+\textbf{Mesures obtenues.} Le tableau~\ref{tab:vision-gpu-materiel} reprend les mesures des deux tâches.
+Les temps médians et maximaux excluent les appels de chargement. Pour YOLO-World, un appel d'échauffement
+est réalisé avant la série et le chronomètre démarre après la configuration du vocabulaire. Le pic de mémoire
+indique la RAM des processus mesurés.
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabular}{lccc}
+    \toprule
+    & \textbf{Moondream2} & \textbf{LLaVA 7B} & \textbf{YOLO-World} \\
+    \midrule
+    Chargement du modèle & 4,3 s & 6,0 s & hors mesure \\
+    Temps médian par image & 0,58 s & 3,67 s & 0,009 s \\
+    Temps maximal par image & 7,07 s & 15,92 s & 0,054 s \\
+    Pic de mémoire (RAM) & 3,56 Gio & 6,58 Gio & 1,81 Gio \\
+    Occupation moyenne du processeur & 45 \% & 52 \% & 11 \% \\
+    JSON valide (tâche spécialisée) & 20/20 & 20/20 & 20/20 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Comportement des modèles sur GPU (second protocole)}
+  \label{tab:vision-gpu-materiel}
+\end{table}
+
+Sur la tâche générale, certaines réponses des VLM dépassent 5~secondes même après le chargement. Le
+chapitre~5 donne les temps de la tâche spécialisée, qui correspond à l'appel prévu pour le relais.
 
 \subsection{Déploiement : le Raspberry Pi en relais et l'inférence dans le cloud}
 
-\aRediger{3 (Vision (VLM), partie GPU : Yasser Nadi)}{Décrire la mise en œuvre de l'architecture de relais
-présentée en section~\ref{sec:vision-conception} : ce que fait le Raspberry Pi, le service de vision dans le
-cloud (hébergement, GPU, interface d'appel), le transfert des images, et la façon dont sont tenues les trois
-exigences de robustesse, de temps de réponse et de confidentialité.}
+Cette campagne compare les modèles en local sur un ordinateur équipé d'un GPU. Le déploiement est une étape
+ultérieure. L'architecture décrite en section~\ref{sec:vision-conception} prévoit que le Raspberry Pi
+transmette les images sélectionnées à un service d'inférence sur GPU et publie le résultat dans
+\texttt{vision.objects}.
+
+Lors de l'intégration, il faudra vérifier le code \texttt{inference\_failed} en cas de coupure réseau, le délai
+de 5~secondes de la sélection de l'image à la publication du résultat, le chiffrement des transferts et
+l'absence de conservation des images après l'analyse. Les temps mesurés dans cette campagne couvrent les
+appels locaux aux modèles.
