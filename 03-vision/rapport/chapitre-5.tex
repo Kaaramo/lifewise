@@ -1,12 +1,156 @@
 % Sous-équipe 3 : Vision (VLM). Section du chapitre 5, appelée par rapport/main chapters.
-% Retirer l'encadré \aRediger une fois la section écrite.
+% Partie CPU (5.x.1 à 5.x.4) : Bachirou Konate. Partie GPU et choix final (5.x.5 et 5.x.6) : Yasser Nadi.
 
 \section{Évaluation du module de vision}
+\label{sec:vision-evaluation}
 
-\aRediger{3 (Vision (VLM))}{Présenter les résultats (objets bien vus, manqués, inventés), l'écart entre les deux montages et l'analyse des erreurs.}
+Cette section mesure la justesse des trois modèles candidats. Elle présente le protocole d'évaluation, les
+résultats et les erreurs observés sur processeur, puis les résultats sur GPU et le choix du modèle final.
 
-\subsection{Résultats par modèle et par caméra}
+\subsection{Protocole d'évaluation}
 
-\subsection{Comparaison ordinateur et Raspberry Pi}
+\textbf{Vérité terrain.} Les 20 images de test (tableau~\ref{tab:vision-images}) ont été annotées à la main :
+pour chaque image et chaque catégorie, on note si l'objet est visible ou non. Cela donne 60 cas à évaluer
+(20 images × 3 catégories), dont 26 où l'objet est présent (10 fois des clés, 10 fois un portefeuille, 6 fois un
+téléphone) et 34 où il est absent.
 
-\subsection{Analyse des erreurs}
+\textbf{Règle de décision.} On ne considère que la tâche spécialisée. Un objet est compté comme annoncé si sa
+confiance atteint 0,50, le plancher fixé par le prompt système ; on en déduit les vrais et faux positifs et
+négatifs, puis la précision, le rappel, le $F_1$ et le taux d'objets inventés définis en
+section~\ref{sec:vision-etat-art}.
+
+\textbf{Référence naïve.} Pour juger si un modèle tire vraiment de l'information de l'image, nous le comparons à
+un faux modèle qui annonce des clés sur toutes les images, sans les regarder. Un modèle qui ne fait pas nettement
+mieux que cette référence n'apporte rien.
+
+\textbf{Temps.} Le temps retenu est celui de la tâche spécialisée, sans l'appel qui inclut le chargement du
+modèle. Nous donnons la médiane et le 95\textsuperscript{e} centile, qui rend compte des images les plus lentes.
+
+\subsection{Résultats sur processeur}
+
+Le tableau~\ref{tab:vision-cpu-resultats} donne les résultats des trois modèles et de la référence naïve.
+
+\begin{table}[H]
+  \centering
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{lcccccc}
+    \toprule
+    & \textbf{Précision} & \textbf{Rappel} & \textbf{$F_1$} & \textbf{\makecell{Objets\\inventés}} & \textbf{\makecell{Temps\\médian}} & \textbf{\makecell{Temps\\p95}} \\
+    \midrule
+    Moondream2 & 0,52 & 0,42 & 0,47 & 29 \% & 7,7 s & 9,1 s \\
+    LLaVA 7B & 0,53 & 0,65 & 0,59 & 44 \% & 81,4 s & 102,8 s \\
+    YOLO-World & 0,40 & 0,08 & 0,13 & 9 \% & 0,48 s & 0,58 s \\
+    \midrule
+    \makecell[l]{Référence\\« toujours keys »} & 0,50 & 0,38 & 0,43 & 29 \% & -- & -- \\
+    \bottomrule
+  \end{tabular}
+  \caption{Résultats sur processeur, au seuil de 0,50 (tâche spécialisée, 20 images)}
+  \label{tab:vision-cpu-resultats}
+\end{table}
+
+La figure~\ref{fig:vision-temps-justesse} place chaque modèle selon son temps par image et son $F_1$. Aucun
+n'atteint la zone visée, qui demande à la fois moins de 5 secondes par image et un $F_1$ élevé.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.82\linewidth]{../03-vision/rapport/figures/temps-vs-justesse.png}
+  \caption{Temps médian par image face au $F_1$ sur processeur (échelle de temps logarithmique)}
+  \label{fig:vision-temps-justesse}
+\end{figure}
+
+Trois constats se dégagent.
+\begin{itemize}
+  \item \textbf{Le meilleur $F_1$, celui de LLaVA, ne reflète pas une bonne lecture des images.} Sur les clés,
+        ses résultats sont identiques à ceux de la référence naïve : 10 clés trouvées et 10 inventées. Il a aussi
+        le taux d'objets inventés le plus élevé, avec au moins un objet inventé sur 12 images sur 20.
+  \item \textbf{Moondream2 fait à peine mieux que la référence naïve} ($F_1$ de 0,47 contre 0,43). Il trouve
+        un seul portefeuille sur dix et annonce un téléphone sur cinq images qui n'en contiennent pas.
+  \item \textbf{YOLO-World invente peu mais ne trouve presque rien.} Il ne détecte aucune clé ni aucun
+        portefeuille ; ses seules détections retenues sont des téléphones, dont trois sur cinq sont fausses.
+        Abaisser le seuil n'y change presque rien : même à 0,05, son rappel reste sous 0,2. Le problème vient de
+        la reconnaissance des objets, pas du réglage.
+\end{itemize}
+
+Les résultats varient aussi selon la condition de prise de vue (tableau~\ref{tab:vision-conditions}). Sur les
+images en faible lumière, YOLO-World ne trouve aucun des 11 objets présents. Sur les images pièges, les trois
+modèles inventent au moins un objet.
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabular}{lccc}
+    \toprule
+    \textbf{Condition (objets présents)} & \textbf{Moondream2} & \textbf{LLaVA 7B} & \textbf{YOLO-World} \\
+    \midrule
+    Normale (11) & 5 / 5 & 8 / 8 & 1 / 1 \\
+    Piège (1) & 1 / 3 & 1 / 5 & 1 / 2 \\
+    Faible lumière (11) & 4 / 2 & 7 / 2 & 0 / 0 \\
+    Objets cachés (3) & 1 / 0 & 1 / 0 & 0 / 0 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Objets trouvés / objets inventés selon la condition de prise de vue (processeur, seuil 0,50)}
+  \label{tab:vision-conditions}
+\end{table}
+
+Ces écarts sont à lire avec prudence : certaines conditions ne comptent qu'une ou quelques images. Les photos de
+webcam étant aussi les photos en faible lumière, on ne peut pas non plus séparer l'effet de la caméra de celui de
+l'éclairage.
+
+\subsection{Analyse des erreurs sur processeur}
+
+La relecture des réponses, image par image, fait apparaître trois types d'erreurs, illustrés par la
+figure~\ref{fig:vision-erreurs}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\linewidth]{../03-vision/rapport/figures/exemples-erreurs.png}
+  \caption{Exemples réels des trois types d'erreurs observés sur processeur}
+  \label{fig:vision-erreurs}
+\end{figure}
+
+\textbf{Le modèle recopie le prompt au lieu de regarder l'image.} Sur la tâche spécialisée, LLaVA ne donne que
+trois réponses différentes pour les 20 images : des clés à 0,90 seules (13 fois), des clés à 0,90, un portefeuille
+à 0,70 et un téléphone à 0,50 (6 fois), et des clés à 0,50 (une fois). Les valeurs 0,90, 0,70 et 0,50 sont
+exactement les bornes de l'échelle écrite dans le prompt. LLaVA annonce ainsi des clés sur une scène qui ne
+contient qu'un ordinateur, un cadre et une plante (figure~\ref{fig:vision-erreurs}b). Au premier protocole, il
+recopiait de la même façon l'exemple de réponse. Pourtant, en texte libre, LLaVA décrit bien les scènes : il
+reconnaît par exemple la tablette graphique piège. La contrainte de format fait perdre au modèle le lien avec
+l'image.
+
+\textbf{Le modèle invente un objet proche d'une catégorie cible.} Moondream2 annonce un téléphone portable devant
+un téléphone fixe sans fil (figure~\ref{fig:vision-erreurs}c), et plus généralement sur cinq images qui n'en
+contiennent pas. À l'inverse, il cite souvent le portefeuille dans ses descriptions libres, mais ne le reporte
+presque jamais dans le JSON. Ce que le modèle sait dire en texte ne passe pas dans le format demandé.
+
+\textbf{Le détecteur ne voit pas les objets peu courants.} YOLO-World reconnaît très bien les objets fréquents
+dans ses données d'entraînement (ordinateur portable, clavier, tasse, souris), avec des scores élevés. Mais il ne
+détecte pas des clés posées seules sur un fond uni, dans une scène pourtant claire
+(figure~\ref{fig:vision-erreurs}a), et ne détecte rien du tout sur les cinq photos de webcam en faible lumière,
+même avec la liste large d'objets (figure~\ref{fig:vision-erreurs}d).
+
+\subsection{Bilan de la phase sur processeur}
+
+Sur processeur seul, aucun des trois modèles n'est utilisable pour LIFEWISE. Les deux VLM comprennent les
+scènes, mais sont trop lents et remplissent mal le format demandé ; le détecteur est assez rapide, mais ne
+reconnaît pas encore nos objets. Comme le Raspberry Pi est moins puissant que la machine de test, un modèle local
+sans accélérateur ne peut pas répondre au besoin. Ce constat motive la seconde phase sur GPU et l'architecture de
+relais décrite en section~\ref{sec:vision-conception}.
+
+Cette évaluation a trois limites. Elle porte sur 20 images seulement, avec très peu d'images pour certaines
+conditions. Les annotations ont été faites par l'équipe, sans double vérification indépendante. Enfin, les temps
+ont été mesurés sur notre ordinateur et non sur le Raspberry Pi.
+
+\subsection{Résultats sur GPU}
+
+\aRediger{3 (Vision (VLM), partie GPU : Yasser Nadi)}{Évaluer les réponses obtenues sur GPU avec le même
+protocole : mêmes 20 images, mêmes annotations, même seuil et même référence naïve, en relançant le notebook
+\texttt{02\_evaluation.ipynb} sur le fichier de réponses GPU. Donner le même tableau que le
+tableau~\ref{tab:vision-cpu-resultats}, puis commenter les erreurs qui disparaissent et celles qui restent.}
+
+\subsection{Comparaison et choix du modèle final}
+
+\aRediger{3 (Vision (VLM), partie GPU : Yasser Nadi)}{Comparer les résultats sur processeur et sur GPU (justesse
+et temps), puis choisir le modèle final en explicitant les compromis entre qualité, temps de réponse, mémoire,
+coût du cloud et licence. Fixer le seuil de confiance du modèle retenu à partir de sa courbe de précision et de
+rappel. Conclure sur les limites restantes et la suite du travail.}
