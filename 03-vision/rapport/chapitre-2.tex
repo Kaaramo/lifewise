@@ -1,14 +1,155 @@
 % Sous-équipe 3 : Vision (VLM). Section du chapitre 2, appelée par rapport/main chapters.
-% Retirer l'encadré \aRediger une fois la section écrite.
 
 \section{Vision par ordinateur et modèles vision-langage}
+\label{sec:vision-etat-art}
 
-\aRediger{3 (Vision (VLM))}{Présenter les fondements de la détection d'objets, les détecteurs légers et les modèles vision-langage, puis comparer les options.}
+Le module de vision de LIFEWISE doit répondre à une question simple : sur une image prise au moment du départ,
+voit-on des clés, un portefeuille ou un téléphone, et avec quelle confiance ? Deux familles de modèles savent
+répondre à cette question. Les \textbf{détecteurs d'objets} localisent des objets dans l'image et leur attribuent
+une classe et un score. Les \textbf{modèles vision-langage} (VLM) lisent l'image et produisent du texte, ce qui
+leur permet de répondre à une consigne écrite. Cette section présente les notions communes aux deux familles, les
+modèles que nous avons retenus pour la comparaison, puis les conditions matérielles dans lesquelles ils
+s'exécutent.
 
 \subsection{Détection et classification d'objets}
 
-\subsection{La famille YOLO}
+La vision par ordinateur distingue plusieurs tâches. La \textbf{classification} attribue une seule étiquette à
+toute l'image (« cette photo montre un bureau »). La \textbf{détection d'objets} va plus loin : elle trouve
+chaque objet, l'entoure d'une boîte englobante et lui associe une classe et un score de confiance compris entre
+0 et 1. Un même objet produit souvent plusieurs boîtes candidates qui se recouvrent ; une étape de
+\textbf{suppression des non-maxima} (NMS) ne garde que la meilleure.
+
+Le score n'est pas une probabilité au sens strict : c'est une mesure de certitude propre à chaque modèle. Pour
+décider qu'un objet est présent, on compare ce score à un \textbf{seuil de confiance}. Un seuil bas fait
+annoncer plus d'objets, au risque d'en inventer ; un seuil haut évite les fausses annonces, au risque de manquer
+des objets réels. Le choix du seuil est donc un compromis, qui se fixe sur des images dont on connaît le contenu.
+
+Pour LIFEWISE, la question n'est pas de localiser précisément chaque objet, mais de savoir si une catégorie est
+présente sur l'image. On compare donc, pour chaque image et chaque catégorie, la réponse du modèle à la
+\textbf{vérité terrain}, c'est-à-dire au contenu réel de l'image annoté à la main. Quatre cas sont possibles
+(tableau~\ref{tab:vision-confusion}).
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabular}{lll}
+    \toprule
+    & \textbf{Objet présent} & \textbf{Objet absent} \\
+    \midrule
+    \textbf{Objet annoncé} & vrai positif (VP) & faux positif (FP) : objet inventé \\
+    \textbf{Objet non annoncé} & faux négatif (FN) : objet manqué & vrai négatif (VN) \\
+    \bottomrule
+  \end{tabular}
+  \caption{Les quatre cas possibles pour une image et une catégorie d'objet}
+  \label{tab:vision-confusion}
+\end{table}
+
+On en déduit les mesures classiques de la détection :
+\[
+  \text{précision} = \frac{VP}{VP + FP}, \qquad
+  \text{rappel} = \frac{VP}{VP + FN}, \qquad
+  F_1 = \frac{2 \times \text{précision} \times \text{rappel}}{\text{précision} + \text{rappel}}.
+\]
+La précision indique la part des objets annoncés qui existent vraiment ; le rappel, la part des objets présents
+qui ont été trouvés ; le $F_1$ résume les deux. Nous ajoutons le \textbf{taux d'objets inventés},
+$FP / (FP + VN)$, qui mesure la fréquence à laquelle le modèle annonce un objet absent. Pour un assistant qui
+rappelle à l'utilisateur de prendre ses affaires, c'est l'erreur la plus gênante : un rappel fondé sur un objet
+inventé fait perdre confiance dans tout le système.
+
+\subsection{La famille YOLO et la détection à vocabulaire ouvert}
+
+Les premiers détecteurs performants procédaient en deux temps : proposer des régions intéressantes, puis
+classer chacune d'elles. La famille \textbf{YOLO} (\textit{You Only Look Once})~[\ref{web:yolo}] a montré qu'un
+seul passage dans un réseau de neurones pouvait prédire en même temps les boîtes et les classes de toute l'image.
+Ce choix rend la détection très rapide, ce qui explique le succès de YOLO pour les applications en temps réel et
+sur du matériel modeste. Ses versions successives, aujourd'hui maintenues notamment par Ultralytics~[\ref{web:ultralytics}],
+existent en plusieurs tailles, de quelques millions à quelques dizaines de millions de paramètres.
+
+Un détecteur YOLO classique a un \textbf{vocabulaire fermé} : il ne reconnaît que les classes vues pendant son
+entraînement. Les modèles publiés sont le plus souvent entraînés sur le jeu COCO~[\ref{web:coco}], qui compte
+80 classes d'objets courants. Le téléphone portable en fait partie, mais pas les clés ni le portefeuille. Utiliser
+un tel détecteur pour LIFEWISE imposerait de le réentraîner sur des images annotées de ces objets.
+
+Les détecteurs à \textbf{vocabulaire ouvert} lèvent cette limite. \textbf{YOLO-World}~[\ref{web:yoloworld}]
+associe un détecteur YOLOv8 à l'encodeur de texte de CLIP~[\ref{web:clip}], un modèle entraîné à rapprocher
+des images et des phrases qui les décrivent. On donne au modèle une liste de mots, par exemple
+\texttt{keys}, \texttt{wallet}, \texttt{phone} ; chaque mot est transformé en vecteur, et le détecteur cherche
+les régions de l'image qui correspondent à ces vecteurs. Le vocabulaire est fixé une fois pour toutes avant
+l'analyse des images, si bien que la détection garde la vitesse d'un YOLO classique. Sa limite est symétrique de
+sa force : il reconnaît bien les objets fréquents dans ses données d'entraînement, mais peut rester aveugle à des
+objets petits, peu contrastés ou rarement décrits.
 
 \subsection{Les modèles vision-langage : LLaVA et Moondream2}
 
+Un modèle vision-langage combine trois éléments : un \textbf{encodeur d'image}, qui transforme l'image en une
+suite de vecteurs ; une \textbf{couche de projection}, qui rend ces vecteurs compréhensibles par un modèle de
+langage ; et le \textbf{modèle de langage} lui-même, qui produit la réponse en texte. Le modèle reçoit l'image et
+une consigne écrite, appelée \textit{prompt}, et peut donc décrire une scène, répondre à une question ou remplir
+un format demandé.
+
+\textbf{LLaVA}~[\ref{web:llava}] est l'un des premiers VLM ouverts de ce type. Il relie l'encodeur d'image de
+CLIP à un modèle de langage de 7 à 13 milliards de paramètres, entraîné à suivre des instructions portant sur des
+images. Nous utilisons sa version de 7 milliards de paramètres. \textbf{Moondream2}~[\ref{web:moondream}] suit la
+même idée avec un objectif de compacité : un encodeur d'image léger et un petit modèle de langage, pour un modèle
+d'environ deux milliards de paramètres, pensé pour les machines modestes.
+
+Les VLM sont souples : la même consigne peut demander n'importe quelle catégorie d'objet, sans réentraînement.
+Ils présentent toutefois trois limites importantes pour LIFEWISE :
+\begin{itemize}
+  \item \textbf{Les hallucinations.} Un VLM peut décrire un objet qui n'est pas dans l'image, en particulier
+        quand la consigne le suggère. Le risque d'objets inventés est donc structurel.
+  \item \textbf{Une sortie non garantie.} Le modèle produit du texte libre. Même quand on lui demande un format
+        JSON, rien n'oblige la réponse à le respecter. Certains moteurs permettent d'imposer un schéma pendant la
+        génération : la réponse a alors la bonne forme, mais son contenu n'est pas pour autant correct.
+  \item \textbf{Le coût de calcul.} Chaque réponse est générée mot à mot par un modèle de plusieurs milliards de
+        paramètres, ce qui est bien plus lent qu'un passage unique dans un détecteur.
+\end{itemize}
+
+\subsection{Exécution des modèles : processeur, GPU et cloud}
+
+Un modèle de plusieurs milliards de paramètres occupe plusieurs gigaoctets de mémoire. Pour le faire tenir sur
+une machine ordinaire, on le \textbf{quantifie} : ses poids, normalement stockés sur 16 ou 32 bits, sont
+représentés sur 4 ou 8 bits. La quantification sur 4 bits (Q4) divise environ par quatre la mémoire nécessaire,
+au prix d'une légère perte de qualité. L'outil Ollama~[\ref{web:ollama}], qui s'appuie sur la bibliothèque
+llama.cpp~[\ref{web:llamacpp}] et son format GGUF, permet de télécharger et d'exécuter localement des modèles déjà
+quantifiés, dont LLaVA et Moondream2.
+
+Le matériel d'exécution change ensuite les temps de réponse d'un ordre de grandeur. Un \textbf{processeur} (CPU)
+exécute peu d'opérations en parallèle ; il convient aux petits détecteurs, mais un VLM y met de plusieurs
+secondes à plus d'une minute par image. Un \textbf{processeur graphique} (GPU) exécute des milliers d'opérations
+en parallèle et réduit fortement ces temps. Un nano-ordinateur comme le Raspberry Pi~[\ref{web:raspberry}] ne
+dispose que d'un processeur peu puissant et de quelques gigaoctets de mémoire : sans accélérateur dédié, il ne
+peut faire tourner que les plus petits modèles. Le \textbf{cloud} donne accès à des GPU à la demande. Il apporte
+la puissance de calcul, mais ajoute le temps de transfert des images, une dépendance à la connexion et une
+question de confidentialité, puisque des images du domicile quittent l'appareil.
+
 \subsection{Comparaison des approches candidates}
+
+Le tableau~\ref{tab:vision-candidats} résume les caractéristiques des trois modèles que nous avons comparés. Ils
+couvrent les deux familles : deux VLM de tailles très différentes et un détecteur à vocabulaire ouvert.
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabularx}{\linewidth}{>{\bfseries\raggedright\arraybackslash}p{2.4cm}*{3}{>{\raggedright\arraybackslash}X}}
+    \toprule
+    & \textbf{Moondream2} & \textbf{LLaVA 7B} & \textbf{YOLO-World} \\
+    \midrule
+    Famille & VLM compact & VLM & Détecteur à vocabulaire ouvert \\
+    Sortie & Texte (JSON demandé) & Texte (JSON demandé) & Boîtes, classes et scores \\
+    Taille testée & 1,74 Go (Q4) & 4,73 Go (Q4) & 0,026 Go (12,8 M de paramètres) \\
+    Vocabulaire & Libre, fixé par le prompt & Libre, fixé par le prompt & Liste de mots \\
+    Atout & Léger pour un VLM & Meilleure compréhension des scènes & Très rapide, sortie structurée \\
+    Risque principal & Hallucinations, format & Lenteur, hallucinations & Objets rares mal reconnus \\
+    Licence & Apache, selon Ollama & Apache, selon Ollama & AGPL-3.0 (Ultralytics) \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Les trois modèles candidats du module de vision}
+  \label{tab:vision-candidats}
+\end{table}
+
+Aucune famille ne domine sur le papier. Les VLM comprennent mieux les scènes et acceptent n'importe quelle
+consigne, mais sont lents et peuvent inventer des objets. Le détecteur est rapide et produit directement une
+sortie structurée, mais rien ne garantit qu'il reconnaisse des objets aussi particuliers que des clés. Seules des
+mesures sur nos propres images peuvent départager ces options : c'est l'objet des chapitres~4 et~5.

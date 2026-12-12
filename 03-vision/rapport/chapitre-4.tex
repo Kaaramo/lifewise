@@ -1,14 +1,124 @@
 % Sous-équipe 3 : Vision (VLM). Section du chapitre 4, appelée par rapport/main chapters.
-% Retirer l'encadré \aRediger une fois la section écrite.
+% Partie CPU (4.x.1 et 4.x.2) : Bachirou Konate. Partie GPU et déploiement (4.x.3 et 4.x.4) : Yasser Nadi.
 
 \section{Réalisation du module de vision}
+\label{sec:vision-realisation}
 
-\aRediger{3 (Vision (VLM))}{Présenter la mise en place des modèles, le choix argumenté et le déploiement sur ordinateur et sur Raspberry Pi.}
+Le module de vision a été réalisé en deux phases. La première, sur processeur seul, a servi à mettre en place les
+trois modèles candidats, à fixer un protocole de comparaison et à mesurer ce qu'un matériel sans accélérateur
+permet d'obtenir. La seconde reprend les mêmes modèles sur GPU, pour obtenir des résultats exploitables et choisir
+le modèle final. Cette section présente la mise en place commune, puis les deux phases et le déploiement retenu.
 
 \subsection{Mise en place des modèles candidats}
 
-\subsection{Évaluation sur le jeu de scénarios}
+Les deux VLM sont exécutés avec Ollama~[\ref{web:ollama}], qui fournit des versions quantifiées sur 4 bits
+(Q4\_0) : \texttt{moondream:latest} pour Moondream2 (1,74 Go) et \texttt{llava:7b} pour LLaVA 7B (4,73 Go).
+YOLO-World est exécuté avec la bibliothèque Ultralytics~[\ref{web:ultralytics}], dans sa version
+\texttt{yolov8s-worldv2} (12,8 millions de paramètres, 26 Mo, sans quantification). Tous les essais sont pilotés
+depuis des notebooks Jupyter en Python, rangés dans le dossier \texttt{03-vision/code/} du dépôt.
 
-\subsection{Choix du modèle}
+Pour que la comparaison soit équitable, les réglages sont identiques pour les trois modèles :
+\begin{itemize}
+  \item \textbf{Mêmes images}, préparées de la même façon (redressement, RGB, 1280 pixels au plus).
+  \item \textbf{Génération déterministe} pour les VLM : température 0, graine fixée à 42, réponse limitée à 300
+        tokens. Relancer un essai donne la même réponse.
+  \item \textbf{Mêmes deux tâches} pour chaque modèle. La \textit{tâche générale} pose une question simple,
+        « Describe this image. What objects can you see? », pour juger si le modèle comprend la scène ; pour
+        YOLO-World, elle correspond à une liste de 18 objets courants de la maison. La \textit{tâche spécialisée}
+        utilise notre prompt système et attend le JSON du contrat ; pour YOLO-World, elle correspond aux trois mots
+        \texttt{keys}, \texttt{wallet} et \texttt{phone}.
+  \item \textbf{Mêmes mesures} pour chaque appel : réponse brute, temps total, temps de chargement du modèle,
+        pic de mémoire et occupation moyenne du processeur.
+\end{itemize}
 
-\subsection{Déploiement sur les deux montages}
+Chaque réponse est enregistrée dès qu'elle arrive dans un fichier \texttt{reponses.jsonl}. Un essai interrompu
+reprend là où il s'était arrêté, et toutes les réponses restent disponibles pour être relues ou réévaluées.
+
+\subsection{Expérimentation sur processeur}
+
+\textbf{Machine de test.} La première phase a été menée sur un ordinateur portable équipé d'un processeur Intel
+Core i5 de 8\textsuperscript{e} génération (4 cœurs, 8 fils d'exécution) et de 25,6 Go de mémoire, sous
+Windows~11, sans GPU utilisé. Cette machine est déjà nettement plus puissante qu'un Raspberry Pi : un modèle trop
+lent ici le sera davantage sur le Raspberry Pi.
+
+\textbf{Images de test.} Nous avons constitué 20 images, choisies pour couvrir les situations du scénario pilote
+et ses difficultés (tableau~\ref{tab:vision-images}). Elles viennent de trois sources : 12 images du web, 5 photos
+prises avec une webcam et 3 photos prises au téléphone. Certaines sont des pièges, qui montrent un objet proche
+d'une catégorie cible sans en être un : un agenda noir, une tablette graphique, un téléphone fixe.
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabularx}{\linewidth}{>{\bfseries}lcX}
+    \toprule
+    Condition & Images & Exemple \\
+    \midrule
+    Normale & 10 & Clés sur un livre, portefeuille sur un canapé \\
+    Piège & 4 & Tablette graphique, téléphone fixe, scène sans objet cible \\
+    Faible lumière & 5 & Photos de webcam prises dans une pièce sombre \\
+    Objets cachés & 1 & Clés, portefeuille et téléphone en partie cachés par une casquette \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Les 20 images de test, par condition}
+  \label{tab:vision-images}
+\end{table}
+
+\textbf{Premier protocole.} Le premier passage a révélé deux défauts de méthode. Le prompt système contenait un
+exemple de réponse, qui annonçait des clés avec une confiance de 0,92 : LLaVA a renvoyé exactement cet exemple
+sur les 20 images, quel que soit leur contenu. Moondream2, lui, a ignoré le format et répondu en
+texte libre sur les 20 images. Par ailleurs, la mesure de la mémoire ne comptait pas le sous-processus dans lequel
+Ollama charge le modèle, et sous-estimait donc fortement la mémoire utilisée.
+
+\textbf{Second protocole.} Nous avons corrigé ces défauts dans un second protocole, qui sert de référence pour
+toute la suite :
+\begin{itemize}
+  \item un prompt système réécrit en anglais, plus court et \textbf{sans exemple de réponse} ;
+  \item un \textbf{format JSON imposé} pendant la génération, grâce à l'option de schéma d'Ollama ;
+  \item une mesure de la mémoire qui inclut le processus du modèle ;
+  \item pour YOLO-World, une seule étiquette par boîte, pour qu'un même objet ne soit pas annoncé sous deux
+        catégories.
+\end{itemize}
+Le prompt et le format ayant changé en même temps, on ne peut pas attribuer les différences entre les deux
+protocoles à l'un ou à l'autre ; ce n'était pas le but, qui était d'obtenir des mesures fiables.
+
+\textbf{Mesures obtenues.} Le tableau~\ref{tab:vision-cpu-materiel} résume le comportement des trois modèles
+pendant le second protocole, toutes tâches confondues. Le temps par image exclut le premier appel de chaque
+modèle, qui inclut son chargement en mémoire.
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabular}{lccc}
+    \toprule
+    & \textbf{Moondream2} & \textbf{LLaVA 7B} & \textbf{YOLO-World} \\
+    \midrule
+    Chargement du modèle & 43,5 s & 79,8 s & négligeable \\
+    Temps médian par image & 9,2 s & 92,4 s & 0,5 s \\
+    Temps maximal par image & 39,1 s & 179,8 s & 1,3 s \\
+    Pic de mémoire & 5,0 Go & 8,3 Go & 1,4 Go \\
+    Occupation moyenne du processeur & 70 \% & 67 \% & 76 \% \\
+    JSON valide (tâche spécialisée) & 20/20 & 20/20 & 20/20 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Comportement des modèles sur processeur (second protocole)}
+  \label{tab:vision-cpu-materiel}
+\end{table}
+
+Le format imposé a réglé le problème de forme : les trois modèles produisent un JSON valide sur toutes les
+images. Le temps, lui, sépare nettement les modèles. Seul YOLO-World reste sous la limite de 5 secondes par
+image ; Moondream2 la dépasse et LLaVA met plus d'une minute et demie. La justesse des réponses est évaluée au
+chapitre~5.
+
+\subsection{Expérimentation sur GPU}
+
+\aRediger{3 (Vision (VLM), partie GPU : Yasser Nadi)}{Présenter la machine GPU (carte, mémoire, pilote, système),
+les modèles et versions utilisés, et les réglages qui diffèrent de la phase sur processeur. Reprendre les mêmes 20
+images, les mêmes deux tâches et le même prompt du second protocole pour que les résultats soient comparables, et
+donner le même tableau de mesures que le tableau~\ref{tab:vision-cpu-materiel}.}
+
+\subsection{Déploiement : le Raspberry Pi en relais et l'inférence dans le cloud}
+
+\aRediger{3 (Vision (VLM), partie GPU : Yasser Nadi)}{Décrire la mise en œuvre de l'architecture de relais
+présentée en section~\ref{sec:vision-conception} : ce que fait le Raspberry Pi, le service de vision dans le
+cloud (hébergement, GPU, interface d'appel), le transfert des images, et la façon dont sont tenues les trois
+exigences de robustesse, de temps de réponse et de confidentialité.}
