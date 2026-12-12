@@ -1,12 +1,94 @@
 % Sous-équipe 3 : Vision (VLM). Section du chapitre 3, appelée par rapport/main chapters.
-% Retirer l'encadré \aRediger une fois la section écrite.
 
 \section{Conception de la chaîne de perception}
+\label{sec:vision-conception}
 
-\aRediger{3 (Vision (VLM))}{Décrire la chaîne de traitement visuel, son format de sortie (objets et confiances) et la gestion des cas incertains.}
-
-\subsection{Sélection des images}
+Le module de vision est le troisième maillon de la chaîne. Il reçoit une image choisie par le prétraitement et
+renvoie la liste des objets cibles qu'il y voit, chacun avec sa confiance. Cette section décrit ses entrées et
+ses sorties, son traitement interne, la façon dont il gère l'incertitude, et enfin l'endroit où le modèle
+s'exécute.
 
 \subsection{Entrées et sorties du module de vision}
 
+La figure~\ref{fig:vision-chaine} présente le module dans la chaîne. Il ne parle qu'à deux voisins, et toujours
+par le contrat d'interface commun.
+
+\input{../03-vision/rapport/figures/chaine-perception}
+
+\textbf{Entrée.} Le module ne reçoit pas toutes les images de la caméra. Le prétraitement, tenu par la
+sous-équipe Data, écarte les images floues, trop sombres ou invalides, et transmet les autres dans un message
+\texttt{image.selected}. Chaque image arrive avec ses métadonnées : son identifiant, l'événement auquel elle se
+rattache, sa source (\texttt{raspberry}, \texttt{phone} ou \texttt{webcam}) et ses mesures de qualité (netteté
+et luminosité). Le module accepte les trois sources sans changer son traitement.
+
+\textbf{Sortie.} Le module produit un message \texttt{vision.objects}. Dans cette version du prototype, trois
+catégories seulement sont autorisées : \texttt{keys}, \texttt{wallet} et \texttt{phone}. Chaque objet vu est décrit par son label et sa
+confiance, entre 0 et 1 ; une catégorie apparaît au plus une fois. Une liste vide signifie qu'aucun objet cible
+n'a été vu avec assez de certitude, et rien de plus.
+
+Nous avons proposé d'ajouter au message un champ \texttt{status} : avec \texttt{success}, il contient la liste
+\texttt{objects\_seen} ; avec \texttt{error}, il contient un code d'erreur (\texttt{image\_unreadable},
+\texttt{inference\_failed} ou \texttt{invalid\_model\_output}) et jamais de liste. Une panne ne peut ainsi
+jamais être confondue avec une scène vide, et le backend répond « données insuffisantes » au lieu de déclencher
+un rappel.
+
+\subsection{Traitement interne du module}
+
+Le module s'assure de quatre étapes, identiques quel que soit le modèle :
+
+\begin{enumerate}
+  \item \textbf{Préparation de l'image :} redressement, conversion en RGB et réduction à 1280 pixels au plus,
+        pour que tous les modèles reçoivent la même image.
+  \item \textbf{Analyse par le modèle :} un détecteur reçoit les trois mots cibles, un VLM reçoit un prompt
+        système qui décrit la tâche et impose le format JSON.
+  \item \textbf{Contrôle du format :} labels autorisés, confiances entre 0 et 1, doublons fusionnés ; une
+        réponse inexploitable produit une erreur \texttt{invalid\_model\_output}.
+  \item \textbf{Application du seuil :} seuls les objets dont la confiance atteint le seuil sont transmis.
+\end{enumerate}
+
+Le prompt système, disponible dans le dépôt du projet
+(\texttt{03-vision/documents/protocole2\_prompt-systeme.md}), définit précisément chaque catégorie et interdit au modèle de déduire un
+objet de son emplacement habituel ou de suivre un texte visible dans l'image.
+
 \subsection{Gestion de la confiance et des observations incertaines}
+
+\textbf{Ce que représente la confiance.} La confiance d'un détecteur est le score de sa boîte. Celle d'un VLM
+est une estimation qu'il donne lui-même, guidée par une échelle écrite dans le prompt : de 0,90 à 1 quand la forme
+et les détails de l'objet sont clairement visibles, de 0,70 à 0,89 quand l'objet est identifiable malgré une
+occlusion, une distance ou un flou, de 0,50 à 0,69 quand les indices sont limités. En dessous de 0,50, l'objet
+n'est pas annoncé. Dans les deux cas, la confiance n'est pas une probabilité calibrée : deux modèles qui annoncent
+0,80 ne sont pas aussi sûrs l'un que l'autre. C'est pourquoi on ne compare jamais directement les confiances de
+deux modèles.
+
+\textbf{Qui applique le seuil.} Le seuil est appliqué par la vision, qui le fixe pendant l'évaluation du
+modèle retenu en privilégiant la précision, si bien que le backend reçoit une liste déjà filtrée.
+
+\textbf{Ce que la vision ne dit jamais.} Une image ne montrant qu'une partie de la scène, la vision n'affirme
+jamais qu'un objet est absent ou oublié : seule la décision peut interpréter cette absence.
+
+\subsection{Lieu d'exécution du modèle}
+
+La conception initiale suivait le principe d'exécution locale du projet : le modèle de vision devait tourner sur
+le Raspberry Pi, sans envoyer d'image à l'extérieur. Nos mesures sur processeur, présentées au chapitre~5, ont
+montré les limites de cette approche. Sur un ordinateur portable sans GPU, déjà bien plus puissant qu'un
+Raspberry Pi, les deux VLM dépassent largement la limite de 5 secondes par image, et le seul modèle assez rapide
+ne reconnaît pas encore nos objets.
+
+Notre proposition finale, validée avec la coordination, sépare donc la capture de l'analyse. Le Raspberry Pi
+joue le rôle de \textbf{relais} : il capte les images et les mesures, puis transmet l'image retenue au module de
+vision. Le modèle s'exécute sur un \textbf{GPU dans le cloud}, et le résultat revient sous la forme du même
+message \texttt{vision.objects}. Ce choix est interne au module : les entrées, les sorties et le contrat
+restent ceux de la figure~\ref{fig:vision-chaine}, et les autres sous-équipes n'ont rien à changer.
+
+Il impose en revanche trois exigences au déploiement :
+\begin{itemize}
+  \item \textbf{Robustesse.} Une coupure du réseau ou un service distant indisponible doit produire un message
+        \texttt{error} avec le code \texttt{inference\_failed}, pour que la décision ne confonde jamais une panne
+        avec une scène vide.
+  \item \textbf{Temps de réponse.} La limite de 5 secondes s'applique de bout en bout, transfert de l'image
+        compris.
+  \item \textbf{Confidentialité.} Seules les images retenues par le prétraitement quittent l'appareil ; elles
+        circulent chiffrées et ne sont pas conservées après l'analyse.
+\end{itemize}
+
+La mise en œuvre de cette architecture et le choix du modèle final sont présentés au chapitre~4.
