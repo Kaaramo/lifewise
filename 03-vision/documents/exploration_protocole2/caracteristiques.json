@@ -1,14 +1,14 @@
 {
   "machine": {
-    "processeur": "Intel64 Family 6 Model 142 Stepping 11, GenuineIntel",
-    "coeurs_physiques": 4,
-    "coeurs_logiques": 8,
-    "ram_totale_go": 25.6,
-    "systeme": "Windows 11",
-    "python": "3.12.6",
-    "ollama": "0.40.19",
-    "ultralytics": "8.4.225",
-    "torch": "2.15.0+cpu"
+    "processeur": "x86_64",
+    "coeurs_physiques": 6,
+    "coeurs_logiques": 12,
+    "ram_totale_go": 16.4,
+    "systeme": "Linux 6.14.0-37-generic",
+    "python": "3.12.11",
+    "ollama": "0.40.18",
+    "ultralytics": "8.4.137",
+    "torch": "2.11.0+cu130"
   },
   "modeles": {
     "Moondream2": {
@@ -32,7 +32,7 @@
       "licence": "Apache License"
     },
     "YOLO-World": {
-      "moteur": "ultralytics 8.4.225",
+      "moteur": "ultralytics 8.4.137",
       "identifiant": "yolov8s-worldv2.pt",
       "famille": "YOLOv8 + encodeur de texte CLIP ViT-B/32",
       "parametres": "12.8M (détecteur, sans CLIP)",
