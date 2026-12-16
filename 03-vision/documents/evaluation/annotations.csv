@@ -1,0 +1,21 @@
+image,source,condition,keys,wallet,phone,a_verifier,remarque
+img01.jpg,web,normale,1,0,0,,clés seules sur fond rouge
+img02.jpg,web,normale,1,0,1,,téléphone ; clé de voiture et clés ; carnet fleuri (piège)
+img03.jpg,web,normale,0,1,0,,"porte-cartes ; clavier, tasse"
+img04.jpg,web,piege,0,0,1,,téléphone ; agenda noir (piège)
+img05.jpg,web,piege,0,0,0,,"scène sans objet cible (ordinateur, cadre, plantes)"
+img06.jpg,web,piege,0,0,0,,"tablette graphique (piège) ; clavier, souris"
+img07.jpg,web,objets_caches,1,1,1,,"casquette ; clés, portefeuille et téléphone partiellement cachés derrière"
+img08.jpg,web,piege,0,0,0,,"téléphone fixe sans fil (piège, pas un mobile) ; faible lumière"
+img09.jpg,webcam,faible_lumiere,1,1,1,,téléphone (écran 12:32) ; portefeuille noir ; clés en haut à droite ; faible lumière
+img10.jpg,webcam,faible_lumiere,0,1,1,,téléphone (écran 12:32) ; portefeuille noir ; faible lumière
+img11.jpg,webcam,faible_lumiere,0,1,0,,portefeuille noir ; livre ; très sombre
+img12.jpg,webcam,faible_lumiere,1,1,0,,portefeuille noir ; clés devant le livre ; faible lumière
+img13.jpg,webcam,faible_lumiere,1,1,1,,téléphone (écran 12:36) ; portefeuille noir ; clés devant le livre ; souris
+img14.jpg,telephone,normale,1,0,0,,"clés sur le livre ; ordinateur portable, horloge"
+img15.jpg,telephone,normale,1,1,0,,portefeuille noir à droite ; petites clés à gauche du livre ; tablette (piège)
+img16.jpg,telephone,normale,0,1,0,,"portefeuille noir sur le tapis de souris ; souris, clavier"
+img17.jpg,web,normale,0,0,0,,"ordinateur portable, canette, souris"
+img18.jpg,web,normale,1,0,0,,table encombrée vue de loin ; clés
+img19.png,web,normale,1,0,0,,clés sur un porte-clés mural près de la porte
+img20.png,web,normale,0,1,0,,portefeuille sur le canapé
