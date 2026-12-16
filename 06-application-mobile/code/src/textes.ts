@@ -67,7 +67,7 @@ export const textes = {
     titre: 'Ce que LIFEWISE\npeut observer',
     texte: 'Rien ne démarre sans votre accord. Vous pourrez tout couper ou tout effacer depuis les réglages.',
     camera: "Caméra de l'entrée",
-    cameraSous: "Les images sont analysées sur le boîtier et n'en sortent pas.",
+    cameraSous: "Seule l'image du départ part pour être analysée, et elle n'est pas conservée.",
     capteurs: 'Porte et mouvement',
     capteursSous: 'Pour savoir que vous partez.',
     agenda: 'Agenda du téléphone',
@@ -183,7 +183,7 @@ export const textes = {
     surtitrePourquoi: 'Pourquoi ce rappel',
     departDetecte: 'Départ détecté',
     porteOuverte: "La porte d'entrée s'est ouverte.",
-    imageAnalysee: 'Image analysée sur le boîtier',
+    imageAnalysee: "Image du départ analysée",
     rendezVousUtile: (objetAvecArticle: string, pluriel: boolean) =>
       `${objetAvecArticle.charAt(0).toUpperCase()}${objetAvecArticle.slice(1)} vous ${pluriel ? 'y seront utiles' : 'y sera utile'}.`,
     rappeler: 'Rappeler dans 5 min',

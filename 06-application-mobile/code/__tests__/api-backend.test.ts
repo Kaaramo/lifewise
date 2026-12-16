@@ -111,9 +111,32 @@ describe('traductions', () => {
   test('les actions passent dans les deux sens', () => {
     expect(actionDepuis('remind_in_5_minutes')).toBe('remind_5min');
     expect(actionDepuis('ignore')).toBe('ignore');
+    expect(actionDepuis('confirm')).toBe('confirm');
     expect(actionDepuis(null)).toBeNull();
-    expect(actionVers('confirm')).toBe('ignore');
+    expect(actionVers('confirm')).toBe('confirm');
+    expect(actionVers('ignore')).toBe('ignore');
     expect(actionVers('remind_5min')).toBe('remind_5min');
+  });
+
+  test("« Je l'ai » apparaît comme tel dans l'historique", () => {
+    const maintenant = new Date(2026, 11, 16, 21, 0);
+    const iso = (h: number, m: number) => new Date(2026, 11, 16, h, m).toISOString();
+    const h = historiqueDepuis(
+      [
+        ligne({
+          event_id: 'e-confirm',
+          created_at: iso(20, 56),
+          decision: 'verification_recommended',
+          alert: true,
+          item: 'keys',
+          missing_objects: ['keys'],
+          responses: [{ id: 'r-confirm', canonical_action: 'confirm', responded_at: iso(20, 58), remind_at: null }],
+        }),
+      ],
+      7,
+      maintenant,
+    );
+    expect(h.evenements.map((e) => e.titre)).toContain("Vous avez répondu : je l'ai");
   });
 
   test("l'historique garde un départ par jour, ses réponses et l'habitude dès trois départs", () => {
@@ -204,7 +227,7 @@ describe('client', () => {
       decision_id: 'dec_9f2a1c3b4d5e',
       action: 'confirm',
     });
-    expect(corps).toMatchObject({ type: 'user.response', source: 'mobile', decision_id: 'dec_9f2a1c3b4d5e', action: 'ignore' });
+    expect(corps).toMatchObject({ type: 'user.response', source: 'mobile', decision_id: 'dec_9f2a1c3b4d5e', action: 'confirm' });
   });
 
   test('la pause est envoyée au backend et sa fin gardée sur le téléphone', async () => {
@@ -304,7 +327,7 @@ describe('client', () => {
     expect(e.observations).toEqual([
       { label: 'phone', etat: 'vu' },
       { label: 'keys', etat: 'vu' },
-      { label: 'wallet', etat: 'a_verifier' },
+      { label: 'wallet', etat: 'non_repere' },
     ]);
   });
 

@@ -303,7 +303,7 @@
             "type": {"const": "user.response"},
             "source": {"const": "mobile"},
             "decision_id": {"$ref": "#/$defs/identifier"},
-            "action": {"enum": ["remind_5min", "ignore"]}
+            "action": {"enum": ["remind_5min", "confirm", "ignore"]}
           },
           "required": ["event_id", "decision_id", "action"]
         }

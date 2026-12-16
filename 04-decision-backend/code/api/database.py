@@ -17,13 +17,25 @@ ACTION_TO_CANONICAL = {
     "remind_in_5_minutes": "remind_5min",
     "remind_5min": "remind_5min",
     "ignore": "ignore",
+    "confirm": "confirm",
 }
 
 ACTION_TO_API = {
     "remind_in_5_minutes": "remind_in_5_minutes",
     "remind_5min": "remind_in_5_minutes",
     "ignore": "ignore",
+    "confirm": "confirm",
 }
+
+# « Je l'ai » (confirm) ferme l'alerte comme « ignorer », mais garde ce que l'utilisateur a dit.
+STATUS_FOR_ACTION = {
+    "remind_5min": "reminded",
+    "ignore": "ignored",
+    "confirm": "confirmed",
+}
+
+# Tables dont les contraintes ont changé avec l'ajout de « confirm » (16/12/2026).
+MIGRATED_TABLES = ("alerts", "responses")
 
 
 def utc_now() -> datetime:
@@ -51,6 +63,35 @@ class Database:
         self.config = config or AppConfig.from_env()
         self.init_db()
 
+    def _migrate_confirm(self, schema_sql: str) -> None:
+        """Reconstruit les tables créées avant l'ajout de « confirm » : SQLite ne modifie pas une contrainte CHECK."""
+        if str(self.db_path) == ":memory:" or not self.db_path.exists():
+            return
+        conn = sqlite3.connect(str(self.db_path), timeout=10.0)
+        try:
+            row = conn.execute(
+                "SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'responses'"
+            ).fetchone()
+            if row is None or "'confirm'" in row[0]:
+                return
+            conn.execute("PRAGMA foreign_keys = OFF")
+            conn.execute("PRAGMA legacy_alter_table = ON")
+            conn.execute("BEGIN IMMEDIATE")
+            for table in MIGRATED_TABLES:
+                start = schema_sql.index(f"CREATE TABLE IF NOT EXISTS {table} (")
+                ddl = schema_sql[start : schema_sql.index(");", start) + 2]
+                conn.execute(ddl.replace(f"IF NOT EXISTS {table} (", f"{table}__migration ("))
+                conn.execute(f"INSERT INTO {table}__migration SELECT * FROM {table}")
+                conn.execute(f"DROP TABLE {table}")
+                conn.execute(f"ALTER TABLE {table}__migration RENAME TO {table}")
+            conn.execute("COMMIT")
+        except Exception:
+            if conn.in_transaction:
+                conn.execute("ROLLBACK")
+            raise
+        finally:
+            conn.close()
+
     @contextmanager
     def connect(self) -> Iterator[sqlite3.Connection]:
         if str(self.db_path) != ":memory:":
@@ -69,6 +110,7 @@ class Database:
 
     def init_db(self) -> None:
         schema_sql = SCHEMA_PATH.read_text(encoding="utf-8")
+        self._migrate_confirm(schema_sql)
         with self.connect() as conn:
             conn.executescript(schema_sql)
             defaults = {
@@ -420,7 +462,7 @@ class Database:
             if canonical_action == "remind_5min"
             else None
         )
-        new_status = "reminded" if canonical_action == "remind_5min" else "ignored"
+        new_status = STATUS_FOR_ACTION[canonical_action]
         resp_id = response_id or f"rsp_{uuid.uuid4().hex[:12]}"
 
         with self.connect() as conn:
@@ -441,7 +483,7 @@ class Database:
                         "canonical_action": existing["canonical_action"],
                         "remind_at": existing["remind_at"],
                         "responded_at": existing["responded_at"],
-                        "status": "reminded" if existing["canonical_action"] == "remind_5min" else "ignored",
+                        "status": STATUS_FOR_ACTION[existing["canonical_action"]],
                         "idempotent_replay": True,
                     }
 

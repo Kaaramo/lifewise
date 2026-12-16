@@ -33,7 +33,7 @@ export const livrables: Livrable[] = [
   { nom: 'Application mobile reliée', equipe: 'Application mobile', echeance: 'S3', etat: 'fait' },
   { nom: 'Tableau de bord web', equipe: 'Application web', echeance: 'S3 à S4', etat: 'fait' },
   { nom: 'Démonstration filmée du scénario pilote', equipe: 'Coordination', echeance: 'S4', etat: 'a_faire' },
-  { nom: 'Rapport LaTeX et guide final', equipe: 'Toutes', echeance: 'Fin', etat: 'en_cours' },
+  { nom: 'Rapport LaTeX et guide final', equipe: 'Toutes', echeance: 'Fin', etat: 'fait' },
 ];
 
 export const difficultes = [
@@ -47,5 +47,5 @@ export const prochainesEtapes = [
   "Mesurer la chaîne sur le Raspberry Pi avec l'équipe IoT.",
   'Filmer la démonstration du scénario pilote.',
   'Câbler les capteurs de porte, de mouvement et de luminosité, et déclencher la capture sur le départ.',
-  'Finaliser le rapport et le guide pour la présentation finale.',
+  'Présenter le projet et remettre le rapport et la présentation au professeur.',
 ];

@@ -232,7 +232,7 @@ class AlertOut(BaseModel):
     message: str
     justification: str
     reason_code: str
-    status: Literal["pending", "reminded", "ignored"]
+    status: Literal["pending", "reminded", "ignored", "confirmed"]
     remind_at: str | None = None
     reminder_sent: bool
     last_action: str | None = None
@@ -252,11 +252,12 @@ class AlertResponseRequest(BaseModel):
             "examples": [
                 {"action": "remind_in_5_minutes"},
                 {"action": "ignore"},
+                {"action": "confirm"},
             ]
         }
     )
 
-    action: Literal["remind_in_5_minutes", "remind_5min", "ignore"]
+    action: Literal["remind_in_5_minutes", "remind_5min", "ignore", "confirm"]
     response_id: str | None = Field(default=None, min_length=1)
     remind_delay_seconds: int | None = Field(default=None, ge=1, le=3600)
 
@@ -269,7 +270,7 @@ class UserResponseMessage(BaseModel):
     source: Literal["mobile"]
     event_id: str = Field(min_length=1)
     decision_id: str = Field(min_length=1)
-    action: Literal["remind_5min", "ignore"]
+    action: Literal["remind_5min", "ignore", "confirm"]
     scenario_id: str | None = None
 
 
@@ -278,11 +279,11 @@ class AlertResponseOut(BaseModel):
     alert_id: str
     decision_id: str
     event_id: str
-    action: Literal["remind_in_5_minutes", "ignore"]
-    canonical_action: Literal["remind_5min", "ignore"]
+    action: Literal["remind_in_5_minutes", "ignore", "confirm"]
+    canonical_action: Literal["remind_5min", "ignore", "confirm"]
     remind_at: str | None = None
     responded_at: str
-    status: Literal["reminded", "ignored"]
+    status: Literal["reminded", "ignored", "confirmed"]
     idempotent_replay: bool
 
 

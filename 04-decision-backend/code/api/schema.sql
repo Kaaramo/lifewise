@@ -79,7 +79,7 @@ CREATE TABLE IF NOT EXISTS alerts (
     item TEXT,
     message TEXT NOT NULL,
     justification TEXT NOT NULL,
-    status TEXT NOT NULL CHECK (status IN ('pending', 'reminded', 'ignored')),
+    status TEXT NOT NULL CHECK (status IN ('pending', 'reminded', 'ignored', 'confirmed')),
     remind_at TEXT,
     reminder_sent INTEGER NOT NULL DEFAULT 0 CHECK (reminder_sent IN (0, 1)),
     created_at TEXT NOT NULL,
@@ -92,8 +92,8 @@ CREATE TABLE IF NOT EXISTS responses (
     alert_id TEXT NOT NULL REFERENCES alerts(id) ON DELETE CASCADE,
     decision_id TEXT NOT NULL REFERENCES decisions(id) ON DELETE CASCADE,
     event_id TEXT NOT NULL REFERENCES events(id) ON DELETE CASCADE,
-    action TEXT NOT NULL CHECK (action IN ('remind_in_5_minutes', 'ignore')),
-    canonical_action TEXT NOT NULL CHECK (canonical_action IN ('remind_5min', 'ignore')),
+    action TEXT NOT NULL CHECK (action IN ('remind_in_5_minutes', 'ignore', 'confirm')),
+    canonical_action TEXT NOT NULL CHECK (canonical_action IN ('remind_5min', 'ignore', 'confirm')),
     remind_at TEXT,
     responded_at TEXT NOT NULL
 );
