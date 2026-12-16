@@ -6,8 +6,8 @@ arrive précisément au moment où l'on ne pense pas à demander de l'aide. La q
 chaîne, de la caméra jusqu'au téléphone, qui intervienne au bon moment sans affirmer plus que ce que ses
 capteurs observent.
 
-Pour y répondre, nous avons construit LIFEWISE autour d'un scénario pilote, l'assistance à la sortie du domicile. Le
-prétraitement retient la meilleure image et décrit le contexte ; le modèle vision-langage Moondream2, exécuté sur un GPU,
+Pour y répondre, nous avons construit LIFEWISE autour d'un scénario pilote, l'assistance à la sortie du domicile. Un
+Raspberry Pi 3 équipé d'une caméra capte la scène du départ ; le prétraitement retient la meilleure image et décrit le contexte ; le modèle vision-langage Moondream2, exécuté sur un GPU,
 repère le téléphone, les clés et le portefeuille ; des règles décident s'il faut alerter, et un petit modèle de langage rédige le message ; le
 téléphone présente l'invitation à vérifier et renvoie la réponse, gardée dans un historique local que le tableau de
 bord web rend consultable. Les mesures et l'historique restent sur l'appareil, seule l'image retenue part pour être analysée, et l'utilisateur

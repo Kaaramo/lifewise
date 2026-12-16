@@ -1,36 +1,90 @@
 % Sous-équipe 1 : IoT et matériel. Section du chapitre 5, appelée par rapport/main chapters.
+% Source : rapport détaillé de la sous-équipe (01-iot-materiel/documents/).
 
 \section{Performances matérielles}
 
-Les mesures matérielles se font sur le banc monté, pendant la démonstration du scénario pilote. Cette section en fixe
-le protocole ; les valeurs relevées le jour de la démonstration complètent le tableau~\ref{tab:mesures-materiel}.
+\subsection{Validation du banc}
 
-\subsection{Temps d'acquisition}
-
-Le temps d'acquisition va de l'indice de départ (porte ouverte ou mouvement) à l'écriture de l'image capturée. Il se
-lit dans les horodatages des messages \texttt{sensor.measurement} et \texttt{image.captured}, qui portent le même
-identifiant d'événement. Chaque départ est répété plusieurs fois, et l'on donne la médiane, comme pour les autres
-mesures de latence du projet.
-
-\subsection{Processeur, mémoire et délai sur le Raspberry Pi}
-
-Depuis le choix de la Vision, le modèle ne tourne plus sur la carte : le Raspberry Pi capte l'image, puis la relaie
-vers Moondream2, exécuté sur GPU, qui répond en 0,56~s par image (tableau~\ref{tab:vision-gpu-resultats}). Pendant la
-démonstration, l'occupation du processeur et de la mémoire est donc relevée sur la carte au repos, puis pendant la
-capture et l'envoi de l'image. Le délai qui compte devient le délai complet, transfert compris, à comparer à la
-limite de 5 secondes.
+Le banc est validé par la matrice à sept critères du fascicule de travaux pratiques
+(tableau~\ref{tab:iot-validation}), qui sert aussi à valider chaque poste en séance.
 
 \begin{table}[H]
   \centering
   \small
-  \begin{tabularx}{\linewidth}{Xll}
+  \begin{tabularx}{\linewidth}{ll>{\raggedright\arraybackslash}X}
     \toprule
-    Mesure & Référence & Raspberry Pi \\
+    Critère & Vérification & Résultat attendu \\
     \midrule
-    Temps de vision par image (Moondream2 sur GPU) & 0,56 s & sans objet \\
-    Délai de l'envoi de l'image au retour du résultat & limite de 5 s & relevé en démonstration \\
-    Processeur et mémoire pendant la capture et l'envoi & sans objet & relevé en démonstration \\
-    Temps d'acquisition (indice de départ à image) & sans objet & relevé en démonstration \\
+    Détection de la caméra & \texttt{rpicam-hello --list-cameras} & le capteur \texttt{imx219} apparaît \\
+    Capture de test & \texttt{rpicam-jpeg -o test.jpg} & l'image est créée et lisible sur l'ordinateur \\
+    Exécution du script & \texttt{python3 capture.py} & captures successives sans blocage \\
+    Nommage & contenu du dossier & horodatage dans le nom de chaque image \\
+    Stockage & \texttt{ls -lh} & images de taille non nulle dans \texttt{captures/} \\
+    Intégrité & \texttt{file}, puis rapatriement & fichiers JPEG standard, sans corruption \\
+    Arrêt & \texttt{Ctrl+C} & sortie propre de la boucle \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Matrice de validation du banc d'essai}
+  \label{tab:iot-validation}
+\end{table}
+
+\subsection{Cadence et poids des captures}
+
+Le script attend 1~s d'exposition et 1~s entre deux cycles, mais la durée réelle d'un cycle comprend aussi
+l'encodage JPEG et l'écriture sur la carte :
+\[
+  T_{\text{cycle}} = T_{\text{stabilisation}} + T_{\text{encodage}} + T_{\text{écriture}} + T_{\text{attente}}.
+\]
+Sur le banc, la période observée se situe entre 2,5 et 3,5~s par image, avec une variation d'environ 1~s d'un cycle à
+l'autre, puisque Linux n'est pas un système temps réel. Chaque image pèse entre 1,5 et 3,5~Mo selon la texture de la
+scène. Ces ordres de grandeur ont servi aux autres sous-équipes pour dimensionner le filtrage, la politique de
+conservation et l'ensemble de la chaîne.
+
+\subsection{Limites du Raspberry Pi 3}
+
+La figure~\ref{fig:iot-contraintes} résume les deux contraintes principales du banc.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{../01-iot-materiel/rapport/figures/contraintes-stockage-memoire.png}
+  \caption[Contraintes de stockage et de mémoire du Raspberry Pi 3]{Saturation de la carte microSD selon le poids des images (à gauche) et mémoire au pic des modèles de vision mesurée sur processeur, face à la RAM du Raspberry Pi 3 et du Raspberry Pi 4 (à droite)}
+  \label{fig:iot-contraintes}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Stockage.} À 1,5 à 3,5~Mo par image, une carte de 16~Go (environ 12~Go utiles) est saturée après
+        3\,500 à 8\,000 captures. Ce calcul justifie la politique de conservation du projet : purge des images brutes
+        après 24~heures, image retenue gardée 7~jours.
+  \item \textbf{Mémoire.} Aucun des trois modèles de vision ne tient dans le gigaoctet du Raspberry Pi 3 : YOLO-World
+        demande 1,4~Go au pic, Moondream2 5,0~Go et LLaVA 7B 8,3~Go sur processeur. Exécuter la vision sur la carte
+        imposerait un Raspberry Pi 4 ou 5 ; c'est l'une des raisons du relais vers un GPU retenu par la Vision
+        (section~\ref{sec:vision-conception}).
+  \item \textbf{Réinitialisation de la caméra.} Chaque appel à \texttt{rpicam-jpeg} réinitialise la caméra ; un flux
+        continu demanderait la bibliothèque Picamera2.
+  \item \textbf{Alimentation.} Sans module de secours (UPS), une coupure de courant peut corrompre la carte microSD ;
+        le Raspberry Pi s'éteint donc toujours par \texttt{sudo shutdown -h now}, en attendant l'extinction du voyant
+        d'activité.
+\end{itemize}
+
+\subsection{Mesures prévues pendant la démonstration}
+
+Pour ne pas extrapoler à partir des mesures faites sur ordinateur, la campagne de mesures se fait directement sur la
+carte (tableau~\ref{tab:mesures-materiel}). Le modèle de vision ne tournant pas sur la carte, le délai qui compte est
+le délai complet, transfert vers le GPU compris, à comparer à la limite de 5 secondes.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}Xll}
+    \toprule
+    Mesure & Méthode & Référence \\
+    \midrule
+    Mémoire utilisée et libre, au repos puis pendant la capture & \texttt{free -h} & marge sous 1~Go \\
+    Charge du processeur & \texttt{htop} & pic pendant \texttt{rpicam-jpeg} \\
+    Température du processeur & \texttt{vcgencmd measure\_temp} & alerte à 80~°C \\
+    Période entre deux images & écart des horodatages & 2,5 à 3,5~s observés \\
+    Temps d'acquisition (indice de départ à image) & horodatages des messages & médiane sur plusieurs départs \\
+    Délai de l'envoi de l'image au retour du résultat & horodatages des messages & limite de 5~s \\
     \bottomrule
   \end{tabularx}
   \caption{Mesures matérielles du scénario pilote}

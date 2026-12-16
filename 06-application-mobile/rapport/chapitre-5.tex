@@ -4,7 +4,9 @@
 
 \subsection{Synthèse des résultats}
 
-Chaque maillon de la chaîne a été réalisé et éprouvé sur ses propres données. Le prétraitement et le contexte de la
+Chaque maillon de la chaîne a été réalisé et éprouvé sur ses propres données. Le banc d'acquisition, un Raspberry Pi 3
+et une caméra IMX219, est monté et validé : il produit une image toutes les 2,5 à 3,5~s, et ses capteurs de départ
+sont spécifiés. Le prétraitement et le contexte de la
 sous-équipe Data sont testés sur des cas limites, et le jeu de 157 images annotées est prêt pour les mesures finales.
 La vision a comparé trois modèles sur processeur puis sur GPU, et retenu Moondream2, qui répond en 0,56~s par image sur GPU. Le backend
 a montré qu'une décision prise par des règles, rédigée par un petit modèle de langage, donne des textes conformes et

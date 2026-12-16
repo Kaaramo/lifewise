@@ -1,31 +1,139 @@
 % Sous-équipe 1 : IoT et matériel. Section du chapitre 4, appelée par rapport/main chapters.
+% Source : rapport détaillé de la sous-équipe (01-iot-materiel/documents/).
 
 \section{Installation du banc d'essai}
 
-\subsection{Montage du Raspberry Pi et de la caméra}
+\subsection{Montage et précautions électriques}
 
-Adila et Mohamed ont récupéré le matériel au bureau de l'encadrant et en ont dressé l'inventaire. Le montage du banc
-est en cours : installation du système sur la carte, de Python et de l'accès à distance, puis branchement de la
-caméra. Chaque étape est écrite dans une procédure, pour qu'un membre d'une autre sous-équipe puisse remonter le banc
-sans aide. Le banc est présenté en séance.
+Les nappes souples et les capteurs CMOS sont sensibles aux décharges électrostatiques, et le Raspberry Pi 3 porte deux
+connecteurs voisins mais incompatibles : le port CSI, entre la sortie HDMI et la prise audio, réservé à la caméra, et
+le port DSI, réservé aux écrans. Le montage suit cinq étapes : mise hors tension complète, déverrouillage du collier
+CSI, insertion de la nappe dans le bon sens (contacts vers le port HDMI), verrouillage puis contrôle par une légère
+traction, et vérification de la carte microSD et de l'alimentation. La figure~\ref{fig:iot-banc} montre le banc monté.
 
-\subsection{Branchement des capteurs}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\linewidth]{../01-iot-materiel/rapport/figures/banc-raspberry-imx219.jpg}
+  \caption[Le banc d\'essai monté]{Le banc d'essai : Raspberry Pi 3 alimenté et module caméra IMX219 raccordé par la nappe CSI}
+  \label{fig:iot-banc}
+\end{figure}
 
-Les trois capteurs se branchent sur les broches GPIO : le capteur de mouvement et le contact de porte sur des entrées
-numériques, le capteur de luminosité selon sa sortie. Le script d'acquisition lit chaque capteur, ajoute l'horodatage
-UTC et la source (\texttt{raspberry}), et produit un message par mesure. Le contrat prévoit aussi la source
-\texttt{simulator} : la sous-équipe Data a construit et testé l'objet contexte sur des mesures simulées de ce format,
-ce qui a permis d'avancer sur le contexte et le backend sans attendre le matériel.
+\subsection{Déploiement sans écran}
 
-\subsection{Déclenchement de la capture}
+Le système installé est Raspberry Pi OS Lite (32 bits), qui consomme moins de 80 Mo de mémoire au démarrage et laisse
+l'essentiel du gigaoctet disponible à l'acquisition. Au moment de préparer la carte microSD, l'outil Raspberry Pi
+Imager fixe trois réglages : le nom de la machine sur le réseau local, un compte utilisateur avec un mot de passe
+robuste et l'accès SSH activé, puis le Wi-Fi, le code pays (\texttt{MA}) et le fuseau horaire
+(\texttt{Africa/Casablanca}) pour que l'horloge soit juste. À la première connexion SSH, cinq commandes vérifient
+l'état de la carte : \texttt{hostname}, \texttt{cat /etc/os-release}, \texttt{uname -a}, \texttt{date} et
+\texttt{df -h}. La date est le point critique, puisque chaque capture est horodatée.
 
-La capture est déclenchée par l'indice de départ : l'ouverture de la porte, ou un mouvement devant l'entrée. Le
-script prend alors quelques images dans les secondes qui suivent, que le prétraitement trie pour ne garder que la plus
-nette. Le déclenchement est le même quelle que soit la caméra branchée.
+\subsection{Qualification de la caméra}
 
-\subsection{Liaison avec le téléphone}
+Les versions récentes du système pilotent la caméra par \texttt{libcamera} et les outils \texttt{rpicam-*}. La
+commande \texttt{rpicam-hello --list-cameras} confirme la détection du capteur (\texttt{imx219}), sa pleine
+résolution ($3280 \times 2464$) et ses modes d'acquisition. Une première image est ensuite prise sans aperçu, avec une
+seconde laissée à l'exposition et à la balance des blancs automatiques, puis contrôlée et rapatriée sur l'ordinateur :
 
-Le banc rejoint le reste de la chaîne par le réseau local. Les images et les mesures partent vers le prétraitement,
-puis la vision et le backend ; la notification arrive sur le téléphone par l'API du backend. La partie qui va du backend au
-téléphone est déjà vérifiée avec le vrai backend et l'application mobile (section consacrée à l'intégration, à la fin
-de ce chapitre) ; le banc s'y branche en amont, à la place de la caméra du téléphone.
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=bash, basicstyle=\ttfamily\footnotesize, frame=single, columns=fullflexible, breaklines=true, showstringspaces=false]
+rpicam-jpeg -o captures/test.jpg -t 1000 --nopreview
+file captures/test.jpg      # JPEG image data, JFIF standard 1.01
+scp utilisateur@adresse_ip:~/captures/test.jpg .
+\end{lstlisting}
+\end{minipage}
+
+\subsection{Programme d'acquisition \texttt{capture.py}}
+
+Le script \texttt{capture.py} automatise la prise de vue. Il crée le dossier \texttt{captures/}, appelle
+\texttt{rpicam-jpeg} à chaque cycle, nomme chaque image par sa date (\texttt{image\_AAAA-MM-JJ\_HH-MM-SS.jpg}), contrôle
+le code de retour et s'arrête proprement sur \texttt{Ctrl+C}. Il n'utilise que la bibliothèque standard de Python.
+
+\begin{lstlisting}[language=Python, basicstyle=\ttfamily\footnotesize, frame=single, columns=fullflexible, breaklines=true, showstringspaces=false, numbers=left, numberstyle=\tiny]
+import os, time, subprocess
+from datetime import datetime
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+CAPTURE_FOLDER = os.path.join(BASE_DIR, "captures")
+CAPTURE_DELAY_MS = "1000"
+INTERVAL_SECONDS = 1
+os.makedirs(CAPTURE_FOLDER, exist_ok=True)
+
+try:
+    while True:
+        timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+        filename = os.path.join(CAPTURE_FOLDER, f"image_{timestamp}.jpg")
+        command = ["rpicam-jpeg", "-o", filename, "-t", CAPTURE_DELAY_MS, "--nopreview"]
+        result = subprocess.run(command, capture_output=True, text=True)
+        if result.returncode == 0:
+            print(f"Image captured: {filename}")
+        else:
+            print("Capture error:", result.stderr)
+        time.sleep(INTERVAL_SECONDS)
+except KeyboardInterrupt:
+    print("\nCapture stopped.")
+\end{lstlisting}
+
+Le script horodate les images en heure locale, alors que le contrat d'interface exige l'UTC au format ISO 8601. Pour
+l'intégration dans la chaîne, l'appel à \texttt{datetime.now()} sera remplacé par \texttt{datetime.now(timezone.utc)}.
+
+\subsection{Capteurs et contrat d'interface}
+
+Pour ne capturer qu'au moment d'un départ, sans filmer en continu, l'architecture prévoit trois capteurs : un contact
+magnétique sur une entrée GPIO pour l'ouverture de la porte, un capteur PIR sur une autre entrée GPIO pour le
+mouvement, et un capteur de luminosité. Le Raspberry Pi 3 n'ayant aucune entrée analogique, ce dernier passe soit par
+un capteur numérique sur le bus I$^2$C (BH1750), soit par une photorésistance reliée à un convertisseur externe
+(MCP3008). Ces capteurs sont spécifiés mais pas encore câblés ni lus par \texttt{capture.py}.
+
+Chaque mesure suit le contrat d'interface : horodatage UTC, identifiant d'événement commun à la mesure et aux images
+du même départ, et source \texttt{raspberry} ou \texttt{simulator}. La source \texttt{simulator} a permis aux
+sous-équipes Data et Backend de construire l'objet contexte sur des mesures simulées, sans attendre le matériel.
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=json, frame=single, columns=fullflexible]
+{
+  "schema_version": "0.1.0",
+  "id": "msg_door_0042",
+  "type": "sensor.measurement",
+  "timestamp": "2026-12-08T08:31:02Z",
+  "source": "raspberry",
+  "event_id": "evt_0042",
+  "sensor": "door",
+  "value": "open"
+}
+\end{lstlisting}
+\end{minipage}
+
+\subsection{Fascicule de travaux pratiques et formation}
+
+Pour que le banc puisse être remonté sans elle, la sous-équipe a rédigé un fascicule de travaux pratiques de dix
+pages, « Initiation à l'Internet des objets : acquisition automatisée d'images à l'aide d'un Raspberry Pi 3 et d'un
+module caméra IMX219 ». Ses huit sections vont du câblage à l'extinction, en passant par l'installation du système,
+SSH, la caméra et \texttt{capture.py}. Il contient un guide de dépannage (caméra non détectée, outil introuvable,
+erreur d'écriture) et une matrice de validation à sept critères, présentée au chapitre~5.
+
+La sous-équipe a aussi animé une séance de formation pratique pour les autres membres du projet
+(figure~\ref{fig:iot-formation}), en quatre ateliers sur le banc réel : montage sécurisé, configuration sans écran et
+accès SSH, pilotage de la caméra, puis automatisation avec \texttt{capture.py} et extinction propre.
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[b]{0.58\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{../01-iot-materiel/rapport/figures/seance-formation.jpg}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.2\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{../01-iot-materiel/rapport/figures/seance-raccordement.jpg}
+  \end{minipage}
+  \caption[Séance de formation au matériel]{Séance de formation : le système du Raspberry Pi affiché sur le poste de démonstration (à gauche) et son raccordement (à droite)}
+  \label{fig:iot-formation}
+\end{figure}
+
+\subsection{Liaison avec le reste de la chaîne}
+
+Le banc rejoint le reste de la chaîne par le réseau local. Dans l'état actuel, \texttt{capture.py} garde les images
+sur la carte : le raccordement au prétraitement, puis au module de vision et à la base SQLite, relève de
+l'intégration finale. La partie qui va du backend au téléphone est déjà vérifiée avec le vrai backend et
+l'application mobile (section consacrée à l'intégration, à la fin de ce chapitre) ; le banc s'y branche en amont, à la
+place de la caméra du téléphone.

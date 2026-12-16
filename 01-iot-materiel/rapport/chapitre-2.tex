@@ -11,7 +11,8 @@ réseau filaire. La couche application les exploite : elle décide, stocke et in
 La question qui distingue les architectures est l'endroit où se fait le calcul. Dans une architecture centralisée,
 les capteurs envoient leurs données brutes à un serveur distant, souvent dans le cloud. Dans une architecture en
 périphérie (\emph{edge computing}), le calcul se fait au plus près des capteurs, sur une carte locale, et seul le
-résultat circule. LIFEWISE suit la seconde : les images d'un lieu de vie ne quittent pas la maison.
+résultat circule. LIFEWISE garde au plus près des capteurs tout ce qui peut l'être (mesures, sélection de l'image,
+historique) ; seule l'image retenue part pour être analysée, comme l'explique la conception du module de vision.
 
 \subsection{Caméras et capteurs pour la détection de présence}
 
