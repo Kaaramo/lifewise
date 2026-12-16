@@ -7,7 +7,8 @@
 import { useState } from 'react';
 
 import { PointEtat } from '@/components/instruments';
-import type { Etat, SousEquipe } from '@/contenu/schemas';
+import type { Groupe } from '@/contenu';
+import type { Etat } from '@/contenu/schemas';
 
 const COLONNES: { etat: Etat; nom: string }[] = [
   { etat: 'a_faire', nom: 'À faire' },
@@ -18,11 +19,11 @@ const COLONNES: { etat: Etat; nom: string }[] = [
 
 const SEMAINES: Record<string, string> = { avant: 'Avant S1', S1: 'S1', S2: 'S2', S3: 'S3', S4: 'S4', fin: 'Fin', demande: 'À la demande' };
 
-export function TableauTaches({ equipes }: { equipes: SousEquipe[] }) {
-  const [filtre, setFiltre] = useState<number | null>(null);
+export function TableauTaches({ equipes }: { equipes: Groupe[] }) {
+  const [filtre, setFiltre] = useState<string | null>(null);
   const cartes = equipes
-    .filter((e) => filtre === null || e.numero === filtre)
-    .flatMap((e) => e.taches.map((t) => ({ ...t, equipe: e.nomCourt })));
+    .filter((e) => filtre === null || e.cle === filtre)
+    .flatMap((e) => e.taches.map((t) => ({ ...t, equipe: e.nom })));
 
   return (
     <section className="tuile kanban" style={{ gridColumn: '1 / 13' }}>
@@ -33,8 +34,8 @@ export function TableauTaches({ equipes }: { equipes: SousEquipe[] }) {
             Toutes
           </button>
           {equipes.map((e) => (
-            <button key={e.numero} aria-pressed={filtre === e.numero} onClick={() => setFiltre(e.numero)}>
-              {e.nomCourt}
+            <button key={e.cle} aria-pressed={filtre === e.cle} onClick={() => setFiltre(e.cle)}>
+              {e.nom}
             </button>
           ))}
         </div>

@@ -388,19 +388,22 @@ export const sousEquipes: SousEquipe[] = [
         "numero": "6.1",
         "libelle": "Ouvrir le dépôt GitHub, y inviter les douze, publier le guide de création des branches",
         "semaine": "avant",
-        "etat": "fait"
+        "etat": "fait",
+        "volet": "coordination"
       },
       {
         "numero": "6.2",
         "libelle": "Annoncer les équipes et les missions",
         "semaine": "avant",
-        "etat": "fait"
+        "etat": "fait",
+        "volet": "coordination"
       },
       {
         "numero": "6.3",
         "libelle": "Remettre au professeur la première version du guide PPT",
         "semaine": "S1",
-        "etat": "fait"
+        "etat": "fait",
+        "volet": "coordination"
       },
       {
         "numero": "6.4",
@@ -430,7 +433,8 @@ export const sousEquipes: SousEquipe[] = [
         "numero": "6.8",
         "libelle": "Assembler le rapport LaTeX et le guide PPT, tenir le planning et l'avancement",
         "semaine": "fin",
-        "etat": "en_cours"
+        "etat": "en_cours",
+        "volet": "coordination"
       }
     ]
   },

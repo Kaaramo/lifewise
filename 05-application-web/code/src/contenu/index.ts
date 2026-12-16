@@ -21,6 +21,7 @@ import {
   sousEquipeSchema,
   type Etat,
   type Maillon,
+  type Membre,
   type SousEquipe,
   type Tache,
 } from './schemas';
@@ -44,6 +45,20 @@ export const vision = valider('resultats.ts', z.array(modeleVisionSchema), visio
 export const decision = valider('resultats.ts', z.array(modeleDecisionSchema), decisionBrute);
 export { data, difficultes, iot, parcours, prochainesEtapes, referenceVision };
 export type * from './schemas';
+
+/**
+ * Groupes de suivi : une ligne par sous-équipe, sauf la sous-équipe 6, dont l'application mobile et la coordination
+ * se comptent à part (demande de Karamo du 16/12).
+ */
+export type Groupe = { cle: string; numero: number; nom: string; membres: Membre[]; taches: Tache[] };
+export const groupes: Groupe[] = sousEquipes.flatMap((e) => {
+  const coordination = e.taches.filter((t) => t.volet === 'coordination');
+  const metier = e.taches.filter((t) => t.volet !== 'coordination');
+  const principal = { cle: String(e.numero), numero: e.numero, nom: e.nomCourt, membres: e.membres, taches: metier };
+  return coordination.length
+    ? [principal, { cle: `${e.numero}-coordination`, numero: e.numero, nom: 'Coordination', membres: e.membres, taches: coordination }]
+    : [principal];
+});
 
 const toutesLesTaches = new Map(sousEquipes.flatMap((e) => e.taches.map((t) => [t.numero, t] as const)));
 
@@ -81,7 +96,7 @@ export function etatMaillon(m: Maillon): Etat {
 }
 
 /** « 3 sur 7 », ou « À confirmer » quand toutes les tâches attendent leur point d'équipe. */
-export function libelleEquipe(e: SousEquipe): string {
+export function libelleEquipe(e: { taches: Tache[] }): string {
   const { faites, total } = compterTaches(e.taches);
   return e.taches.every((t) => t.etat === 'a_confirmer') ? 'En séance' : `${faites} sur ${total}`;
 }

@@ -11,7 +11,7 @@ import {
   libelleEquipe,
   maillons,
   projet,
-  sousEquipes,
+  groupes,
   vision,
 } from '@/contenu';
 import { dateCourte } from '@/lib/dates';
@@ -58,15 +58,15 @@ export default function VueEnsemble() {
         <Link className="tuile equipes" href="/equipes/" style={{ gridColumn: '10 / 13' }}>
           <TeteTuile nom="Les équipes" onglet="Équipes" />
           <ul>
-            {sousEquipes.map((e) => {
+            {groupes.map((e) => {
               const c = compterTaches(e.taches);
               return (
-                <li key={e.numero}>
+                <li key={e.cle}>
                   <span className="mini">
                     <AnneauTaches faites={c.faites} enCours={c.enCours} total={c.total} taille={34} trait={3.5} />
                   </span>
                   <span className="corps">
-                    <span className="nom">{e.nomCourt}</span>
+                    <span className="nom">{e.nom}</span>
                     <span className="secondaire">{e.membres.map((m) => m.nom.split(' ')[0]).join(', ')}</span>
                   </span>
                   <span className="compte chiffres">{libelleEquipe(e)}</span>
