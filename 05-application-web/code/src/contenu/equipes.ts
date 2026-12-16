@@ -103,7 +103,7 @@ export const sousEquipes: SousEquipe[] = [
       {
         "nom": "Amine Sbah",
         "referent": false,
-        "photo": null,
+        "photo": "/medias/membres/amine-sbah.webp",
         "branche": "amine-sbah",
         "commits": null,
         "contribution": "Contribution présentée en séance."
