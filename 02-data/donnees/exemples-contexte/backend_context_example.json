@@ -1,0 +1,53 @@
+{
+  "schema_version": "0.1.0",
+  "type": "context.updated",
+  "timestamp": "2026-11-27T08:31:07Z",
+  "source": "data",
+  "event_id": "evt_0042",
+  "measurements": [
+    {
+      "measurement_id": "msg_mesure_porte",
+      "source": "raspberry",
+      "sensor": "door",
+      "value": "open",
+      "unit": null,
+      "measured_at": "2026-11-27T08:31:05Z"
+    },
+    {
+      "measurement_id": "msg_mesure_mouvement",
+      "source": "raspberry",
+      "sensor": "motion",
+      "value": true,
+      "unit": null,
+      "measured_at": "2026-11-27T08:31:05Z"
+    },
+    {
+      "measurement_id": "msg_mesure_luminosite",
+      "source": "raspberry",
+      "sensor": "luminosity",
+      "value": 180,
+      "unit": "lux",
+      "measured_at": "2026-11-27T08:31:05Z"
+    }
+  ],
+  "quality": {
+    "sensors_available": {
+      "door": true,
+      "motion": true,
+      "luminosity": true
+    },
+    "measurement_max_age_seconds": 30,
+    "image_usable": true,
+    "selected_image_id": "img_0042_selected",
+    "rejected_images": []
+  },
+  "agenda": [
+    {
+      "id": "rdv_01",
+      "title": "Réunion",
+      "start": "2026-11-27T08:45:00Z",
+      "location": "bureau"
+    }
+  ],
+  "id": "ctx_3dbff5ef0d0389479b6c8edcdad74eeae8179f648ef285b3e7a93e6919807a65"
+}
