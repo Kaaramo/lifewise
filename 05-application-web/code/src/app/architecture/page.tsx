@@ -15,7 +15,7 @@ const MESSAGES = [
 ];
 
 const TECHNOLOGIES = [
-  ['Matériel', 'Raspberry Pi, caméra, capteurs de mouvement, de porte et de luminosité, téléphones'],
+  ['Matériel', 'Raspberry Pi 3, caméra Sony IMX219 sur le port CSI, capteurs de mouvement, de porte et de luminosité (spécifiés), téléphones'],
   ['Intelligence artificielle', 'Moondream2 (retenu, sur GPU), LLaVA 7B, YOLO-World ; Phi-4 Mini, Qwen3 4B, Ministral 3B, servis par Ollama'],
   ['Logiciel', 'Python, OpenCV, SQLite, Expo (React Native), Next.js'],
   ['Collaboration', 'GitHub, une branche par membre ; LaTeX ; guide sur Canva ; Drive du groupe'],

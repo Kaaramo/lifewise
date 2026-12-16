@@ -1,13 +1,13 @@
-/** 05 Résultats : Vision, Décision, Data ; la position du volet se garde dans l'adresse (SPEC §5.6). */
+/** 05 Résultats : IoT, Vision, Décision, Data ; la position du volet se garde dans l'adresse (SPEC §5.6). */
 import { Suspense } from 'react';
 
 import { VoletsResultats } from '@/components/resultats/volets-resultats';
-import { data, decision, vision } from '@/contenu';
+import { data, decision, iot, vision } from '@/contenu';
 
 export default function Resultats() {
   return (
     <Suspense>
-      <VoletsResultats vision={vision} decision={decision} data={data} />
+      <VoletsResultats iot={iot} vision={vision} decision={decision} data={data} />
     </Suspense>
   );
 }

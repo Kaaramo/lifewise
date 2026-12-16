@@ -9,7 +9,7 @@ import { avancees as avanceesBruts, difficultes, livrables as livrablesBruts, pr
 import { maillons as maillonsBruts } from './chaine';
 import { sousEquipes as equipesBrutes } from './equipes';
 import { projet as projetBrut } from './projet';
-import { data, decision as decisionBrute, referenceVision, vision as visionBrute } from './resultats';
+import { data, decision as decisionBrute, iot, referenceVision, vision as visionBrute } from './resultats';
 import {
   avanceeSchema,
   ecranSchema,
@@ -42,7 +42,7 @@ export const avancees = valider('avancement.ts', z.array(avanceeSchema), avancee
 export const livrables = valider('avancement.ts', z.array(livrableSchema), livrablesBruts);
 export const vision = valider('resultats.ts', z.array(modeleVisionSchema), visionBrute);
 export const decision = valider('resultats.ts', z.array(modeleDecisionSchema), decisionBrute);
-export { data, difficultes, parcours, prochainesEtapes, referenceVision };
+export { data, difficultes, iot, parcours, prochainesEtapes, referenceVision };
 export type * from './schemas';
 
 const toutesLesTaches = new Map(sousEquipes.flatMap((e) => e.taches.map((t) => [t.numero, t] as const)));

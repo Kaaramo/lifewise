@@ -8,7 +8,7 @@ export const maillons: Maillon[] = [
     produit: 'Mesures et images horodatées',
     equipes: [1],
     taches: ['1.4', '1.5'],
-    preuve: "Montage présenté par l'équipe IoT à la remise.",
+    preuve: 'Banc Raspberry Pi 3 et caméra IMX219 validé ; capteurs de départ spécifiés, à câbler.',
   },
   {
     numero: 2,

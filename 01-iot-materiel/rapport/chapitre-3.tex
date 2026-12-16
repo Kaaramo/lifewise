@@ -1,40 +1,108 @@
 % Sous-équipe 1 : IoT et matériel. Section du chapitre 3, appelée par rapport/main chapters.
+% Source : rapport détaillé de la sous-équipe (01-iot-materiel/documents/).
 
 \section{Architecture matérielle et réseau}
 
-Le banc d'essai est le point de départ de la chaîne : il voit la personne partir et produit les mesures et l'image du
-départ. Il sert aussi de preuve de l'Edge AI, puisque la vision doit pouvoir tourner sur la même carte. Le matériel de
-base, un Raspberry Pi et ses accessoires, est fourni par l'encadrant ; la sous-équipe l'a récupéré et inventorié en
-début de projet.
+Le banc d'essai est le point d'entrée physique de la chaîne : il voit la personne partir et produit les mesures et
+l'image du départ. Le matériel de base, un Raspberry Pi et ses accessoires, a été récupéré auprès de l'encadrant dès
+la première semaine, puis inventorié et qualifié par la sous-équipe.
 
 \subsection{Choix de la caméra}
 
-La caméra doit cadrer le plateau ou le meuble de l'entrée où l'on pose ses affaires. Les critères retenus sont la
-résolution (une image de 640 pixels de large suffit à la vision, mais une marge permet de recadrer), le champ de
-vision (assez large pour couvrir le meuble depuis le mur ou le plafond), la tenue en faible lumière (l'entrée est
-souvent sombre le matin), le branchement au Raspberry Pi et le prix. Deux options sont étudiées : un module caméra
-sur le port CSI, le plus intégré, et une webcam USB, la plus simple à remplacer.
+Trois options de capture ont été comparées pour équiper le banc (tableau~\ref{tab:iot-cameras}). Le module Sony
+IMX219, branché sur le port CSI, est retenu : il est compact, peu coûteux et pris en charge nativement par le
+système. La webcam USB reste une option de repli, et la caméra du téléphone a servi de source temporaire aux autres
+sous-équipes pendant le montage du banc.
 
-L'architecture ne dépend pas de ce choix. Le contrat d'interface porte la source de l'image (Raspberry Pi, téléphone
-ou webcam), et le reste de la chaîne traite toutes les sources de la même façon. Les autres sous-équipes ont donc pu
-avancer avec la caméra du téléphone pendant le montage du banc.
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabularx}{\linewidth}{l*{3}{>{\raggedright\arraybackslash}X}}
+    \toprule
+    Critère & Module Sony IMX219 (CSI) & Webcam USB & Caméra du téléphone \\
+    \midrule
+    Branchement & nappe MIPI CSI-2, 15 broches & port USB 2.0 (UVC) & Wi-Fi local \\
+    Intégration & native (\texttt{libcamera}, \texttt{rpicam-*}) & pilote V4L2 standard & application dédiée \\
+    Encombrement et coût & très compact, faible coût & plus encombrante & immobilise un téléphone \\
+    Qualité & 8 MP ($3280 \times 2464$) & 720p à 1080p selon le modèle & élevée \\
+    \midrule
+    \textbf{Décision} & \textbf{retenu pour le banc} & option de repli & source temporaire de test \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Comparaison des options de capture pour le banc d'essai}
+  \label{tab:iot-cameras}
+\end{table}
+
+L'architecture ne dépend pas de ce choix. Le contrat d'interface porte la source de l'image (\texttt{raspberry},
+\texttt{phone} ou \texttt{webcam}), et le reste de la chaîne traite toutes les sources de la même façon.
+
+\subsection{Inventaire du matériel}
+
+Le tableau~\ref{tab:iot-materiel} distingue les composants déployés et validés sur le banc des capteurs
+d'environnement, spécifiés pour l'intégration.
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabularx}{\linewidth}{l>{\raggedright\arraybackslash}Xl}
+    \toprule
+    Équipement & Caractéristiques & Statut \\
+    \midrule
+    Raspberry Pi 3 & BCM2837, 4 cœurs Cortex-A53 à 1,2 GHz, 1 Go de RAM, 40 broches GPIO & déployé et validé \\
+    Module caméra IMX219 & capteur CMOS 8 MP, matrice Bayer 10 bits, optique fixe & déployé et validé \\
+    Nappe CSI & nappe souple de 15 broches & déployée et validée \\
+    Carte microSD & 16 Go (environ 12 Go utiles) & déployée et validée \\
+    Alimentation & 5 V, 2,5 A, micro-USB & déployée et validée \\
+    Ordinateur hôte & préparation du système, administration SSH, rapatriement des images & validé \\
+    \midrule
+    Capteurs d'environnement & contact de porte et PIR sur GPIO ; luminosité par BH1750 (bus I$^2$C) ou photorésistance avec convertisseur MCP3008 & spécifiés \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Inventaire du banc d'essai}
+  \label{tab:iot-materiel}
+\end{table}
+
+\subsection{Architecture du nœud d'acquisition}
+
+La figure~\ref{fig:iot-synoptique} présente le nœud d'acquisition. Les liaisons en trait plein forment la chaîne
+optique validée ; celles en pointillé sont l'extension aux capteurs, conçue pour l'intégration.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+      font=\footnotesize,
+      bloc/.style={draw=mycolor, line width=0.8pt, fill=mycolor!8, rounded corners=3pt,
+                   text width=2.9cm, minimum height=1.2cm, align=center, inner sep=3pt},
+      concu/.style={bloc, dashed, fill=white},
+      fleche/.style={-stealth, line width=1pt, draw=mycolor},
+      lien/.style={font=\scriptsize, text=mycolor!80!black},
+    ]
+    \node[bloc] (scene) at (0, 0) {\textbf{Scène observée}\\{\scriptsize plateau d'entrée}};
+    \node[bloc] (cam) at (4.2, 0) {\textbf{Caméra IMX219}\\{\scriptsize 8 MP}};
+    \node[bloc] (pi) at (8.4, 0) {\textbf{Raspberry Pi 3}\\{\scriptsize Raspberry Pi OS Lite}};
+    \node[bloc] (script) at (8.4, -2.1) {\textbf{\texttt{capture.py}}\\{\scriptsize images JPEG horodatées}};
+    \node[bloc] (client) at (4.2, -2.1) {\textbf{Suite de la chaîne}\\{\scriptsize prétraitement, vision}};
+    \node[concu] (capteurs) at (8.4, -4.2) {\textbf{Capteurs}\\{\scriptsize porte, PIR, luminosité}};
+    \draw[fleche] (scene) -- node[above, lien] {optique} (cam);
+    \draw[fleche] (cam) -- node[above, lien] {CSI} (pi);
+    \draw[fleche] (pi) -- node[right, lien] {exécution} (script);
+    \draw[fleche] (script) -- node[above, lien] {images} (client);
+    \draw[fleche, dashed] (capteurs) -- node[right, lien] {GPIO, I$^2$C} (script);
+  \end{tikzpicture}
+  \caption[Nœud d\'acquisition du banc d\'essai]{Nœud d'acquisition : chaîne optique validée (trait plein) et capteurs conçus pour l'intégration (pointillé)}
+  \label{fig:iot-synoptique}
+\end{figure}
 
 \subsection{Positionnement de la caméra et des capteurs}
 
-Le contact magnétique se fixe sur la porte et son cadre : il donne l'indice de départ le plus fiable. Le capteur de
-mouvement se place face à l'entrée, pour détecter la personne qui s'approche. Le capteur de luminosité se place près
-du meuble de l'entrée, dans le champ de la caméra. La caméra elle-même surplombe ce meuble et cadre les objets, pas
-les visages, conformément à la politique de la sous-équipe Data.
+La caméra surplombe le plateau ou le meuble de l'entrée et cadre les objets, jamais les visages, conformément à la
+politique de la sous-équipe Data. Le contact magnétique se fixe sur la porte et son cadre : il donne l'indice de
+départ le plus fiable. Le capteur de mouvement se place face à l'entrée, pour détecter la personne qui s'approche, et
+le capteur de luminosité près du meuble, dans le champ de la caméra.
 
 \subsection{Raspberry Pi et accès réseau}
 
-Le Raspberry Pi est relié au Wi-Fi de la maison et administré à distance par SSH, sans écran ni clavier. Un script
-Python lit les capteurs sur les broches GPIO, horodate chaque mesure en UTC et l'écrit au format du contrat
-(\texttt{sensor.measurement}). Les images capturées sont décrites par le message \texttt{image.captured} et transmises
-au prétraitement.
-
-\subsection{Liaison avec le téléphone}
-
-Le téléphone et le Raspberry Pi communiquent sur le réseau local, sans passer par Internet. Le téléphone ne parle pas
-directement aux capteurs : il interroge l'API du backend, qui tourne sur la même machine ou sur un ordinateur du même
-réseau. Le Bluetooth reste une option si le matériel le permet, pour une liaison sans Wi-Fi.
+Le Raspberry Pi fonctionne sans écran ni clavier. Il est relié au Wi-Fi local, administré par SSH et synchronisé sur
+une horloge réseau (NTP), indispensable pour horodater les images et les mesures. Il capte l'image du départ puis
+transmet l'image retenue au module de vision, qui s'exécute sur un GPU ; les mesures et l'historique restent sur
+l'appareil.
