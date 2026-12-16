@@ -22,6 +22,8 @@ export const tacheSchema = z.strictObject({
   libelle: z.string().min(1),
   semaine: z.enum(['avant', 'S1', 'S2', 'S3', 'S4', 'fin', 'demande']),
   etat: etatSchema,
+  /** Tâches de coordination de la sous-équipe 6 : comptées à part de l'application mobile. */
+  volet: z.literal('coordination').optional(),
 });
 
 export const membreSchema = z.strictObject({

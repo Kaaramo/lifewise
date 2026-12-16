@@ -2,7 +2,8 @@
  * Diagramme de Gantt du projet (demande de Karamo du 08/12) : les phases, puis une rangée par sous-équipe ; chaque tâche
  * est une barre posée sur sa semaine, colorée selon son état ; le repère marque la date de l'état.
  */
-import type { Etat, SousEquipe, Tache } from '@/contenu/schemas';
+import type { Groupe } from '@/contenu';
+import type { Etat, Tache } from '@/contenu/schemas';
 import { dateCourte } from '@/lib/dates';
 
 /** Semaines du planning, en jours comptés depuis le 21/11/2026 (jour 0). */
@@ -51,7 +52,7 @@ function placer(taches: Tache[]) {
   return { barres: [...hebdo, ...continues], voies: voies + continues.length };
 }
 
-export function Gantt({ equipes, dateEtat }: { equipes: SousEquipe[]; dateEtat: string }) {
+export function Gantt({ equipes, dateEtat }: { equipes: Groupe[]; dateEtat: string }) {
   const repere = joursDepuis21Novembre(dateEtat) + 0.5;
   return (
     <div className="gantt" role="img" aria-label="Diagramme de Gantt des tâches par sous-équipe">
@@ -88,9 +89,9 @@ export function Gantt({ equipes, dateEtat }: { equipes: SousEquipe[]; dateEtat: 
         {equipes.map((e) => {
           const { barres, voies } = placer(e.taches);
           return (
-            <div className="gantt-ligne" key={e.numero}>
+            <div className="gantt-ligne" key={e.cle}>
               <span className="gantt-nom">
-                <span className="chiffres">{e.numero}</span> {e.nomCourt}
+                <span className="chiffres">{e.numero}</span> {e.nom}
               </span>
               <div className="gantt-piste" style={{ height: voies * 26 + 6 }}>
                 {barres.map(({ t, debut, fin, voie }) => (

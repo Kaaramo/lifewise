@@ -5,7 +5,8 @@ import type { ReactNode } from 'react';
 
 import { PastilleEtat, PointEtat, TeteEcran } from '@/components/instruments';
 import { VoletLocal } from '@/components/volet';
-import type { Livrable, SousEquipe } from '@/contenu/schemas';
+import type { Groupe } from '@/contenu';
+import type { Livrable } from '@/contenu/schemas';
 
 import { TableauTaches } from './tableau-taches';
 
@@ -16,7 +17,7 @@ const POSITIONS = [
   { cle: 'difficultes', libelle: 'Suite du projet' },
 ];
 
-export function VoletsAvancement({ equipes, gantt, livrables, difficultes, etapes }: { equipes: SousEquipe[]; gantt: ReactNode; livrables: Livrable[]; difficultes: string[]; etapes: string[] }) {
+export function VoletsAvancement({ equipes, gantt, livrables, difficultes, etapes }: { equipes: Groupe[]; gantt: ReactNode; livrables: Livrable[]; difficultes: string[]; etapes: string[] }) {
   return (
     <VoletLocal
       positions={POSITIONS}
