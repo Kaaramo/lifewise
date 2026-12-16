@@ -78,7 +78,7 @@ export default function VueEnsemble() {
 
         <Link className="tuile vision" href="/resultats/?volet=vision" style={{ gridColumn: '1 / 6' }}>
           <TeteTuile nom="Vision" onglet="Résultats" />
-          <p className="constat">F1 et temps médian par image, trois modèles évalués.</p>
+          <p className="constat">F1 et temps médian par image sur GPU, trois modèles évalués.</p>
           <NuageVision modeles={vision} largeur={520} hauteur={176} />
         </Link>
 

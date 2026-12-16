@@ -103,6 +103,9 @@ export const modeleVisionSchema = z.strictObject({
   f1: z.number().min(0).max(1),
   inventes: z.number().min(0).max(100),
   tempsMedian: z.number().positive(),
+  /** Même évaluation sur processeur seul, avant le passage au GPU. */
+  cpu: z.strictObject({ f1: z.number().min(0).max(1), tempsMedian: z.number().positive() }),
+  retenu: z.boolean(),
 });
 
 export const modeleDecisionSchema = z.strictObject({

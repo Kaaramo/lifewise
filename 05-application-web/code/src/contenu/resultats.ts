@@ -1,14 +1,14 @@
 /**
- * Résultats des équipes, recopiés tels quels : Vision (`03-vision/documents/evaluation/metriques.csv`, branche
- * bachirou-konate), Décision (`04-decision-backend/documents/BILAN_S2.md`, branche adnane-qassiri), Data (branche
+ * Résultats des équipes, recopiés tels quels : Vision (tableaux sur GPU et sur processeur du chapitre 5 de l'équipe,
+ * `03-vision/rapport/chapitre-5.tex`, branche yasser-nadi du 12/12), Décision (`04-decision-backend/documents/BILAN_S2.md`, branche adnane-qassiri), Data (branche
  * zakaria-tahiri et michel-sagesse-kolie).
  */
 import type { ModeleDecision, ModeleVision } from './schemas';
 
 export const vision: ModeleVision[] = [
-  { nom: 'LLaVA 7B', precision: 0.53, rappel: 0.65, f1: 0.59, inventes: 44, tempsMedian: 81.4 },
-  { nom: 'Moondream2', precision: 0.52, rappel: 0.42, f1: 0.47, inventes: 29, tempsMedian: 7.7 },
-  { nom: 'YOLO-World', precision: 0.4, rappel: 0.08, f1: 0.13, inventes: 9, tempsMedian: 0.48 },
+  { nom: 'Moondream2', precision: 0.55, rappel: 0.42, f1: 0.48, inventes: 26, tempsMedian: 0.56, cpu: { f1: 0.47, tempsMedian: 7.65 }, retenu: true },
+  { nom: 'LLaVA 7B', precision: 0.5, rappel: 0.58, f1: 0.54, inventes: 44, tempsMedian: 2.18, cpu: { f1: 0.59, tempsMedian: 81.41 }, retenu: false },
+  { nom: 'YOLO-World', precision: 0.4, rappel: 0.08, f1: 0.13, inventes: 9, tempsMedian: 0.0085, cpu: { f1: 0.13, tempsMedian: 0.48 }, retenu: false },
 ];
 
 /** Référence de l'équipe : répondre toujours « clés » (F1 0,43). */

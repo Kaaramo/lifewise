@@ -24,7 +24,7 @@ export function VoletsAvancement({ equipes, gantt, livrables, difficultes, etape
         <>
           <TeteEcran
             titre="Avancement"
-            suite="Planning des sous-équipes au 10 décembre 2026."
+            suite="Planning des sous-équipes au 16 décembre 2026."
             cote={pilules}
           />
           <div className="grille avancement">

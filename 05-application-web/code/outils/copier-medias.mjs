@@ -38,18 +38,15 @@ for (const f of readdirSync(ecrans).filter((f) => f.endsWith('.png'))) {
 await webp(path.join(COORD, 'Visuels', 'LIFEWISE Scénario global.png'), path.join(dossier('scenarios'), 'global.webp'), 2400);
 await webp(path.join(COORD, 'Visuels', 'LIFEWISE Scénario pilote.png'), path.join(dossier('scenarios'), 'pilote.webp'), 2400);
 
-// Figures de la Vision, lues sur la branche de l'équipe.
-const FIGURES = '03-vision/documents/evaluation/figures';
-for (const f of ['1_grille_resultats', '2_temps_vs_justesse', '3_barres_metriques', '4_yolo_world_boites', '5_courbe_seuil']) {
-  const octets = execFileSync('git', ['show', `origin/bachirou-konate:${FIGURES}/${f}.png`], { cwd: ICI, maxBuffer: 64 * 1024 * 1024 });
-  if (f === '4_yolo_world_boites') {
-    await webp(octets, path.join(dossier('resultats'), `${f}.webp`), 2000);
-  } else {
-    const cible = path.join(dossier('resultats'), `${f}.png`);
-    writeFileSync(cible, octets);
-    noter(cible);
-  }
+// Figures de la Vision, lues dans le dépôt (branche de l'équipe fusionnée le 16/12) : évaluation sur GPU, erreurs
+// relevées sur processeur et boîtes de YOLO-World.
+const DEPOT = path.resolve(ICI, '..', '..');
+const GPU = path.join(DEPOT, '03-vision/documents/evaluation_gpu_protocole2/figures');
+for (const f of ['1_grille_resultats', '3_barres_metriques', '5_courbe_seuil']) {
+  copier(path.join(GPU, `${f}.png`), path.join(dossier('resultats'), `gpu_${f}.png`));
 }
+await webp(path.join(DEPOT, '03-vision/rapport/figures/exemples-erreurs.png'), path.join(dossier('resultats'), 'exemples-erreurs.webp'), 2000);
+await webp(path.join(DEPOT, '03-vision/documents/evaluation/figures/4_yolo_world_boites.png'), path.join(dossier('resultats'), '4_yolo_world_boites.webp'), 2000);
 
 // Vidéo v2 (ignorée par Git) et son affiche, l'image à 0:04.
 const video = path.join(COORD, 'Video', 'LIFEWISE Présentation v2.mp4');

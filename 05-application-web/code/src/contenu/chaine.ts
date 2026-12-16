@@ -24,7 +24,7 @@ export const maillons: Maillon[] = [
     produit: 'Objets vus et confiance',
     equipes: [3],
     taches: ['3.2', '3.3', '3.4'],
-    preuve: 'Trois modèles évalués ; YOLO-World retenu et branché dans le pilote du backend.',
+    preuve: 'Trois modèles évalués sur processeur puis sur GPU ; Moondream2 retenu, exécuté sur un GPU dans le cloud.',
   },
   {
     numero: 4,

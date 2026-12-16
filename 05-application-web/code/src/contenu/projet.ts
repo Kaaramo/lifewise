@@ -4,7 +4,7 @@ import type { Projet } from './schemas';
 const GITHUB = 'https://github.com/Kaaramo/lifewise';
 
 export const projet: Projet = {
-  dateEtat: '2026-12-10',
+  dateEtat: '2026-12-16',
   remise: 'Remise du jeudi 10 décembre',
   presentationFinale: 'Présentation finale, semaine du 14',
   chiffres: { membres: 12, sousEquipes: 6, modeles: 6, commits: 46 },

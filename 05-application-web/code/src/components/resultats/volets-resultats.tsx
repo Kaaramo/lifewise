@@ -17,11 +17,11 @@ const POSITIONS = [
 ] as const;
 
 const FIGURES = [
-  { src: '/medias/resultats/1_grille_resultats.png', alt: 'Grille des résultats par image' },
-  { src: '/medias/resultats/2_temps_vs_justesse.png', alt: 'Temps contre justesse' },
-  { src: '/medias/resultats/3_barres_metriques.png', alt: 'Métriques par modèle' },
+  { src: '/medias/resultats/gpu_1_grille_resultats.png', alt: 'Grille des résultats par image, sur GPU' },
+  { src: '/medias/resultats/gpu_3_barres_metriques.png', alt: 'Métriques par modèle, sur GPU' },
+  { src: '/medias/resultats/gpu_5_courbe_seuil.png', alt: 'Courbe du seuil de confiance, sur GPU' },
+  { src: '/medias/resultats/exemples-erreurs.webp', alt: "Les trois types d'erreurs relevés sur processeur" },
   { src: '/medias/resultats/4_yolo_world_boites.webp', alt: 'Boîtes de YOLO-World' },
-  { src: '/medias/resultats/5_courbe_seuil.png', alt: 'Courbe du seuil de confiance' },
 ];
 
 type Data = readonly { titre: string; texte: string; lien: string }[];
@@ -39,16 +39,17 @@ function Vision({ modeles }: { modeles: ModeleVision[] }) {
   return (
     <div className="grille mesures">
       <section className="tuile graphe" style={{ gridColumn: '1 / 8', gridRow: '1 / 3' }}>
-        <TeteTuile nom="Justesse contre temps" droite={<Externe href="https://github.com/Kaaramo/lifewise/tree/bachirou-konate/03-vision/code">Notebook d&apos;évaluation</Externe>} />
-        <p className="grand-constat">LLaVA 7B reconnaît le mieux les objets ; YOLO‑World est le seul à répondre en moins de 5 s par image.</p>
+        <TeteTuile nom="Justesse contre temps" droite={<Externe href="https://github.com/Kaaramo/lifewise/tree/yasser-nadi/03-vision/code">Notebooks d&apos;évaluation</Externe>} />
+        <p className="grand-constat">Sur GPU, les deux modèles vision-langage passent sous les 5 s par image ; Moondream2 est retenu.</p>
         <NuageVision modeles={modeles} largeur={760} hauteur={520} />
         <p className="secondaire pied-graphe">
           F1 en ordonnée, temps médian par image en abscisse (échelle logarithmique), sur vingt images annotées à la
-          main. Mesures sur un processeur i5 de 8e génération, sans carte graphique.
+          main. Cercle creux : processeur seul ; point plein : GPU. Les deux mesures viennent de deux machines
+          distinctes.
         </p>
       </section>
       <section className="tuile tableau-v" style={{ gridColumn: '8 / 13' }}>
-        <TeteTuile nom="Les trois modèles" />
+        <TeteTuile nom="Les trois modèles sur GPU" />
         <div className="defile">
           <table>
             <thead>
@@ -62,7 +63,7 @@ function Vision({ modeles }: { modeles: ModeleVision[] }) {
                   <td>{virgule(m.rappel)}</td>
                   <td>{virgule(m.f1)}</td>
                   <td>{m.inventes} %</td>
-                  <td>{virgule(m.tempsMedian, 1)}</td>
+                  <td>{virgule(m.tempsMedian, m.tempsMedian < 0.1 ? 3 : 2)}</td>
                 </tr>
               ))}
             </tbody>
@@ -72,12 +73,12 @@ function Vision({ modeles }: { modeles: ModeleVision[] }) {
       <section className="tuile retenir" style={{ gridColumn: '8 / 13' }}>
         <TeteTuile nom="Conclusions de l'équipe" />
         <ol>
-          <li>LLaVA voit le mieux, mais met plus d&apos;une minute par image.</li>
-          <li>{"YOLO‑World répond en une demi-seconde et invente le moins d'objets ; les clés et le portefeuille sont à renforcer."}</li>
-          <li>{'Piste retenue : YOLO‑World, à améliorer sur ces deux objets, puis à mesurer sur le Raspberry Pi.'}</li>
+          <li>{'Sur processeur seul, aucun modèle ne convient : les VLM sont trop lents, YOLO‑World ne trouve ni clés ni portefeuille.'}</li>
+          <li>{'Le Raspberry Pi devient un relais : il capte, puis envoie l’image retenue à un GPU dans le cloud.'}</li>
+          <li>{'Moondream2 est retenu : 0,56 s par image, moins d’objets inventés que LLaVA, seuil de confiance fixé à 0,55.'}</li>
         </ol>
         <button className="pilule" style={{ marginTop: 'auto', alignSelf: 'flex-start' }} onClick={() => setFigure(0)}>
-          Voir les cinq figures
+          Voir les figures
         </button>
       </section>
       <Visionneuse images={FIGURES} index={figure} surFermer={() => setFigure(null)} surChanger={setFigure} />

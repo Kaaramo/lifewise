@@ -1,4 +1,4 @@
-/** Avancement : journal, livrables (guide p. 49), difficultés et suite (relevé des branches du 10/12). */
+/** Avancement : journal, livrables (guide p. 49), difficultés et suite (relevé des branches du 10/12, Vision mise à jour le 16/12). */
 import type { Avancee, Livrable } from './schemas';
 
 const GITHUB = 'https://github.com/Kaaramo/lifewise';
@@ -35,8 +35,8 @@ export const livrables: Livrable[] = [
 ];
 
 export const difficultes = [
-  "Les clés et le portefeuille sont les objets les plus difficiles à reconnaître ; YOLO-World est en cours d'amélioration sur ces deux objets.",
-  "Le temps de traitement sur le Raspberry Pi reste à mesurer avec le montage de l'équipe IoT.",
+  "Le portefeuille reste l'objet le plus difficile : Moondream2 n'en trouve qu'un sur dix, et son seuil de 0,55 est à vérifier sur un autre jeu d'images.",
+  "Le délai complet, du Raspberry Pi au GPU dans le cloud puis retour, reste à mesurer avec le montage de l'équipe IoT.",
   'Chaque équipe travaille sur sa branche : la réunion dans main est prévue avant la présentation finale.',
 ];
 

@@ -3,6 +3,7 @@
  * est une barre posée sur sa semaine, colorée selon son état ; le repère marque la date de l'état.
  */
 import type { Etat, SousEquipe, Tache } from '@/contenu/schemas';
+import { dateCourte } from '@/lib/dates';
 
 /** Semaines du planning, en jours comptés depuis le 21/11/2026 (jour 0). */
 const SEMAINES = [
@@ -71,7 +72,7 @@ export function Gantt({ equipes, dateEtat }: { equipes: SousEquipe[]; dateEtat: 
             <span key={s.cle} style={{ left: pct(s.debut), width: pct(s.fin - s.debut) }} />
           ))}
           <span className="gantt-repere" style={{ left: pct(repere) }}>
-            <em>État au 10 déc.</em>
+            <em>État au {dateCourte(dateEtat)}</em>
           </span>
         </div>
         <div className="gantt-ligne phases">

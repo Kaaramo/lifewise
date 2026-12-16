@@ -1,4 +1,4 @@
-/** Sous-équipes, membres et tâches (fiches de mission du 21/11 ; états relevés sur les branches le 10/12). */
+/** Sous-équipes, membres et tâches (fiches de mission du 21/11 ; états relevés sur les branches le 10/12, Vision le 16/12). */
 import type { SousEquipe } from './schemas';
 
 export const sousEquipes: SousEquipe[] = [
@@ -165,23 +165,23 @@ export const sousEquipes: SousEquipe[] = [
     "nom": "Vision (VLM)",
     "nomCourt": "Vision (VLM)",
     "mission": "Dire, pour chaque image de départ, quels objets sont vus et avec quelle confiance.",
-    "derniereLivraison": "Choix de YOLO-World, 3 déc.",
+    "derniereLivraison": "Résultats sur GPU et choix de Moondream2, 12 déc.",
     "membres": [
       {
         "nom": "Bachirou Konate",
         "referent": true,
         "photo": "/medias/membres/bachirou-konate.webp",
         "branche": "bachirou-konate",
-        "commits": 2,
-        "contribution": "Mené les deux protocoles d'exploration de Moondream2, LLaVA 7B et YOLO-World, annoté les vingt images et écrit l'évaluation chiffrée ; proposé le champ status du contrat."
+        "commits": 4,
+        "contribution": "Mené les deux protocoles d'exploration de Moondream2, LLaVA 7B et YOLO-World, annoté les vingt images, écrit l'évaluation chiffrée et les chapitres Vision du rapport ; proposé le champ status du contrat et le relais vers le cloud."
       },
       {
         "nom": "Yasser Nadi",
         "referent": false,
         "photo": "/medias/membres/yasser-nadi.webp",
         "branche": "yasser-nadi",
-        "commits": 3,
-        "contribution": "Fait tourner LLaVA 7B en local avec Ollama et rassemblé les images de test."
+        "commits": 6,
+        "contribution": "Relancé les trois modèles sur GPU, mesuré les gains de temps, choisi Moondream2 et fixé son seuil de confiance à 0,55."
       }
     ],
     "taches": [
