@@ -48,7 +48,7 @@ export type * from './schemas';
 
 /**
  * Groupes de suivi : une ligne par sous-équipe, sauf la sous-équipe 6, dont l'application mobile et la coordination
- * se comptent à part (demande de Karamo du 16/12).
+ * se comptent à part, sous le nom « Pilotage du projet » (demandes de Karamo du 16/12).
  */
 export type Groupe = { cle: string; numero: number; nom: string; membres: Membre[]; taches: Tache[] };
 export const groupes: Groupe[] = sousEquipes.flatMap((e) => {
@@ -56,7 +56,7 @@ export const groupes: Groupe[] = sousEquipes.flatMap((e) => {
   const metier = e.taches.filter((t) => t.volet !== 'coordination');
   const principal = { cle: String(e.numero), numero: e.numero, nom: e.nomCourt, membres: e.membres, taches: metier };
   return coordination.length
-    ? [principal, { cle: `${e.numero}-coordination`, numero: e.numero, nom: 'Coordination', membres: e.membres, taches: coordination }]
+    ? [principal, { cle: `${e.numero}-coordination`, numero: e.numero, nom: 'Pilotage du projet', membres: e.membres, taches: coordination }]
     : [principal];
 });
 

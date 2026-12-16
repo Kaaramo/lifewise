@@ -433,7 +433,7 @@ export const sousEquipes: SousEquipe[] = [
         "numero": "6.8",
         "libelle": "Assembler le rapport LaTeX et le guide PPT, tenir le planning et l'avancement",
         "semaine": "fin",
-        "etat": "en_cours",
+        "etat": "fait",
         "volet": "coordination"
       }
     ]
