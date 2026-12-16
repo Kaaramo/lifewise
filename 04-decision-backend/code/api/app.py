@@ -92,7 +92,7 @@ def create_app(
             "- **Décisions (`POST /api/v1/decisions`)** : exécution du pipeline S2 (règles + SLM optionnel) "
             "et journalisation SQLite.\n"
             "- **Alertes & Réponses (`GET /api/v1/alerts`, `POST /api/v1/alerts/{id}/responses`)** : "
-            "gestion des réponses utilisateur (`remind_in_5_minutes` / `remind_5min`, `ignore`).\n"
+            "gestion des réponses utilisateur (`remind_in_5_minutes` / `remind_5min`, `confirm`, `ignore`).\n"
             "- **Notifications Mobiles (`ntfy` / Webhook HTTP)** : envoi réel sur téléphone + rappels programmés.\n"
             "- **Historique & Corrections (`GET /api/v1/history`, `POST /api/v1/history/{event_id}/corrections`)**.\n"
             "- **Réglages (`GET/PATCH /api/v1/settings`)** : activation/arrêt collecte, plages horaires, canal mobile."
@@ -197,7 +197,7 @@ def create_app(
         summary="Lister les alertes enregistrées",
     )
     def list_alerts(
-        status: str | None = Query(default=None, pattern="^(pending|reminded|ignored)$"),
+        status: str | None = Query(default=None, pattern="^(pending|reminded|ignored|confirmed)$"),
         limit: int = Query(default=50, ge=1, le=200),
         offset: int = Query(default=0, ge=0),
     ) -> dict[str, Any]:
@@ -220,7 +220,7 @@ def create_app(
         "/api/v1/alerts/{alert_id}/responses",
         response_model=AlertResponseOut,
         tags=["Alertes & Réponses"],
-        summary="Enregistrer la réponse utilisateur (rappeler dans 5 min ou ignorer)",
+        summary="Enregistrer la réponse utilisateur (rappeler dans 5 min, je l'ai ou ignorer)",
     )
     def respond_to_alert(alert_id: str, body: AlertResponseRequest) -> dict[str, Any]:
         delay = (

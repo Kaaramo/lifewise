@@ -26,7 +26,7 @@ flowchart LR
 | `vision.objects` | Vision | Backend | Les objets détectés et leurs scores de confiance. |
 | `context.updated` | Data | Backend | Mesures récentes, qualité des données et agenda. |
 | `decision.created` | Backend | Mobile et Web | Décision d'alerte, message et justification. |
-| `user.response` | Mobile | Backend | Réponse `remind_5min` ou `ignore` à une alerte. |
+| `user.response` | Mobile | Backend | Réponse `remind_5min`, `confirm` ou `ignore` à une alerte. |
 
 Le contrat décrit les données, indépendamment du transport. HTTP, MQTT, les routes et le stockage partagé doivent être convenus avec les équipes ; ils ne sont pas imposés ici.
 
@@ -270,7 +270,7 @@ Sans alerte, Mobile et Web peuvent afficher la décision dans l'historique sans 
 | --- | --- | --- |
 | `source` | texte | `mobile`. |
 | `decision_id` | texte non vide | `id` d'une décision du même événement ayant `alert: true`. |
-| `action` | texte | Exactement `remind_5min` ou `ignore`. |
+| `action` | texte | Exactement `remind_5min`, `confirm` ou `ignore`. |
 
 ```json
 {
@@ -285,7 +285,7 @@ Sans alerte, Mobile et Web peuvent afficher la décision dans l'historique sans 
 }
 ```
 
-`remind_5min` demande un rappel cinq minutes après le `timestamp` de la réponse, soit `08:36:10Z` ici. `ignore` ferme cette alerte sans programmer de rappel. Une retransmission du même `id` ne doit pas créer un deuxième rappel. Ces effets sont à implémenter par Backend ; ce livrable définit uniquement leur interface.
+`remind_5min` demande un rappel cinq minutes après le `timestamp` de la réponse, soit `08:36:10Z` ici. `confirm` (« Je l'ai ») ferme l'alerte sans rappel et garde que l'objet a été pris ; `ignore` ferme cette alerte sans programmer de rappel. Une retransmission du même `id` ne doit pas créer un deuxième rappel. Ces effets sont à implémenter par Backend ; ce livrable définit uniquement leur interface.
 
 ## 4. Validation des messages et gestion des erreurs
 
@@ -318,7 +318,7 @@ Objectif du sujet : validation avant la fin de S1, le **30 novembre 2026**. Tout
 | Vision | Bachirou Konate | Format d'image, labels, scores et erreurs de traitement. | En attente |
 | Backend | Adnane Qassiri | Contexte, règles d'alerte, délais, décisions et actions utilisateur. | En attente |
 | Web | Saïd Jadli | Lecture des décisions et affichage de l'historique. | En attente |
-| Mobile | Karamo Sylla | Notifications et réponses `remind_5min` / `ignore`. | En attente |
+| Mobile | Karamo Sylla | Notifications et réponses `remind_5min` / `confirm` / `ignore` (`confirm` ajouté le 16/12). | Validé |
 
 Les noms et rôles proviennent du [README du dépôt](../README.md) et des [missions des équipes](equipes/). Leur présence dans ce tableau ne vaut pas approbation du contrat.
 

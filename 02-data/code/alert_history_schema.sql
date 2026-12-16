@@ -73,7 +73,7 @@ CREATE TABLE IF NOT EXISTS responses (
     id TEXT PRIMARY KEY NOT NULL,
     decision_id TEXT NOT NULL REFERENCES decisions(id) ON DELETE CASCADE,
     timestamp TEXT NOT NULL,
-    action TEXT NOT NULL CHECK (action IN ('remind_5min', 'ignore'))
+    action TEXT NOT NULL CHECK (action IN ('remind_5min', 'confirm', 'ignore'))
 );
 CREATE INDEX IF NOT EXISTS responses_by_decision ON responses(decision_id);
 

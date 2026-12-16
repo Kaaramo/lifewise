@@ -43,6 +43,14 @@ Chaque tâche est cochée « écrite, non testée » à son commit ; la vérific
 
 ## À obtenir des autres équipes (SPEC §10.4)
 
-- [ ] Data : `confirm` dans `user.response` ; réception `POST /images`
-- [ ] Backend : `remind_5min` comme dans le contrat ; routes liaison, état, question, correction, effacement
+- [x] Data : `confirm` dans `user.response` (16/12)
+- [ ] Data : réception `POST /images`
+- [ ] Backend : routes liaison, état, question, correction, effacement (`confirm` obtenu le 16/12)
 - [ ] Vision : route `POST /vision/analyser` avec cadres normalisés
+
+## Répétition de bout en bout (16/12/2026)
+
+- [x] Chaîne sur ordinateur : photo réelle, prétraitement, YOLO-World, décision, alerte dans l'application, « Je l'ai », historique (`documents/preuves/journal.md`)
+- [x] `confirm` de bout en bout (contrat, backend avec migration, Data, adaptateur) ; compte des objets vus corrigé ; textes du consentement alignés sur le relais
+- [x] Vérification : backend 19 tests, moteur 22, Data 8, application 19 suites et 165 tests, types et linter
+- [ ] Même parcours sur le téléphone avec Expo Go, puis démonstration filmée (tâche 6.7)

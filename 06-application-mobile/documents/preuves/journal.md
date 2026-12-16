@@ -58,3 +58,23 @@ sur téléphone.
 | Pause, reprise, arrêt de la collecte | |
 | Laboratoire : YOLO-World en direct, Moondream2 en photo, serveur de vision réel | |
 | Deux téléphones : simulation de départ sur B, alerte sur A en moins de 5 s | |
+
+## Répétition de la chaîne de bout en bout (16/12/2026, sur ordinateur)
+
+API du backend lancée sur l'ordinateur (`0.0.0.0:8000`, base de démonstration, notifications désactivées),
+application ouverte dans sa version web à 375 px et reliée à cette API (mode démonstration désactivé),
+`pilot.py` lancé sur une vraie photo du jeu de la Vision (`03-vision/sample test/img02.jpg` : téléphone et clés,
+pas de portefeuille), avec le prétraitement de Data et YOLO-World (`yolov8s-worldv2.pt`, seuil 0,50).
+
+| Étape | Résultat |
+|---|---|
+| Vision | téléphone vu (0,79) ; clés à 0,05, sous le seuil ; portefeuille absent |
+| Décision | alerte « Pensez à vérifier vos clés avant de partir. » |
+| Temps de la chaîne | 1,4 s au premier passage (prétraitement 0,11 s, vision 1,12 s, API 0,21 s), 0,5 s au second |
+| Application, accueil | « 1/3 objets vus » : clés et portefeuille non repérés, téléphone vu (`chaine-16-12/01-accueil-1-sur-3.jpg`) |
+| Application, alerte | reçue avec ses trois réponses ; « Je l'ai » enregistré par le backend (`confirmed`) |
+| Application, historique | « Vous avez répondu : je l'ai » (`chaine-16-12/03-historique-je-l-ai.jpg`) |
+
+Deux défauts trouvés au premier passage et corrigés le jour même : « Je l'ai » partait en « ignorer » (le backend
+ne connaissait pas `confirm`), et un objet cité par l'alerte comptait comme vu (« 2/3 » au lieu de « 1/3 »).
+Reste : le même parcours sur le téléphone avec Expo Go (étape 5 ci-dessus), puis la démonstration filmée.

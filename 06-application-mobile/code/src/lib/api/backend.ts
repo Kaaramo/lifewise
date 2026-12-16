@@ -50,7 +50,7 @@ export const alerteBackendSchema = z.object({
   item: z.string().nullable().optional(),
   message: z.string(),
   justification: z.string(),
-  status: z.enum(['pending', 'reminded', 'ignored']),
+  status: z.enum(['pending', 'reminded', 'ignored', 'confirmed']),
   remind_at: date.nullable().optional(),
   last_action: z.string().nullable().optional(),
   responded_at: date.nullable().optional(),
@@ -156,12 +156,13 @@ function jourLocal(iso: string | Date): string {
 export function actionDepuis(valeur: string | null | undefined): Action | null {
   if (valeur === 'remind_in_5_minutes' || valeur === 'remind_5min') return 'remind_5min';
   if (valeur === 'ignore') return 'ignore';
+  if (valeur === 'confirm') return 'confirm';
   return null;
 }
 
-/** « Je l'ai » n'existe pas encore côté backend : il ferme l'alerte comme « ignorer ». */
-export function actionVers(action: Action): 'remind_5min' | 'ignore' {
-  return action === 'remind_5min' ? 'remind_5min' : 'ignore';
+/** Action de l'application vers le contrat : « Je l'ai » part en `confirm`, accepté par le backend depuis le 16/12. */
+export function actionVers(action: Action): Action {
+  return action;
 }
 
 /** Une alerte du backend devient une décision du contrat 0.1.0 ; null si elle ne cite aucun objet suivi. */
@@ -216,7 +217,8 @@ export function observationsDepuis(e: ElementHistorique, suivis: Label[]): { lab
   const manquants = new Set(labels([...e.missing_objects, e.item]));
   return suivis.map((label) => ({
     label,
-    etat: manquants.has(label) && e.alert ? 'a_verifier' : vus.has(label) ? 'vu' : 'non_repere',
+    // Seul un objet réellement vu compte comme vu ; cité par l'alerte, il reste « à vérifier ».
+    etat: !vus.has(label) ? 'non_repere' : manquants.has(label) && e.alert ? 'a_verifier' : 'vu',
   }));
 }
 
@@ -248,7 +250,12 @@ export function historiqueDepuis(elements: ElementHistorique[], nbJours: number,
       evenements.push({
         id: `${e.event_id}-${r.id}`,
         heure: isoUtc(r.responded_at),
-        titre: action === 'remind_5min' ? 'Vous avez répondu : dans 5 min' : "Vous avez choisi d'ignorer",
+        titre:
+          action === 'remind_5min'
+            ? 'Vous avez répondu : dans 5 min'
+            : action === 'confirm'
+              ? "Vous avez répondu : je l'ai"
+              : "Vous avez choisi d'ignorer",
         detail: action === 'remind_5min' && r.remind_at ? `Rappel prévu à ${heureLocale(isoUtc(r.remind_at))}.` : '',
         etat: 'neutre',
       });

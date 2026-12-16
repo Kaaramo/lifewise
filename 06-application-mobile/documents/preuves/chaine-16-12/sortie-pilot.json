@@ -1,0 +1,59 @@
+{
+  "decision": {
+    "event_id": "pilot-7ae02c7348e841bf8cc1c41980478e1f",
+    "decision_id": "dec_742bbd3ee35a",
+    "alert_id": "alt_97743ad48a99",
+    "decision": "verification_recommended",
+    "status": "evaluated",
+    "alert": true,
+    "item": "keys",
+    "missing_objects": [
+      "keys"
+    ],
+    "message": "Pensez à vérifier vos clés avant de partir.",
+    "justification": "Un départ a été détecté et les clés n'ont pas été reconnues dans l'image analysée.",
+    "reason_code": "NOT_RECOGNIZED",
+    "mode": "rule_only",
+    "slm_model": null,
+    "slm_called": false,
+    "slm_accepted": false,
+    "notification": {
+      "id": "ntf_7b0fa1c5b629",
+      "alert_id": "alt_97743ad48a99",
+      "event_id": "pilot-7ae02c7348e841bf8cc1c41980478e1f",
+      "channel": "disabled",
+      "target": "disabled",
+      "kind": "initial",
+      "status": "skipped",
+      "http_status": null,
+      "error": null,
+      "sent_at": "2026-12-16T20:12:57.292014Z"
+    },
+    "created_at": "2026-12-16T20:12:57.275897Z",
+    "decision_created": {
+      "schema_version": "0.1.0",
+      "id": "dec_742bbd3ee35a",
+      "type": "decision.created",
+      "timestamp": "2026-12-16T20:12:57.275897Z",
+      "source": "backend",
+      "event_id": "pilot-7ae02c7348e841bf8cc1c41980478e1f",
+      "context_id": "pilot-7ae02c7348e841bf8cc1c41980478e1f-context",
+      "observation_ids": [
+        "pilot-7ae02c7348e841bf8cc1c41980478e1f-vision"
+      ],
+      "status": "evaluated",
+      "alert": true,
+      "missing_objects": [
+        "keys"
+      ],
+      "message": "Pensez à vérifier vos clés avant de partir.",
+      "justification": "Un départ a été détecté et les clés n'ont pas été reconnues dans l'image analysée."
+    }
+  },
+  "timing": {
+    "preprocessing_ms": 36.966100000427105,
+    "vision_ms": 390.2202000026591,
+    "api_ms": 54.3896000017412
+  },
+  "vision_mode": "live"
+}
