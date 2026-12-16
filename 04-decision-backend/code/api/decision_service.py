@@ -1,8 +1,10 @@
 """Pont entre le moteur décisionnel S2 (règles + SLM hybride) et l'API S3."""
 from __future__ import annotations
 
+import hashlib
+import json
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
@@ -12,9 +14,14 @@ if str(SLM_BENCHMARK_DIR) not in sys.path:
     sys.path.insert(0, str(SLM_BENCHMARK_DIR))
 
 from run_pipeline_hybrid import execute as run_hybrid_pipeline  # noqa: E402
+from decision_rules import REASON_TEXT  # noqa: E402
+
+from decision_engine import DecisionEngine
 
 from .config import AppConfig
-from .database import Database, utc_now
+from .database import Database, parse_utc, utc_now
+
+PILOT_LABELS = ("keys", "wallet", "phone")
 
 
 def _within_operating_hours(settings: dict[str, Any], now_utc: datetime) -> bool:
@@ -40,35 +47,50 @@ def normalize_case_input(payload: dict[str, Any], default_expected_items: list[s
     raw_context = dict(payload.get("context") or {})
     raw_vision = dict(payload.get("vision") or {})
 
-    # Compatibilité avec le format contrat 0.1.0 (Data context.updated)
-    if "quality" in raw_context and "image_usable" not in raw_context:
-        quality = raw_context["quality"] or {}
-        raw_context["image_usable"] = bool(quality.get("image_usable", False))
+    quality = raw_context.get("quality")
+    if quality is not None:
+        raw_context["image_usable"] = quality["image_usable"]
         raw_context["selected_image_id"] = quality.get("selected_image_id")
     if "measurements" in raw_context and "departure_detected" not in raw_context:
-        door_open = any(
-            m.get("sensor") == "door" and m.get("value") == "open"
-            for m in raw_context["measurements"]
-        )
-        motion = any(
-            m.get("sensor") == "motion" and m.get("value") is True
-            for m in raw_context["measurements"]
-        )
-        raw_context["departure_detected"] = door_open or motion
+        signals = [
+            measurement["value"] == "open" if measurement["sensor"] == "door" else measurement["value"]
+            for measurement in raw_context["measurements"]
+            if (measurement["sensor"] == "door" and measurement["value"] in ("open", "closed"))
+            or (measurement["sensor"] == "motion" and isinstance(measurement["value"], bool))
+        ]
+        raw_context["departure_detected"] = any(signals) if signals else None
     if "agenda" in raw_context and "calendar_event_soon" not in raw_context:
-        raw_context["calendar_event_soon"] = len(raw_context["agenda"]) > 0
+        timestamp = raw_context.get("timestamp")
+        reference = parse_utc(timestamp) if timestamp else utc_now()
+        window = timedelta(minutes=DecisionEngine.IMMINENCE_THRESHOLD_MINUTES)
+        raw_context["calendar_event_soon"] = any(
+            timedelta() <= parse_utc(entry["start"]) - reference <= window
+            for entry in raw_context["agenda"]
+            if entry.get("start")
+        )
 
-    if "expected_items" not in raw_context:
-        raw_context["expected_items"] = list(default_expected_items)
+    raw_context.setdefault("image_usable", False)
+    items = raw_context.get("expected_items", default_expected_items)
+    if raw_context.get("type") == "context.updated":
+        items = [item for item in items if item in PILOT_LABELS]
+    raw_context["expected_items"] = list(dict.fromkeys(items))
 
     # Compatibilité avec le format contrat 0.1.0 (Vision vision.objects)
     if raw_vision.get("objects_seen") is not None and raw_vision.get("objects") is None:
         raw_vision["objects"] = raw_vision["objects_seen"]
+        raw_vision.setdefault("evaluated_labels", list(PILOT_LABELS))
+    if raw_vision.get("objects") is not None:
         raw_vision.setdefault("status", "success")
-        if not raw_vision.get("evaluated_labels"):
-            raw_vision["evaluated_labels"] = list(raw_context.get("expected_items", []))
-    if raw_vision.get("objects") is None:
+    else:
+        raw_vision.setdefault("status", "unavailable")
         raw_vision["objects"] = []
+    if raw_vision["status"] != "success":
+        raw_vision["objects"] = []
+
+    if raw_context.get("id"):
+        raw_context["context_id"] = raw_context["id"]
+    if raw_vision.get("id"):
+        raw_vision["vision_id"] = raw_vision["id"]
 
     return {
         "id": payload["event_id"],
@@ -125,6 +147,32 @@ def evaluate_and_persist(
         pipeline_result=pipeline_result,
         suppress_alert=suppress_alert,
         suppression_reason=suppression_reason,
+        suppression_justification=REASON_TEXT.get(suppression_reason),
+        request_digest=hashlib.sha256(
+            json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()
+        ).hexdigest() if case["context"].get("context_id") else None,
     )
-    should_notify = stored["alert"]
+    replay = stored.pop("idempotent_replay", False)
+    should_notify = stored["alert"] and not replay
     return stored, should_notify
+
+
+def contract_decision(stored: dict[str, Any], payload: dict[str, Any]) -> dict[str, Any] | None:
+    if payload["context"].get("type") != "context.updated":
+        return None
+    vision_id = (payload.get("vision") or {}).get("id")
+    return {
+        "id": stored["decision_id"],
+        "timestamp": stored["created_at"],
+        "event_id": stored["event_id"],
+        "context_id": stored["context_id"],
+        "observation_ids": [vision_id] if vision_id else [],
+        "status": stored["status"],
+        "alert": stored["alert"],
+        "missing_objects": stored["missing_objects"],
+        "message": stored["message"] or "Aucune alerte émise.",
+        "justification": stored["justification"] or REASON_TEXT.get(
+            stored["reason_code"], "La décision a été enregistrée par le moteur de règles."
+        ),
+        "scenario_id": payload["context"].get("scenario_id"),
+    }

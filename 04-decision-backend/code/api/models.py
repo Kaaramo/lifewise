@@ -2,10 +2,13 @@
 from __future__ import annotations
 
 import re
+from datetime import datetime
 from typing import Any, Literal
 from zoneinfo import ZoneInfo
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import (
+    AwareDatetime, BaseModel, ConfigDict, Field, field_validator, model_serializer, model_validator,
+)
 
 HHMM_RE = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
 
@@ -15,14 +18,40 @@ class VisionObjectIn(BaseModel):
     confidence: float = Field(..., ge=0.0, le=1.0, examples=[0.92])
 
 
+class ContextMeasurementIn(BaseModel):
+    model_config = ConfigDict(extra="allow")
+
+    sensor: Literal["door", "motion", "luminosity"]
+    value: str | bool | float
+
+
+class ContextQualityIn(BaseModel):
+    model_config = ConfigDict(extra="allow")
+
+    image_usable: bool
+    selected_image_id: str | None = None
+
+
+class CalendarEntryIn(BaseModel):
+    model_config = ConfigDict(extra="allow")
+
+    start: datetime | None = None
+
+
 class DecisionContextIn(BaseModel):
     model_config = ConfigDict(extra="allow")
 
     collection_enabled: bool = Field(default=True, examples=[True])
-    departure_detected: bool | None = Field(default=True, examples=[True])
-    image_usable: bool = Field(default=True, examples=[True])
-    expected_items: list[str] = Field(default_factory=lambda: ["keys", "wallet"])
+    departure_detected: bool | None = Field(default=None, examples=[True])
+    image_usable: bool = Field(default=False, examples=[True])
+    expected_items: list[str] = Field(default_factory=list)
     calendar_event_soon: bool = Field(default=False, examples=[True])
+    measurements: list[ContextMeasurementIn] = Field(default_factory=list)
+    quality: ContextQualityIn | None = None
+    agenda: list[CalendarEntryIn] = Field(default_factory=list)
+    timestamp: datetime | None = None
+    id: str | None = Field(default=None, min_length=1)
+    event_id: str | None = Field(default=None, min_length=1)
 
 
 class DecisionVisionIn(BaseModel):
@@ -33,6 +62,9 @@ class DecisionVisionIn(BaseModel):
     objects: list[VisionObjectIn] | None = Field(default=None)
     objects_seen: list[VisionObjectIn] | None = Field(default=None)
     error: dict[str, Any] | None = Field(default=None)
+    id: str | None = Field(default=None, min_length=1)
+    event_id: str | None = Field(default=None, min_length=1)
+    image_id: str | None = Field(default=None, min_length=1)
 
 
 class DecisionCreateRequest(BaseModel):
@@ -64,7 +96,37 @@ class DecisionCreateRequest(BaseModel):
     source: str = Field(default="api", min_length=1, examples=["phone"])
     use_slm: bool = Field(default=False, description="Activer la rédaction par SLM (Ollama) avec repli déterministe.")
     context: DecisionContextIn
-    vision: DecisionVisionIn
+    vision: DecisionVisionIn | None = None
+
+    @model_validator(mode="after")
+    def check_references(self) -> "DecisionCreateRequest":
+        if self.context.event_id not in (None, self.event_id) or (
+            self.vision and self.vision.event_id not in (None, self.event_id)
+        ):
+            raise ValueError("Le contexte et la vision doivent référencer le même événement.")
+        context_type = self.context.model_extra.get("type")
+        if context_type == "context.updated" and (
+            self.context.model_extra.get("schema_version") != "0.1.0"
+            or not self.context.id
+            or not self.context.event_id
+            or (self.vision and not self.vision.id)
+        ):
+            raise ValueError("Les messages 0.1.0 doivent porter leurs identifiants d'origine.")
+        if (
+            self.vision and self.source != "api"
+            and self.vision.model_extra.get("source") not in (None, self.source)
+        ):
+            raise ValueError("La source de vision doit correspondre à la caméra de l'événement.")
+        if (
+            self.vision
+            and self.vision.image_id
+            and self.context.quality
+            and self.context.quality.image_usable
+            and self.context.quality.selected_image_id
+            and self.vision.image_id != self.context.quality.selected_image_id
+        ):
+            raise ValueError("La vision doit référencer l'image sélectionnée dans le contexte.")
+        return self
 
 
 class NotificationRecordOut(BaseModel):
@@ -78,6 +140,30 @@ class NotificationRecordOut(BaseModel):
     http_status: int | None = None
     error: str | None = None
     sent_at: str
+
+
+class DecisionCreated(BaseModel):
+    schema_version: Literal["0.1.0"] = "0.1.0"
+    id: str
+    type: Literal["decision.created"] = "decision.created"
+    timestamp: str
+    source: Literal["backend"] = "backend"
+    event_id: str
+    context_id: str
+    observation_ids: list[str]
+    status: Literal["evaluated", "insufficient_data"]
+    alert: bool
+    missing_objects: list[Literal["phone", "keys", "wallet"]]
+    message: str
+    justification: str
+    scenario_id: str | None = None
+
+    @model_serializer(mode="wrap")
+    def omit_missing_scenario(self, handler):
+        data = handler(self)
+        if self.scenario_id is None:
+            data.pop("scenario_id", None)
+        return data
 
 
 class DecisionCreateResponse(BaseModel):
@@ -135,6 +221,7 @@ class DecisionCreateResponse(BaseModel):
     slm_accepted: bool
     notification: NotificationRecordOut | None = None
     created_at: str
+    decision_created: DecisionCreated | None = None
 
 
 class AlertOut(BaseModel):
@@ -172,6 +259,18 @@ class AlertResponseRequest(BaseModel):
     action: Literal["remind_in_5_minutes", "remind_5min", "ignore"]
     response_id: str | None = Field(default=None, min_length=1)
     remind_delay_seconds: int | None = Field(default=None, ge=1, le=3600)
+
+
+class UserResponseMessage(BaseModel):
+    schema_version: Literal["0.1.0"]
+    id: str = Field(min_length=1)
+    type: Literal["user.response"]
+    timestamp: AwareDatetime
+    source: Literal["mobile"]
+    event_id: str = Field(min_length=1)
+    decision_id: str = Field(min_length=1)
+    action: Literal["remind_5min", "ignore"]
+    scenario_id: str | None = None
 
 
 class AlertResponseOut(BaseModel):

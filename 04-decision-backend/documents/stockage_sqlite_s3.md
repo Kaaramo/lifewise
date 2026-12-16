@@ -12,3 +12,13 @@ Le schéma SQLite complet est défini dans [`04-decision-backend/code/api/schema
 - `responses` : réponses utilisateur (`remind_in_5_minutes` / `remind_5min` ou `ignore`), horodatées et idempotentes si `response_id` est fourni.
 - `notifications` : journal de tous les envois vers le téléphone (`initial`, `reminder`, `test`), statut HTTP et erreur éventuelle.
 - `settings` : réglages persistés (collecte active, consentement, fréquence, plages horaires, canal de notification, topic `ntfy`, URL webhook).
+
+## Historique partagé avec Data
+
+La vue `alert_history` fournit les colonnes de la vue proposée par Data, à raison d'une ligne par combinaison
+de détection et de réponse pour chaque alerte. Elle traduit l'action de rappel en `remind_5min`. Les identifiants
+du contexte et de Vision sont conservés lorsque les messages 0.1.0 sont utilisés. La colonne `image_path` reste
+vide car le pilote travaille avec une image prétraitée temporaire.
+
+Les applications lisent la base du backend via l'API d'historique. Les tables sources du prototype Data et du
+backend ont des structures distinctes. La compatibilité SQL porte sur la vue de lecture `alert_history`.
