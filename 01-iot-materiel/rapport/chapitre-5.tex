@@ -12,22 +12,24 @@ lit dans les horodatages des messages \texttt{sensor.measurement} et \texttt{ima
 identifiant d'événement. Chaque départ est répété plusieurs fois, et l'on donne la médiane, comme pour les autres
 mesures de latence du projet.
 
-\subsection{Processeur et mémoire sur le Raspberry Pi}
+\subsection{Processeur, mémoire et délai sur le Raspberry Pi}
 
-Pendant la démonstration, l'occupation du processeur et de la mémoire est relevée sur la carte, au repos puis pendant
-l'exécution de la vision. La mesure de référence existe déjà sur ordinateur : YOLO-World y occupe 1,4~Go de mémoire au
-pic et répond en 0,48~s par image (tableau~\ref{tab:resultats-vision}). L'écart entre les deux machines donne le coût
-réel du passage à l'Edge AI.
+Depuis le choix de la Vision, le modèle ne tourne plus sur la carte : le Raspberry Pi capte l'image, puis la relaie
+vers Moondream2, exécuté sur GPU, qui répond en 0,56~s par image (tableau~\ref{tab:vision-gpu-resultats}). Pendant la
+démonstration, l'occupation du processeur et de la mémoire est donc relevée sur la carte au repos, puis pendant la
+capture et l'envoi de l'image. Le délai qui compte devient le délai complet, transfert compris, à comparer à la
+limite de 5 secondes.
 
 \begin{table}[H]
   \centering
   \small
   \begin{tabularx}{\linewidth}{Xll}
     \toprule
-    Mesure & Ordinateur (processeur seul) & Raspberry Pi \\
+    Mesure & Référence & Raspberry Pi \\
     \midrule
-    Temps de vision par image (YOLO-World) & 0,48 s & relevé en démonstration \\
-    Mémoire au pic pendant la vision & 1,4 Go & relevé en démonstration \\
+    Temps de vision par image (Moondream2 sur GPU) & 0,56 s & sans objet \\
+    Délai de l'envoi de l'image au retour du résultat & limite de 5 s & relevé en démonstration \\
+    Processeur et mémoire pendant la capture et l'envoi & sans objet & relevé en démonstration \\
     Temps d'acquisition (indice de départ à image) & sans objet & relevé en démonstration \\
     \bottomrule
   \end{tabularx}

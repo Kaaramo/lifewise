@@ -29,7 +29,7 @@ réponses hors réseau, les réglages, les écrans et l'adaptateur de l'API.
 
 Le contrat d'interface est ce qui a rendu l'intégration possible : chaque sous-équipe a travaillé sur sa branche du
 dépôt, avec des messages de même forme. La chaîne réalisée est la suivante. Le prétraitement de Data retient la
-meilleure image et construit le contexte ; YOLO-World, retenu par la Vision, liste les objets vus ; le programme pilote
+meilleure image et construit le contexte ; la vision liste les objets vus, avec YOLO-World dans le pilote et Moondream2 retenu pour la suite ; le programme pilote
 du backend enchaîne ces deux modules à partir d'une photo, applique les règles de décision et enregistre tout dans
 SQLite ; l'API commune publie la décision ; l'application mobile la présente et renvoie la réponse.
 

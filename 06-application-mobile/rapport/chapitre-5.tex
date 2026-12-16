@@ -6,7 +6,7 @@
 
 Chaque maillon de la chaîne a été réalisé et éprouvé sur ses propres données. Le prétraitement et le contexte de la
 sous-équipe Data sont testés sur des cas limites, et le jeu de 157 images annotées est prêt pour les mesures finales.
-La vision a comparé trois modèles et retenu YOLO-World, le seul assez rapide et assez léger pour l'Edge AI. Le backend
+La vision a comparé trois modèles sur processeur puis sur GPU, et retenu Moondream2, qui répond en 0,56~s par image sur GPU. Le backend
 a montré qu'une décision prise par des règles, rédigée par un petit modèle de langage, donne des textes conformes et
 aucune fausse alerte sur ses scénarios de référence. Les deux applications couvrent l'historique, les indicateurs, les
 réglages et la réponse à l'alerte, et l'application mobile est reliée à l'API commune.
@@ -24,9 +24,9 @@ Le tableau~\ref{tab:bilan-objectifs} rapproche ces résultats des cinq objectifs
     \midrule
     Assistance proactive & Le départ déclenche seul la chaîne ; l'alerte invite à vérifier un objet, avec trois réponses et un rappel à 5 minutes. \\
     Fusion des informations & Le backend croise le départ, la qualité de l'image, les objets vus et l'agenda ; tout est relié dans SQLite par l'identifiant de l'événement. \\
-    Intelligence embarquée & Trois modèles de vision et trois petits modèles de langage quantifiés ont été évalués sur processeur seul ; YOLO-World tient en 1,4~Go et répond en 0,48~s. \\
+    Intelligence embarquée & Trois modèles de vision et trois petits modèles de langage quantifiés ont été évalués ; sur processeur seul, aucun modèle de vision ne tient la limite de 5~s, d'où le relais du Raspberry Pi vers Moondream2 sur GPU (0,56~s, 1,15~Gio de mémoire vidéo). \\
     Analyse des habitudes & L'historique calcule l'heure habituelle de départ ; le tableau de bord donne les types d'alertes et la part d'alertes jugées utiles. \\
-    Respect des données & Consentement par source, collecte suspendue ou arrêtée à tout moment, durées de conservation fixées, suppression de l'historique, traitement local. \\
+    Respect des données & Consentement par source, collecte suspendue ou arrêtée à tout moment, durées de conservation fixées, suppression de l'historique, mesures et historique gardés sur l'appareil. \\
     \bottomrule
   \end{tabularx}
   \caption{Les objectifs du projet et ce que le prototype réalise}

@@ -32,14 +32,14 @@ présente sur l'image. On compare donc, pour chaque image et chaque catégorie, 
 \begin{table}[H]
   \centering
   \small
-  \begin{tabular}{lll}
+  \begin{tabularx}{\linewidth}{lXX}
     \toprule
     & \textbf{Objet présent} & \textbf{Objet absent} \\
     \midrule
     \textbf{Objet annoncé} & vrai positif (VP) & faux positif (FP) : objet inventé \\
     \textbf{Objet non annoncé} & faux négatif (FN) : objet manqué & vrai négatif (VN) \\
     \bottomrule
-  \end{tabular}
+  \end{tabularx}
   \caption{Les quatre cas possibles pour une image et une catégorie d'objet}
   \label{tab:vision-confusion}
 \end{table}

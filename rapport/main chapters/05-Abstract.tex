@@ -6,11 +6,13 @@ moment help would be useful, such as when leaving home, is precisely the moment 
 
 \textbf{LIFEWISE} is a context-aware assistant that observes the situation and acts on its own. A small device
 fitted with a camera and sensors (motion, door, light) collects cues about the environment. A vision model finds
-the objects in the image: after comparing two vision-language models (LLaVA, Moondream2) and one detector, we chose
-the YOLO-World detector, the only one within the 5-second limit per image. Written rules match these objects against
+the objects in the image. We compared two vision-language models (LLaVA, Moondream2) and one detector (YOLO-World):
+on a CPU alone, none met the 5-second limit per image with enough accuracy; on a GPU, we chose Moondream2, which
+answers in 0.56 seconds. Written rules match these objects against
 the context (calendar, habits) and decide whether to alert the user on their phone; a small language model (SLM)
-writes the message. Events are stored in a local SQLite database and can be browsed in a web dashboard. All processing
-stays local, on a Raspberry Pi used as an Edge AI test bench.
+writes the message. Events are stored in a local SQLite database and can be browsed in a web dashboard. The Raspberry
+Pi captures the measurements and images; only the selected image leaves it, encrypted, for the GPU vision service,
+which does not keep it.
 
 The prototype targets one pilot scenario: helping the user when leaving home. As the user walks out, LIFEWISE
 checks that the phone, keys and wallet are being taken and, if one of them is not visible, invites the user to

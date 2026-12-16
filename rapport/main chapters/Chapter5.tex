@@ -32,8 +32,9 @@ Ce chapitre rend compte de l'évaluation du prototype. Nous décrivons le protoc
 \addcontentsline{toc}{section}{Conclusion}
 
 Ce chapitre a évalué chaque maillon sur des données dont on connaît la bonne réponse. La vision a montré l'arbitrage
-entre justesse et vitesse, et a retenu YOLO-World, le seul modèle compatible avec la limite de 5 secondes et avec la
-mémoire d'un Raspberry Pi ; son rappel sur les clés et le portefeuille est le prochain chantier. La décision a montré
+entre justesse et vitesse : sur processeur seul, aucun modèle ne convenait ; sur GPU, Moondream2 répond en 0,56~s par
+image en inventant moins d'objets que LLaVA. Il est retenu, exécuté dans le cloud avec le Raspberry Pi pour relais ;
+sa reconnaissance du portefeuille est le prochain chantier. La décision a montré
 qu'il faut laisser les règles décider et confier au petit modèle de langage la seule rédaction : dans ce rôle,
 Phi-4 Mini produit des textes conformes, et l'API rejoue les scénarios de référence sans fausse alerte. Les deux
 applications passent leurs tests d'usage, et la liaison du backend au téléphone est vérifiée sur le vrai service.
