@@ -1,10 +1,31 @@
 % Sous-équipe 5 : Application web. Section du chapitre 3, appelée par rapport/main chapters.
-% Retirer l'encadré \aRediger une fois la section écrite.
 
 \section{Conception du tableau de bord web}
 
-\aRediger{5 (Application web)}{Décrire l'architecture du tableau de bord et ses écrans, dans la charte LIFEWISE.}
+Le tableau de bord web est l'espace où l'utilisateur prend du recul : il consulte son historique, comprend pourquoi
+une alerte a été émise, corrige une observation erronée et règle son assistant. Le téléphone sert au moment du
+départ ; le tableau de bord sert le reste du temps.
 
 \subsection{Architecture web}
 
+L'application est écrite avec Next.js (App Router), React et TypeScript en mode strict. Une interface interne,
+\texttt{LifewiseApi}, sépare les écrans de la source des données : les composants ne savent pas si les données
+viennent d'une simulation ou du backend. Un premier adaptateur, de simulation, a permis de construire et de tester
+tous les écrans avant que l'API commune existe. L'adaptateur relié à l'API du backend se branche sur la même
+interface, sans toucher aux écrans.
+
+Le tableau de bord n'accède jamais directement à la base SQLite ni au moteur de décision : il passe par l'API, comme
+l'application mobile. En simulation, les scénarios sont conservés dans le stockage du navigateur. Une correction est
+horodatée et rangée à côté de l'observation d'origine, qui n'est jamais écrasée.
+
 \subsection{Les écrans : historique, indicateurs, réglages}
+
+Quatre écrans composent l'application : une vue d'ensemble, l'historique détaillé, les indicateurs et les réglages
+(figure~\ref{fig:web-ensemble}). Ils suivent la charte LIFEWISE : fond sombre, surfaces neutres et accent orange. Le
+mode de simulation est signalé sur chaque écran.
+
+L'historique sépare ce qui a été observé de ce qui a été décidé : le contexte, l'observation et son incertitude, la
+décision, la notification, la réponse et une éventuelle correction. Un objet absent du champ n'y est jamais présenté
+comme un oubli. Les indicateurs reprennent ceux du sujet : nombre d'alertes, types d'alertes, heures habituelles de
+départ et part des alertes jugées utiles par l'utilisateur. Chaque graphique a sa version en texte et un état prévu
+quand il n'y a pas encore de données.

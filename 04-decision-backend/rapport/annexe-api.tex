@@ -1,0 +1,28 @@
+\clearpage
+\section*{Contrat d'API et installation du backend}
+
+Depuis \texttt{04-decision-backend/code}, installer les dépendances avec
+\texttt{python3 -m pip install -r api/requirements.txt}. Démarrer le serveur avec
+\texttt{python3 -m uvicorn api.app:app}. La documentation interactive est
+accessible à \url{http://127.0.0.1:8000/docs}.
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{5.8cm}X}
+    \toprule
+    Route sous \texttt{/api/v1} & Utilisation \\
+    \midrule
+    \texttt{POST /decisions} & Exécuter la décision pour un contexte et un résultat Vision. \\
+    \texttt{POST /responses} & Envoyer une réponse \texttt{user.response} depuis le mobile. \\
+    \texttt{GET /history} & Lire les décisions, les observations et les réponses enregistrées. \\
+    \texttt{GET /settings}, \texttt{PATCH /settings} & Consulter et mettre à jour les réglages. \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Principales routes du backend LIFEWISE}
+\end{table}
+
+Les messages d'un même échange partagent un identifiant d'événement. La décision
+versionnée conserve les identifiants du contexte et du message Vision. Le guide
+d'exécution et de mesure figure dans \texttt{documents/evaluation\_s4.md} du
+dossier backend.

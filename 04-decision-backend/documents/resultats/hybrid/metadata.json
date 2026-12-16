@@ -1,0 +1,22 @@
+{
+  "timestamp_utc": "2026-12-03T00:03:46.146631+00:00",
+  "benchmark_type": "hybrid_rule_engine_plus_slm_explanation",
+  "important": "SLM does not choose whether an alert is sent; decision accuracy is not a model metric here.",
+  "n_total_scenarios": 18,
+  "n_alert_scenarios": 4,
+  "alert_scenario_ids": [
+    "S04",
+    "S05",
+    "S10",
+    "S16"
+  ],
+  "repeats": 3,
+  "model_options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 256,
+    "num_ctx": 4096
+  },
+  "quality_metrics": "automatic heuristics; review details.csv manually",
+  "note": "All scenarios synthetic. JSON contracts not yet inter-team approved."
+}

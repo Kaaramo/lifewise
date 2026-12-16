@@ -1,14 +1,46 @@
 % Sous-équipe 1 : IoT et matériel. Section du chapitre 2, appelée par rapport/main chapters.
-% Retirer l'encadré \aRediger une fois la section écrite.
 
 \section{Internet des objets, cartes embarquées et Edge AI}
 
-\aRediger{1 (IoT et matériel)}{Présenter les architectures IoT, les caméras et capteurs utilisables, le Raspberry Pi et les contraintes de l'Edge AI (mémoire, calcul, consommation).}
-
 \subsection{Architectures IoT}
+
+Un système de l'Internet des objets se décrit souvent en trois couches. La couche de perception regroupe les capteurs
+et les caméras qui mesurent le monde physique. La couche réseau transporte ces mesures, par Wi-Fi, Bluetooth ou un
+réseau filaire. La couche application les exploite : elle décide, stocke et informe l'utilisateur.
+
+La question qui distingue les architectures est l'endroit où se fait le calcul. Dans une architecture centralisée,
+les capteurs envoient leurs données brutes à un serveur distant, souvent dans le cloud. Dans une architecture en
+périphérie (\emph{edge computing}), le calcul se fait au plus près des capteurs, sur une carte locale, et seul le
+résultat circule. LIFEWISE suit la seconde : les images d'un lieu de vie ne quittent pas la maison.
 
 \subsection{Caméras et capteurs pour la détection de présence}
 
+Trois familles de caméras se branchent sur une carte embarquée. Les modules caméra dédiés se connectent par une nappe
+au port CSI du Raspberry Pi : ils sont compacts et bien pris en charge par le système. Les webcams USB sont faciles à
+remplacer et à tester sur un ordinateur. Enfin, la caméra d'un téléphone peut servir de source d'image, ce que notre
+contrat d'interface prévoit. Le choix se fait sur la résolution, le champ de vision, la tenue en faible lumière, le
+branchement et le prix.
+
+Pour savoir qu'une personne part, trois capteurs simples suffisent. Le capteur infrarouge passif (PIR) détecte un
+mouvement par la variation de chaleur dans son champ. Le contact magnétique (interrupteur à lame souple) signale
+l'ouverture de la porte quand l'aimant s'éloigne. Le capteur de luminosité, enfin, indique si la scène est assez
+éclairée pour qu'une image soit exploitable. Ces capteurs consomment peu, coûtent peu et se lisent directement sur les
+broches d'entrée de la carte.
+
 \subsection{Raspberry Pi et traitement embarqué}
 
+Le Raspberry Pi est un ordinateur monocarte qui fait tourner Linux. Il réunit un processeur ARM, de la mémoire vive
+(de 1 à 8~Go selon les modèles), le Wi-Fi, des ports USB et CSI pour les caméras, et 40 broches GPIO pour les
+capteurs. Sa grande communauté et sa prise en charge de Python en font la carte de référence des prototypes IoT. Il
+n'a pas de carte graphique dédiée au calcul : un modèle de vision y tourne sur le processeur, ce qui oriente vers des
+modèles légers.
+
 \subsection{Edge AI et traitement centralisé}
+
+L'Edge AI consiste à exécuter le modèle d'intelligence artificielle sur l'appareil lui-même. Le cloud offre une
+puissance de calcul presque illimitée, mais il impose d'envoyer les images, dépend de la connexion et ajoute un temps
+de transfert. Le traitement local protège la vie privée, fonctionne sans Internet et répond plus vite une fois le
+modèle chargé. Il impose en retour trois contraintes : une mémoire limitée, qui borne la taille du modèle ; une
+puissance de calcul modeste, qui allonge le temps par image ; et une consommation à surveiller pour un appareil allumé
+en permanence. Ces contraintes expliquent l'intérêt des modèles compacts et de la quantification présentés dans la
+suite de ce chapitre.

@@ -1,6 +1,6 @@
 # Sous-équipe 1 : IoT et matériel
 
-**Membres.** Adila Yassir, Abrini Mohamed, Mohamed Channa. **Référent :** Adila.
+**Membres.** Adila Yassir, Mohamed Channa. **Référent :** Adila.
 
 ## Mission
 
