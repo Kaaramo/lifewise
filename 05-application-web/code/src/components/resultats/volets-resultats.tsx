@@ -1,6 +1,6 @@
 'use client';
 
-/** Les trois volets de Résultats : Vision, Décision, Data (SPEC §5.6, esquisse validée le 07/12). */
+/** Les volets de Résultats : IoT (ajouté le 16/12), Vision, Décision, Data (SPEC §5.6, esquisse validée le 07/12). */
 import { ArrowUpRight } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 
@@ -11,6 +11,7 @@ import type { ModeleDecision, ModeleVision } from '@/contenu/schemas';
 import { virgule } from '@/lib/dates';
 
 const POSITIONS = [
+  { cle: 'iot', libelle: 'IoT' },
   { cle: 'vision', libelle: 'Vision' },
   { cle: 'decision', libelle: 'Décision' },
   { cle: 'data', libelle: 'Data' },
@@ -25,6 +26,54 @@ const FIGURES = [
 ];
 
 type Data = readonly { titre: string; texte: string; lien: string }[];
+type Iot = { readonly banc: readonly (readonly [string, string])[]; readonly conclusions: readonly string[] };
+
+const FIGURES_IOT = [
+  { src: '/medias/iot/banc.webp', alt: 'Le banc : Raspberry Pi 3 et module caméra IMX219 raccordé par la nappe CSI' },
+  { src: '/medias/iot/contraintes.png', alt: 'Saturation de la carte microSD et mémoire des modèles de vision face à la RAM du Raspberry Pi' },
+  { src: '/medias/iot/formation.webp', alt: 'Séance de formation au matériel' },
+];
+
+function IotVolet({ iot }: { iot: Iot }) {
+  const [figure, setFigure] = useState<number | null>(null);
+  return (
+    <div className="grille mesures">
+      <section className="tuile graphe" style={{ gridColumn: '1 / 8', gridRow: '1 / 3' }}>
+        <TeteTuile nom="Le banc d'essai" droite={<Externe href="https://github.com/Kaaramo/lifewise/tree/main/01-iot-materiel/documents">Rapport de l&apos;équipe</Externe>} />
+        <p className="grand-constat">Le Raspberry Pi 3 et sa caméra capturent une image toutes les 2,5 à 3,5 s.</p>
+        <button className="photo-banc" onClick={() => setFigure(0)} aria-label="Agrandir la photo du banc">
+          <img src="/medias/iot/banc.webp" alt="Le banc : Raspberry Pi 3 et module caméra IMX219 raccordé par la nappe CSI" />
+        </button>
+        <p className="secondaire pied-graphe">
+          Raspberry Pi 3 alimenté, module caméra Sony IMX219 raccordé par la nappe CSI. Système sans écran, administré
+          par SSH ; images prises par le script capture.py.
+        </p>
+      </section>
+      <section className="tuile tableau-v cles" style={{ gridColumn: '8 / 13' }}>
+        <TeteTuile nom="Mesuré sur le banc" />
+        <div className="defile">
+          <table>
+            <tbody>
+              {iot.banc.map(([libelle, valeur]) => (
+                <tr key={libelle}><td>{libelle}</td><td>{valeur}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section className="tuile retenir" style={{ gridColumn: '8 / 13' }}>
+        <TeteTuile nom="Conclusions de l'équipe" />
+        <ol>
+          {iot.conclusions.map((c) => <li key={c}>{c}</li>)}
+        </ol>
+        <button className="pilule" style={{ marginTop: 'auto', alignSelf: 'flex-start' }} onClick={() => setFigure(0)}>
+          Voir les figures
+        </button>
+      </section>
+      <Visionneuse images={FIGURES_IOT} index={figure} surFermer={() => setFigure(null)} surChanger={setFigure} />
+    </div>
+  );
+}
 
 function Externe({ href, children }: { href: string; children: ReactNode }) {
   return (
@@ -172,7 +221,7 @@ function DataVolet({ data }: { data: Data }) {
   );
 }
 
-export function VoletsResultats({ vision, decision, data }: { vision: ModeleVision[]; decision: ModeleDecision[]; data: Data }) {
+export function VoletsResultats({ iot, vision, decision, data }: { iot: Iot; vision: ModeleVision[]; decision: ModeleDecision[]; data: Data }) {
   return (
     <VoletAdresse
       positions={POSITIONS}
@@ -180,6 +229,7 @@ export function VoletsResultats({ vision, decision, data }: { vision: ModeleVisi
       rendu={(cle, pilules) => (
         <>
           <TeteEcran titre="Résultats des équipes" suite="Mesures issues des notebooks et des bilans des sous-équipes, reproduites telles quelles." cote={pilules} />
+          {cle === 'iot' && <IotVolet iot={iot} />}
           {cle === 'vision' && <Vision modeles={vision} />}
           {cle === 'decision' && <Decision modeles={decision} />}
           {cle === 'data' && <DataVolet data={data} />}

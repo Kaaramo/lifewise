@@ -48,6 +48,12 @@ for (const f of ['1_grille_resultats', '3_barres_metriques', '5_courbe_seuil']) 
 await webp(path.join(DEPOT, '03-vision/rapport/figures/exemples-erreurs.png'), path.join(dossier('resultats'), 'exemples-erreurs.webp'), 2000);
 await webp(path.join(DEPOT, '03-vision/documents/evaluation/figures/4_yolo_world_boites.png'), path.join(dossier('resultats'), '4_yolo_world_boites.webp'), 2000);
 
+// Banc IoT : photos et graphique du rapport détaillé de la sous-équipe 1 (reçu le 16/12).
+const IOT = path.join(DEPOT, '01-iot-materiel/rapport/figures');
+await webp(path.join(IOT, 'banc-raspberry-imx219.jpg'), path.join(dossier('iot'), 'banc.webp'), 1600);
+await webp(path.join(IOT, 'seance-formation.jpg'), path.join(dossier('iot'), 'formation.webp'), 1600);
+copier(path.join(IOT, 'contraintes-stockage-memoire.png'), path.join(dossier('iot'), 'contraintes.png'));
+
 // Vidéo v2 (ignorée par Git) et son affiche, l'image à 0:04.
 const video = path.join(COORD, 'Video', 'LIFEWISE Présentation v2.mp4');
 copier(video, path.join(SORTIE, 'lifewise-presentation-v2.mp4'));

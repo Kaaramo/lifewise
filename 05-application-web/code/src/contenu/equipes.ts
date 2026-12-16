@@ -1,4 +1,4 @@
-/** Sous-équipes, membres et tâches (fiches de mission du 21/11 ; états relevés sur les branches le 10/12, Vision le 16/12). */
+/** Sous-équipes, membres et tâches (fiches de mission du 21/11 ; états relevés sur les branches le 10/12, Vision et IoT le 16/12). */
 import type { SousEquipe } from './schemas';
 
 export const sousEquipes: SousEquipe[] = [
@@ -7,7 +7,7 @@ export const sousEquipes: SousEquipe[] = [
     "nom": "IoT et matériel",
     "nomCourt": "IoT et matériel",
     "mission": "Monter le banc d'essai qui voit l'utilisateur partir : un Raspberry Pi, une caméra et des capteurs qui produisent des mesures et des images horodatées.",
-    "derniereLivraison": "Matériel récupéré et inventorié, montage en cours.",
+    "derniereLivraison": "Banc caméra validé, fascicule de TP et rapport, 16 déc.",
     "membres": [
       {
         "nom": "Adila Yassir",
@@ -15,7 +15,7 @@ export const sousEquipes: SousEquipe[] = [
         "photo": "/medias/membres/adila-yassir.webp",
         "branche": "adila-yassir",
         "commits": null,
-        "contribution": "Récupéré le matériel au bureau du professeur, l'a inventorié et a lancé le montage du boîtier : Raspberry Pi, caméra et capteurs."
+        "contribution": "Monté et validé le banc Raspberry Pi 3 et caméra IMX219, écrit capture.py et le fascicule de TP, animé la formation au matériel et rédigé le rapport de la sous-équipe."
       },
       {
         "nom": "Mohamed Channa",
@@ -23,7 +23,7 @@ export const sousEquipes: SousEquipe[] = [
         "photo": "/medias/membres/mohamed-channa.webp",
         "branche": "mohamed-channa",
         "commits": null,
-        "contribution": "Récupéré le matériel au bureau du professeur, l'a inventorié et a lancé le montage du boîtier : Raspberry Pi, caméra et capteurs."
+        "contribution": "Monté et validé le banc Raspberry Pi 3 et caméra IMX219 avec Adila, écrit le fascicule de TP et animé la formation au matériel."
       }
     ],
     "taches": [
@@ -37,25 +37,25 @@ export const sousEquipes: SousEquipe[] = [
         "numero": "1.2",
         "libelle": "Définir les caractéristiques de la nouvelle caméra, la choisir, étudier son branchement au Raspberry Pi",
         "semaine": "S1",
-        "etat": "en_cours"
+        "etat": "fait"
       },
       {
         "numero": "1.3",
         "libelle": "Installer le Raspberry Pi : système, Python, accès réseau, accès à distance",
         "semaine": "S2",
-        "etat": "en_cours"
+        "etat": "fait"
       },
       {
         "numero": "1.4",
         "libelle": "Brancher la caméra et les capteurs de mouvement, de porte et de luminosité",
         "semaine": "S2",
-        "etat": "a_confirmer"
+        "etat": "en_cours"
       },
       {
         "numero": "1.5",
         "libelle": "Déclencher la capture d'images sur l'indice de départ, quelle que soit la caméra branchée",
         "semaine": "S3",
-        "etat": "a_confirmer"
+        "etat": "en_cours"
       },
       {
         "numero": "1.6",
@@ -67,13 +67,13 @@ export const sousEquipes: SousEquipe[] = [
         "numero": "1.7",
         "libelle": "Mesurer processeur, mémoire et temps de traitement sur le Raspberry Pi pendant la démonstration",
         "semaine": "S4",
-        "etat": "a_confirmer"
+        "etat": "en_cours"
       },
       {
         "numero": "1.8",
         "libelle": "Former les autres membres au matériel",
         "semaine": "demande",
-        "etat": "a_confirmer"
+        "etat": "fait"
       }
     ]
   },

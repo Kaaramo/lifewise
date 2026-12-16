@@ -1,5 +1,6 @@
 /**
- * Résultats des équipes, recopiés tels quels : Vision (tableaux sur GPU et sur processeur du chapitre 5 de l'équipe,
+ * Résultats des équipes, recopiés tels quels : IoT (rapport détaillé de la sous-équipe 1, reçu le 16/12,
+ * `01-iot-materiel/documents/`), Vision (tableaux sur GPU et sur processeur du chapitre 5 de l'équipe,
  * `03-vision/rapport/chapitre-5.tex`, branche yasser-nadi du 12/12), Décision (`04-decision-backend/documents/BILAN_S2.md`, branche adnane-qassiri), Data (branche
  * zakaria-tahiri et michel-sagesse-kolie).
  */
@@ -65,3 +66,21 @@ export const data = [
     lien: 'https://github.com/Kaaramo/lifewise/tree/michel-sagesse-kolie/02-data/donnees',
   },
 ] as const;
+
+/** Banc d'essai de la sous-équipe IoT : ce qui est mesuré ou validé sur le banc, puis ce qui reste spécifié. */
+export const iot = {
+  banc: [
+    ['Carte', 'Raspberry Pi 3, 1 Go de RAM'],
+    ['Caméra', 'Sony IMX219, 8 MP, port CSI'],
+    ['Système', 'Raspberry Pi OS Lite, sans écran, SSH'],
+    ['Cadence observée', '2,5 à 3,5 s par image'],
+    ['Poids d’une image', '1,5 à 3,5 Mo'],
+    ['Carte microSD 16 Go', 'pleine après 3 500 à 8 000 images'],
+  ],
+  conclusions: [
+    'Le banc caméra est monté et validé sur les sept critères du fascicule de TP ; la séance de formation l’a fait monter aux autres sous-équipes.',
+    'Aucun modèle de vision ne tient dans le gigaoctet du Raspberry Pi 3 : la carte capte et relaie l’image, la vision tourne sur GPU.',
+    'Les capteurs de porte, de mouvement et de luminosité sont spécifiés, pas encore câblés ; les mesures sur la carte se font à la démonstration.',
+  ],
+} as const;
+
