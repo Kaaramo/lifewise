@@ -30,6 +30,10 @@ export const membreSchema = z.strictObject({
   nom: z.string().min(1),
   referent: z.boolean(),
   photo: z.string().startsWith('/medias/membres/').nullable(),
+  /** Coordonnées transmises par chaque membre au groupe (17/12) ; null tant qu'elles ne sont pas reçues. */
+  email: z.email().nullable(),
+  /** Numéro au format international sans espace (+212…), mis en forme à l'affichage. */
+  telephone: z.string().regex(/^\+212[5-7]\d{8}$/, 'Numéro marocain au format +212XXXXXXXXX.').nullable(),
   branche: z.string().nullable(),
   commits: z.number().int().min(0).nullable(),
   contribution: z.string().min(1, 'Chaque membre a une contribution écrite, même courte.'),

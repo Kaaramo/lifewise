@@ -15,6 +15,33 @@ function Portrait({ membre, taille }: { membre: Membre; taille: 'grand' | 'moyen
   );
 }
 
+/** +212664953048 → +212 6 64 95 30 48 */
+function formaterTelephone(t: string) {
+  const n = t.slice(4);
+  return `+212 ${n[0]} ${n.slice(1, 3)} ${n.slice(3, 5)} ${n.slice(5, 7)} ${n.slice(7)}`;
+}
+
+/** E-mail et téléphone sous le nom ; l'adresse se coupe toujours avant « @ », pour un bloc de même hauteur partout. */
+function Coordonnees({ membre }: { membre: Membre }) {
+  if (!membre.email && !membre.telephone) return null;
+  const [local, domaine] = membre.email ? membre.email.split('@') : [];
+  return (
+    <span className="coordonnees">
+      {membre.email && (
+        <a className="email" href={`mailto:${membre.email}`}>
+          <span>{local}</span>
+          <span>@{domaine}</span>
+        </a>
+      )}
+      {membre.telephone && (
+        <a className="chiffres" href={`tel:${membre.telephone}`}>
+          {formaterTelephone(membre.telephone)}
+        </a>
+      )}
+    </span>
+  );
+}
+
 export function TrameEquipes({ equipes }: { equipes: SousEquipe[] }) {
   const membres = equipes.flatMap((e) => e.membres);
   const responsables = ['Karamo Sylla', 'Adila Yassir'].map((n) => membres.find((m) => m.nom === n)!);
@@ -49,6 +76,7 @@ export function TrameEquipes({ equipes }: { equipes: SousEquipe[] }) {
                 <li key={m.nom}>
                   <Portrait membre={m} taille="grand" />
                   <span className="nom-membre">{m.nom}</span>
+                  <Coordonnees membre={m} />
                 </li>
               ))}
             </ul>
