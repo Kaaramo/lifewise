@@ -580,6 +580,13 @@ code { font-family: var(--barlow); font-weight: 600; font-size: 0.95em; color: v
 .portraits { list-style: none; display: flex; flex-direction: column; align-items: center; gap: 16px; margin-top: 12px; }
 .portraits li { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .nom-membre { font-size: 14px; line-height: 18px; font-weight: 500; max-width: 150px; }
+/* Coordonnées (17/12) : e-mail et téléphone sous le nom, en secondaire ; l'orange au survol seulement. */
+.coordonnees { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: -4px; max-width: 100%;
+  font-size: 12px; line-height: 16px; color: var(--texte-2); }
+.coordonnees a { color: inherit; overflow-wrap: anywhere; transition: color 160ms; }
+.coordonnees a:hover { color: var(--marque); }
+.coordonnees .email { display: flex; flex-direction: column; align-items: center; }
+.coordonnees .chiffres { font-weight: 500; letter-spacing: 0.2px; white-space: nowrap; }
 @media (max-width: 1023px) {
   .portrait.grand { width: 84px; height: 84px; }
   .portraits { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 18px 22px; }

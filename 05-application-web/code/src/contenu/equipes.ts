@@ -13,6 +13,8 @@ export const sousEquipes: SousEquipe[] = [
         "nom": "Adila Yassir",
         "referent": true,
         "photo": "/medias/membres/adila-yassir.webp",
+        "email": "adila.yassir@etu.uae.ac.ma",
+        "telephone": "+212613208753",
         "branche": "adila-yassir",
         "commits": null,
         "contribution": "Monté et validé le banc Raspberry Pi 3 et caméra IMX219, écrit capture.py et le fascicule de TP, animé la formation au matériel et rédigé le rapport de la sous-équipe."
@@ -21,6 +23,8 @@ export const sousEquipes: SousEquipe[] = [
         "nom": "Mohamed Channa",
         "referent": false,
         "photo": "/medias/membres/mohamed-channa.webp",
+        "email": "mohamed.channa@etu.uae.ac.ma",
+        "telephone": "+212623821611",
         "branche": "mohamed-channa",
         "commits": null,
         "contribution": "Monté et validé le banc Raspberry Pi 3 et caméra IMX219 avec Adila, écrit le fascicule de TP et animé la formation au matériel."
@@ -88,6 +92,8 @@ export const sousEquipes: SousEquipe[] = [
         "nom": "Michel Sagesse Kolie",
         "referent": true,
         "photo": "/medias/membres/michel-sagesse-kolie.webp",
+        "email": "michelsagesse.kolie@etu.uae.ac.ma",
+        "telephone": "+212710871157",
         "branche": "michel-sagesse-kolie",
         "commits": 3,
         "contribution": "Écrit le prétraitement des images et ses tests, constitué le jeu de 157 images annotées et l'agenda simulé de 69 rendez-vous, rédigé la politique de conservation et de consentement."
@@ -96,6 +102,8 @@ export const sousEquipes: SousEquipe[] = [
         "nom": "Zakaria Tahiri",
         "referent": false,
         "photo": "/medias/membres/zakaria-tahiri.webp",
+        "email": "tahiri.zakaria@etu.uae.ac.ma",
+        "telephone": "+212665156994",
         "branche": "zakaria-tahiri",
         "commits": 2,
         "contribution": "Écrit le contrat d'interface 0.1.0, son schéma JSON, l'objet contexte et l'historique SQLite, avec leurs tests."
@@ -104,6 +112,8 @@ export const sousEquipes: SousEquipe[] = [
         "nom": "Amine Sbah",
         "referent": false,
         "photo": "/medias/membres/amine-sbah.webp",
+        "email": "sbah.amine@etu.uae.ac.ma",
+        "telephone": "+212631925508",
         "branche": "amine-sbah",
         "commits": null,
         "contribution": "Contribution présentée en séance."
@@ -171,6 +181,8 @@ export const sousEquipes: SousEquipe[] = [
         "nom": "Bachirou Konate",
         "referent": true,
         "photo": "/medias/membres/bachirou-konate.webp",
+        "email": "bachirouk14@gmail.com",
+        "telephone": "+212669808627",
         "branche": "bachirou-konate",
         "commits": 4,
         "contribution": "Mené les deux protocoles d'exploration de Moondream2, LLaVA 7B et YOLO-World, annoté les vingt images, écrit l'évaluation chiffrée et les chapitres Vision du rapport ; proposé le champ status du contrat et le relais vers le cloud."
@@ -179,6 +191,8 @@ export const sousEquipes: SousEquipe[] = [
         "nom": "Yasser Nadi",
         "referent": false,
         "photo": "/medias/membres/yasser-nadi.webp",
+        "email": "yasser.nadi2004@gmail.com",
+        "telephone": "+212606547263",
         "branche": "yasser-nadi",
         "commits": 6,
         "contribution": "Relancé les trois modèles sur GPU, mesuré les gains de temps, choisi Moondream2 et fixé son seuil de confiance à 0,55."
@@ -240,6 +254,8 @@ export const sousEquipes: SousEquipe[] = [
         "nom": "Adnane Qassiri",
         "referent": true,
         "photo": "/medias/membres/adnane-qassiri.webp",
+        "email": "qassiri.adnane@etu.uae.ac.ma",
+        "telephone": "+212642434828",
         "branche": "adnane-qassiri",
         "commits": 2,
         "contribution": "Comparé Phi-4 Mini, Qwen3 4B et Ministral 3B, écrit le pipeline hybride règles et modèle, intégré le contrat d'interface et l'outil de mesure du scénario pilote."
@@ -248,6 +264,8 @@ export const sousEquipes: SousEquipe[] = [
         "nom": "Aymane Azaagag",
         "referent": false,
         "photo": "/medias/membres/aymane-azaagag.webp",
+        "email": null,
+        "telephone": null,
         "branche": "aymane-azaagag",
         "commits": 2,
         "contribution": "Écrit le moteur de règles et ses 22 tests, puis l'API commune FastAPI : notifications ntfy sur le téléphone, rappels et historique SQLite."
@@ -315,6 +333,8 @@ export const sousEquipes: SousEquipe[] = [
         "nom": "Saïd Jadli",
         "referent": true,
         "photo": "/medias/membres/said-jadli.webp",
+        "email": "jadli.said@etu.uae.ac.ma",
+        "telephone": "+212613989853",
         "branche": "said-jadli",
         "commits": 2,
         "contribution": "Écrit l'application web de l'utilisateur : historique avec correction, indicateurs, réglages et suppression, testée sur ordinateur et sur téléphone."
@@ -323,6 +343,8 @@ export const sousEquipes: SousEquipe[] = [
         "nom": "Aymane Hayoun",
         "referent": false,
         "photo": "/medias/membres/aymane-hayoun.webp",
+        "email": "hayoun.aymane@etu.uae.ac.ma",
+        "telephone": "+212654859928",
         "branche": "aymane-hayoun",
         "commits": null,
         "contribution": "Contribution présentée en séance."
@@ -378,6 +400,8 @@ export const sousEquipes: SousEquipe[] = [
         "nom": "Karamo Sylla",
         "referent": true,
         "photo": "/medias/membres/karamo-sylla.webp",
+        "email": "contactkaramo@gmail.com",
+        "telephone": "+212664953048",
         "branche": "karamo-sylla",
         "commits": 32,
         "contribution": "Écrit l'application mobile, l'a reliée à l'API commune et écrit ce tableau de bord ; coordonné les équipes, monté le dépôt, le guide, le rapport, la charte et la vidéo."
