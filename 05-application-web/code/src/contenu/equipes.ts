@@ -225,21 +225,21 @@ export const sousEquipes: SousEquipe[] = [
       },
       {
         "numero": "3.5",
-        "libelle": "Faire tourner le modèle retenu sur les deux montages : téléphone et ordinateur, Raspberry Pi en local (quantifié si nécessaire)",
+        "libelle": "Faire tourner le modèle retenu sur GPU, le Raspberry Pi servant de relais pour les images",
         "semaine": "S3",
-        "etat": "en_cours"
+        "etat": "fait"
       },
       {
         "numero": "3.6",
-        "libelle": "Mesurer ce que coûte le passage au Raspberry Pi : latence, mémoire, qualité",
+        "libelle": "Mesurer latence, mémoire et qualité selon la machine (processeur, GPU) pour décider où exécuter le modèle",
         "semaine": "S3",
-        "etat": "a_faire"
+        "etat": "fait"
       },
       {
         "numero": "3.7",
         "libelle": "Documenter les limites du champ visuel et les erreurs de reconnaissance",
         "semaine": "S4",
-        "etat": "en_cours"
+        "etat": "fait"
       }
     ]
   },
